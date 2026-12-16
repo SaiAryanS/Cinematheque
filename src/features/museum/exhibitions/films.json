@@ -22,11 +22,11 @@
   "beyond-the-frame": {
     "featured": { "id": 335984, "title": "Blade Runner 2049", "year": 2017 },
     "war": { "id": 530915, "title": "1917", "year": 2019 },
-    "dune": { "id": 693134, "title": "Dune: Part Two", "year": 2024 },
     "space": { "id": 157336, "title": "Interstellar", "year": 2014 },
+    "pi": { "id": 87827, "title": "Life of Pi", "year": 2012 },
     "hotel": { "id": 120467, "title": "The Grand Budapest Hotel", "year": 2014 },
     "fall": { "id": 14784, "title": "The Fall", "year": 2008, "premiere": 2006 },
     "mood": { "id": 843, "title": "In the Mood for Love", "year": 2000 },
-    "rrr": { "id": 579974, "title": "RRR", "year": 2022 }
+    "lootera": { "id": 205017, "title": "Lootera", "year": 2013 }
   }
 }

@@ -1,3 +1,11 @@
+# Phase 3A.1 · Complete
+
+17 December 2026
+
+Beyond the Frame now pairs Lootera (2013, TMDB 205017) with In the Mood for Love in Colour as Emotion. Life of Pi (2012, TMDB 87827) joins Worlds Within a Frame. Interstellar moved to The Language of Light to preserve the chapter layout. Blade Runner 2049 remains the centrepiece. The shared manifest updates offline fixtures and film-page links.
+
+Both content tests and the production build passed. Live TMDB checks confirmed directors, years, poster and backdrop downloads, fixture agreement and continued archive discovery of RRR and Dune: Part Two. The three exhibitions retain 24 films.
+
 # Phase 3A · Complete
 
 17 December 2026

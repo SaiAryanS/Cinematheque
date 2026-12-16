@@ -186,8 +186,8 @@ export const programmes: Record<Slug, Programme> = {
             note: 'In the ruined town a flare rises and the shadows of walls begin to travel. A passage that looked open a second ago disappears. We have to learn the geography again with every pulse of light.',
           },
           {
-            film: frame.dune,
-            note: 'Sunlight on sand makes a distant movement legible against acres of nearly even tone. In the stark arena on Giedi Prime, light strips the crowd down to a pattern. Compare how quickly you can pick out one body in each place.',
+            film: frame.space,
+            note: 'Look for the small circle of a spacecraft against the sunlit curve of a planet. The repeated shape helps us find the craft, then makes its fragility almost uncomfortable. A cut back inside restores the familiar scale of a hand.',
           },
         ],
       },
@@ -195,11 +195,11 @@ export const programmes: Record<Slug, Programme> = {
         id: 'worlds',
         title: 'Worlds Within a Frame',
         introduction:
-          'A window, a hotel façade and a storyteller’s imagination supply three very different units of scale.',
+          'A horizon, a hotel façade and a storyteller’s imagination supply three very different units of scale.',
         works: [
           {
-            film: frame.space,
-            note: 'Look for the small circle of a spacecraft against the great curve of a planet. The repeated shape helps us find the craft, then makes its fragility almost uncomfortable. A cut back inside restores the familiar scale of a hand.',
+            film: frame.pi,
+            note: 'On a still night the ocean gives each star a twin. Try to draw a line between sky and water. The little boat is almost lost in the symmetry. By daylight Pi measures out drinking water. Here, alone between two skies, he seems close enough to touch the heavens. What would a prayer sound like out here?',
           },
           {
             film: frame.hotel,
@@ -215,15 +215,15 @@ export const programmes: Record<Slug, Programme> = {
         id: 'colour',
         title: 'Colour as Emotion',
         introduction:
-          'A colour can gather meaning slowly, on repeated visits to a hallway, or arrive with the force of a crowd.',
+          'A colour can gather meaning with each visit to a hallway. What happens when a change of season takes it away?',
         works: [
           {
             film: frame.mood,
             note: 'A patterned dress passes a wall dense with pattern of its own. For a moment the two surfaces compete for our attention. On the next trip down the narrow passage a change of fabric tells us that time has passed.',
           },
           {
-            film: frame.rrr,
-            note: 'On the bridge, orange flame and blue water divide a rescue into two fields of action. Follow the arcs traced by the two men. The exhilaration comes a beat before they meet, when the eye can already complete the movement.',
+            film: frame.lootera,
+            note: 'In Bengal the light stops just short of filling a room. A face by a window, framed like a portrait, already has the warmth of an old memory. By winter the snow has drained nearly all the colour from the hillside. Look at how much empty white surrounds a solitary figure. How quietly longing has turned to heartbreak.',
           },
         ],
       },
