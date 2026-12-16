@@ -8,13 +8,20 @@ An independent digital museum of cinema. **Enter the museum** opens the [Grand L
 
 Use npm and a compatible Node.js version (22.22+, 24.x or 26+ within the ranges in `package.json`). This phase was tested with Node 26.15.0 and npm 11.21.3. The film routes need a Python backend. Fixture mode requires no credentials or paid services. Use Python 3.13 and uv, or follow the [standard venv and live-mode instructions](docs/TMDB_INTEGRATION.md).
 
-From the repository root, set up and start the API in one terminal.
+From the repository root, set up the API once.
 
 ```sh
 uv venv backend/.venv --python 3.13
 uv pip sync --python backend/.venv/bin/python backend/requirements.txt
-CATALOGUE_MODE=fixture backend/.venv/bin/python -m uvicorn main:app --app-dir backend --no-access-log
 ```
+
+For real film posters, configure [backend/.env for TMDB](docs/TMDB_INTEGRATION.md#switch-to-tmdb) once, then start the live API in one terminal.
+
+```sh
+npm run api
+```
+
+For offline development without credentials, use `npm run api:fixture`. Exhibition posters are unavailable in fixture mode. Stop the previous API before switching modes and refresh the page.
 
 Start the frontend in another terminal. Skip npm ci if dependencies are already installed.
 

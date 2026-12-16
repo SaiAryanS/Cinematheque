@@ -6,7 +6,7 @@
 | 1     | Immersive museum experience                        | Grand Lobby, three exhibition previews, collection directory and media plan. Complete.                     |
 | 2     | Film discovery and individual film experiences     | Implemented the Film Archive, local saves and FastAPI catalogue. Live TMDB API smoke checks passed.        |
 | 2.1   | Image quality and archive controls                 | Responsive backdrops and unified form controls. Complete.                                                  |
-| 3A    | Permanent cinematic exhibitions                    | Three exhibitions with nine chapters and 24 verified films. Complete.                                      |
+| 3A    | Permanent cinematic exhibitions                    | Three exhibitions with nine chapters and 25 verified films. Complete.                                      |
 | 3B    | The Director’s Room                                | Connect filmmaker profiles and filmographies to existing film records. Planned.                            |
 | 4     | Cinema timeline and geographic atlas               | Explore historical periods, geography and languages with accessible alternatives to spatial views.         |
 | 5     | Letterboxd import and personal cinematic analytics | Preview and reconcile CSV entries, protect personal archives and explain viewing patterns.                 |

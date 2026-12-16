@@ -21,7 +21,10 @@ records = {
 async def chapter_films(service, slug: str) -> list[Summary]:
     if slug not in selections:
         raise Failure(404, "missing", "Exhibition not found.")
-    ids = [r["id"] for key, r in selections[slug].items() if key != "featured"]
+    # Panoramic exhibits use the cached film detail endpoint.
+    ids = [
+        r["id"] for key, r in selections[slug].items() if key not in {"featured", "closing"}
+    ]
     # Keep successful records when just one upstream title is unavailable.
     results = await asyncio.gather(
         *(service.selection(i) for i in ids), return_exceptions=True

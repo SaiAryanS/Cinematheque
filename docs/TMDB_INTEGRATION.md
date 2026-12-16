@@ -38,7 +38,7 @@ Vite proxies /api to 127.0.0.1:8000 during development and preview. The backend 
 
 | Path                    | Result and parameters                                                                                                                                                 |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| /api/exhibitions/{slug} | Up to seven chapter summaries for an approved exhibition. Unknown slugs return 404.                                                                                   |
+| /api/exhibitions/{slug} | Chapter summaries for an approved exhibition. Unknown slugs return 404.                                                                                               |
 | /api/health             | Process status only                                                                                                                                                   |
 | /api/status             | mode and configured boolean, no credentials                                                                                                                           |
 | /api/catalogue          | Genre IDs and names, original language codes and names, HTTPS image base and supported poster/backdrop widths                                                         |
@@ -56,9 +56,9 @@ See backend/models.py and src/types/films.ts. A summary has id, title, original,
 
 ## Exhibition selection
 
-The [manifest](../src/features/museum/exhibitions/films.json) is the allowlist. Search and detail checks confirmed all 24 titles, including Telugu Jersey (592898) and Tamil 96 (441717). Tarsem Singh’s The Fall (14784) has a Toronto premiere on 9 September 2006 in TMDB release dates and a 2008 primary year. The exhibition shows both.
+The [manifest](../src/features/museum/exhibitions/films.json) is the allowlist. Search and detail checks confirmed all 25 titles, including Telugu Jersey (592898) and Tamil 96 (441717). Tarsem Singh’s The Fall (14784) has a Toronto premiere on 9 September 2006 in TMDB release dates and a 2008 primary year. The exhibition shows both.
 
-The featured film uses the normal cached detail request. backend/exhibitions.py resolves the other seven through TMDB.selection with three concurrent chapter lookups per process. Fresh summaries from listings, details and related films are reused. Misses request movie data without appended resources and cache normalized summaries for 30 minutes. Partial successes omit unavailable IDs. Retry reuses successful entries. Fixture mode adds title and year records for exhibition links outside the 12 fictional browse results, without artwork or invented credits.
+The centrepiece and optional closing exhibit use cached detail requests. backend/exhibitions.py resolves the chapter selections through TMDB.selection with three concurrent chapter lookups per process. Fresh summaries from listings, details and related films are reused. Misses request movie data without appended resources and cache normalized summaries for 30 minutes. Partial successes omit unavailable IDs. Retry reuses successful entries. Fixture mode adds title and year records for exhibition links outside the 12 fictional browse results, without artwork or invented credits.
 
 ## Operational limits
 

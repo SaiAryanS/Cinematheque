@@ -72,12 +72,13 @@ export default function ExhibitionPage() {
 }
 
 function useRecords(item: Exhibition) {
-  const { centrepiece } = programmes[item.slug]
+  const { centrepiece, closing } = programmes[item.slug]
   const meta = useRequest<Catalogue>('catalogue')
   const feature = useRequest<Film>('films/' + centrepiece.film.id)
+  const finale = useRequest<Film>(closing ? 'films/' + closing.film.id : null)
   const rows = useRequest<Summary[]>('exhibitions/' + item.slug)
   const status = useRequest<Status>('status')
-  return { status, meta, feature, rows }
+  return { status, meta, feature, rows, finale }
 }
 function ProgrammeView({ item }: { item: Exhibition }) {
   const records = useRecords(item)
@@ -105,6 +106,12 @@ function ProgrammeView({ item }: { item: Exhibition }) {
               {chapter.title}
             </Link>
           ))}
+          {programme.closing && (
+            <Link to="#closing">
+              <Label>✦</Label>
+              {programme.closing.film.title}
+            </Link>
+          )}
         </nav>
       </section>
       <Selections key={records.status.data?.mode} item={item} {...records} />
@@ -117,16 +124,17 @@ function Selections({
   status,
   meta,
   feature,
+  finale,
   rows,
 }: { item: Exhibition } & ReturnType<typeof useRecords>) {
-  const { centrepiece, chapters } = programmes[item.slug]
+  const { centrepiece, chapters, closing } = programmes[item.slug]
   const list = useWatchlist(status.data?.mode)
   const collection = status.data &&
     meta.data && { meta: meta.data, mode: status.data.mode, list, back: '/films' }
   const partial =
     rows.data &&
     chapters.some((c) => c.works.some((w) => !rows.data?.some((f) => f.id === w.film.id)))
-  const failures = [status, meta, feature, rows].filter((r) => r.error)
+  const failures = [status, meta, feature, rows, finale].filter((r) => r.error)
   // A direct fragment visit can precede this lazy route's first commit.
   useLayoutEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1))
@@ -164,7 +172,7 @@ function Selections({
           <p role="status">Opening film records…</p>
         ) : null}
         {list.warning && <p role="alert">{list.warning}</p>}
-        <Centrepiece selection={centrepiece} film={feature.data} collection={collection} />
+        <Panorama selection={centrepiece} film={feature.data} collection={collection} />
       </section>
       {chapters.map((chapter, i) => (
         <section
@@ -181,7 +189,7 @@ function Selections({
             <p>{chapter.introduction}</p>
           </header>
           <div className={'works ' + (chapter.works.length === 3 ? 'triptych' : 'pair')}>
-            {chapter.works.map(({ film: ref, note }) => {
+            {chapter.works.map(({ film: ref, theme, note }) => {
               const film = rows.data?.find((row) => row.id === ref.id)
               return (
                 <article className="work" key={ref.id}>
@@ -212,23 +220,37 @@ function Selections({
                     </Link>
                     {collection && film && <Save film={film} collection={collection} />}
                   </div>
-                  <p>{note}</p>
+                  <p>
+                    {theme && <em className="block mb-2">{theme}</em>}
+                    {note}
+                  </p>
                 </article>
               )
             })}
           </div>
         </section>
       ))}
+      {closing && (
+        <section id="closing" className="centrepiece" tabIndex={-1}>
+          <div className="folio">
+            <Label>Closing exhibit</Label>
+            <em>{closing.title}</em>
+          </div>
+          <Panorama selection={closing} film={finale.data} collection={collection} lazy />
+        </section>
+      )}
       {status.data?.mode === 'live' && <Attribution />}
     </>
   )
 }
 
-function Centrepiece({
+function Panorama({
+  lazy = false,
   selection,
   film,
   collection,
 }: {
+  lazy?: boolean
   selection: Selection
   film?: Film
   collection?: Collection
@@ -237,14 +259,19 @@ function Centrepiece({
   return (
     <>
       {collection && film?.backdrop ? (
-        <Artwork wide eager film={{ ...film, poster: film.backdrop }} collection={collection} />
+        <Artwork
+          wide
+          eager={!lazy}
+          film={{ ...film, poster: film.backdrop }}
+          collection={collection}
+        />
       ) : !film || !collection ? (
         <div className="film-scene missing-scene" aria-hidden="true" />
       ) : null}
       <div className="film-intro">
         <div>
           {collection && film ? (
-            <Artwork eager film={film} collection={collection} />
+            <Artwork eager={!lazy} film={film} collection={collection} />
           ) : (
             <div className="film-art">
               <span className="missing" aria-hidden="true">
@@ -255,7 +282,9 @@ function Centrepiece({
         </div>
         <div>
           <Label>
+            {selection.film.premiere && selection.film.premiere + ' premiere · '}
             {film?.year ?? selection.film.year}
+            {selection.film.premiere && ' release'}
             {directors?.length ? ' · Directed by ' + directors.join(', ') : ''}
           </Label>
           <h2>{film?.title ?? selection.film.title}</h2>

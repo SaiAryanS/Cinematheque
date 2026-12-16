@@ -9,6 +9,7 @@ export interface Reference {
 }
 export interface Selection {
   film: Reference
+  theme?: string
   note: string
 }
 interface Chapter {
@@ -22,6 +23,7 @@ export interface Programme {
   essay: string[]
   centrepiece: Selection
   chapters: Chapter[]
+  closing?: Selection & { title: string }
   reflection: string
 }
 
@@ -168,7 +170,7 @@ export const programmes: Record<Slug, Programme> = {
     subtitle: 'When images speak louder than words.',
     essay: [
       'Let your eyes settle on the brightest patch of the studio floor. Now try to keep them on the dark edge of the camera. The effort of looking away from the light tells you something about the work a picture can do before anything in it moves.',
-      'In this room we follow the eye through eight films. A flash shows us where to run. A line of windows invites us to count. A patch of red holds us in a corridor after a figure has passed. Try watching a sequence twice, first for the person at its centre and then for the patch of space they leave behind.',
+      'Follow the eye from one film to the next. A flash shows us where to run. A line of windows invites us to count. A patch of red holds us in a corridor after a figure has passed. Try watching a sequence twice, first for the person at its centre and then for the patch of space they leave behind.',
     ],
     centrepiece: {
       film: frame.featured,
@@ -177,57 +179,65 @@ export const programmes: Record<Slug, Programme> = {
     chapters: [
       {
         id: 'light',
-        title: 'The Language of Light',
+        title: 'The Architecture of the Image',
         introduction:
-          'Let the brightest part of each image set the pace. Count how long you have to get your bearings.',
+          'In a hotel lobby we can guess which door will open next. In a ruined street we have to find the door as we run.',
         works: [
-          {
-            film: frame.war,
-            note: 'In the ruined town a flare rises and the shadows of walls begin to travel. A passage that looked open a second ago disappears. We have to learn the geography again with every pulse of light.',
-          },
-          {
-            film: frame.space,
-            note: 'Look for the small circle of a spacecraft against the sunlit curve of a planet. The repeated shape helps us find the craft, then makes its fragility almost uncomfortable. A cut back inside restores the familiar scale of a hand.',
-          },
-        ],
-      },
-      {
-        id: 'worlds',
-        title: 'Worlds Within a Frame',
-        introduction:
-          'A horizon, a hotel façade and a storyteller’s imagination supply three very different units of scale.',
-        works: [
-          {
-            film: frame.pi,
-            note: 'On a still night the ocean gives each star a twin. Try to draw a line between sky and water. The little boat is almost lost in the symmetry. By daylight Pi measures out drinking water. Here, alone between two skies, he seems close enough to touch the heavens. What would a prayer sound like out here?',
-          },
           {
             film: frame.hotel,
             note: 'The hotel’s symmetry gives us a strong sense of where a person ought to stand. A lift door opens, somebody darts sideways and the careful arrangement becomes a visual joke. Try timing the pause before the next entrance.',
           },
           {
-            film: frame.fall,
-            note: 'A landscape can seem to have been chosen to fit a single gesture. Watch for a shape that survives the cut into an entirely different place. The pleasure of recognising it brings us close to a child making pictures out of a story.',
+            film: frame.war,
+            note: 'A flare rises over the ruined town and the shadows of walls begin to travel. Try to keep your bearings as we hurry down a passage. The light goes out before we reach the turn. For a few steps we have to carry the map in our heads.',
+          },
+        ],
+      },
+      {
+        id: 'worlds',
+        title: 'Worlds Beyond Our Own',
+        introduction:
+          'Find the smallest vessel in each picture. How much of the world around it can you take in before you lose sight of it?',
+        works: [
+          {
+            film: frame.space,
+            note: 'Look for the small circle of a spacecraft against the sunlit curve of a planet. The repeated shape helps us find the craft, then makes its fragility almost uncomfortable. A cut back inside restores the familiar scale of a hand.',
+          },
+          {
+            film: frame.pi,
+            note: 'On a still night the ocean gives each star a twin. Try to draw a line between sky and water. The little boat is almost lost in the symmetry. By daylight Pi measures out drinking water. Here, alone between two skies, he seems close enough to touch the heavens. What would a prayer sound like out here?',
           },
         ],
       },
       {
         id: 'colour',
-        title: 'Colour as Emotion',
+        title: 'The Colours of Longing',
         introduction:
-          'A colour can gather meaning with each visit to a hallway. What happens when a change of season takes it away?',
+          'Follow a figure through a doorway, into the snow and back into a room. Which colour do you remember when the figure is gone?',
         works: [
           {
             film: frame.mood,
-            note: 'A patterned dress passes a wall dense with pattern of its own. For a moment the two surfaces compete for our attention. On the next trip down the narrow passage a change of fabric tells us that time has passed.',
+            theme: 'Intimacy and Framing',
+            note: 'A doorway cuts away half the room. Through the narrow opening a patterned dress passes a wall dense with pattern of its own. Lean in to see who else is there and notice how easily the film has made a neighbour of you.',
           },
           {
             film: frame.lootera,
+            theme: 'Colour and Melancholy',
             note: 'In Bengal the light stops just short of filling a room. A face by a window, framed like a portrait, already has the warmth of an old memory. By winter the snow has drained nearly all the colour from the hillside. Look at how much empty white surrounds a solitary figure. How quietly longing has turned to heartbreak.',
+          },
+          {
+            film: frame.fitoor,
+            theme: 'The Colour of Obsession',
+            note: 'In the warmth of a room, a lock of crimson hair draws the eye as precisely as a brushstroke in a portrait. Outside, the snow in Kashmir reduces the valley to ivory and muted greys. The warmth of that portrait survives only in memory. Each time red returns, we look for her. Somewhere in that small habit of looking, desire has hardened into obsession.',
           },
         ],
       },
     ],
+    closing: {
+      film: frame.closing,
+      title: 'The Boundaries of Imagination',
+      note: 'Watch for a shape that survives a cut into an entirely different landscape. For an instant the eye accepts the journey without asking how far it has travelled. We are in the company of a child listening to a story, supplying pictures faster than the teller can supply words.',
+    },
     reflection:
       'Look back at the empty studio. If you could move just one beam of light, where would you put it? Notice the story you have already begun to tell.',
   },

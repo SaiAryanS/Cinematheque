@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
+    "api": "uv run --no-project --python backend/.venv/bin/python --env-file backend/.env env CATALOGUE_MODE=live python -m uvicorn main:app --app-dir backend --no-access-log",
+    "api:fixture": "CATALOGUE_MODE=fixture backend/.venv/bin/python -m uvicorn main:app --app-dir backend --no-access-log",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

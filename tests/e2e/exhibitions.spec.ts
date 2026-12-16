@@ -36,7 +36,9 @@ test('chapter notes survive missing metadata and retry', async ({ page }) => {
   await expect(page.locator('.work p')).toHaveCount(7)
   await page.getByText('Try again').click()
   await expect(page.locator('.work button')).toHaveCount(7)
-  await expect(page.getByText('Poster unavailable')).toHaveCount(8)
+  await expect(page.getByText('Poster unavailable')).toHaveCount(9)
+  await expect(page.locator('#colour h3')).toHaveText(['In the Mood for Love', 'Lootera', 'Fitoor'])
+  await expect(page.locator('#closing h2')).toHaveText('The Fall')
   for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 850 })
     expect(

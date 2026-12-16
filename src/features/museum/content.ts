@@ -77,3 +77,7 @@ export const collections = [
 export function exhibitionForFilm(id: number) {
   return exhibitions.find((item) => Object.values(films[item.slug]).some((f) => f.id === id))
 }
+
+export function filmCount(slug: Slug) {
+  return Object.keys(films[slug]).length
+}

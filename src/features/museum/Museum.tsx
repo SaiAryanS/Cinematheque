@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight } from 'lucide-react'
 import { Label } from '../../shared/ui/Primitives'
 import { entranceSequence } from '../../shared/motion/reveal'
 import { frames } from '../../mocks/frames'
-import { collections, exhibitions } from './content'
+import { collections, exhibitions, filmCount } from './content'
 import './museum.css'
 
 export function Lobby() {
@@ -131,7 +131,7 @@ export function Gallery({ embedded = false }: { embedded?: boolean }) {
               <Title>{item.title}</Title>
               <p>{item.introduction}</p>
               <span className="visit">
-                Enter exhibition · 8 films <ArrowRight size={18} />
+                Enter exhibition · {filmCount(item.slug)} films <ArrowRight size={18} />
               </span>
             </div>
           </Link>

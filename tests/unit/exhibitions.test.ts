@@ -1,9 +1,9 @@
 import { it, expect } from 'vitest'
-import { exhibitions, exhibitionForFilm } from '../../src/features/museum/content'
+import { exhibitions, exhibitionForFilm, filmCount } from '../../src/features/museum/content'
 import { programmes } from '../../src/features/museum/exhibitions/programme'
 import films from '../../src/features/museum/exhibitions/films.json'
 
-it('pairs all 24 references with distinct notes and navigable chapters', () => {
+it('pairs all 25 references with distinct notes and navigable chapters', () => {
   const notes = new Set<string>()
   const ids = new Set<number>()
   for (const item of exhibitions) {
@@ -12,7 +12,8 @@ it('pairs all 24 references with distinct notes and navigable chapters', () => {
     expect(new Set(programme.chapters.map((c) => c.id)).size).toBe(3)
     expect(exhibitions.some((next) => next.slug === item.next && next !== item)).toBe(true)
     const works = [programme.centrepiece, ...programme.chapters.flatMap((c) => c.works)]
-    expect(works).toHaveLength(8)
+    if (programme.closing) works.push(programme.closing)
+    expect(works).toHaveLength(filmCount(item.slug))
     for (const { film, note } of works) {
       expect(exhibitionForFilm(film.id)).toBe(item)
       expect(note.trim()).toBeTruthy()
@@ -20,19 +21,20 @@ it('pairs all 24 references with distinct notes and navigable chapters', () => {
       ids.add(film.id)
     }
   }
-  expect(notes.size).toBe(24)
-  expect(ids.size).toBe(24)
+  expect(notes.size).toBe(25)
+  expect(ids.size).toBe(25)
 })
 
 it('keeps the Beyond the Frame chapters and film backlinks in sync', () => {
-  const { centrepiece, chapters } = programmes['beyond-the-frame']
+  const { centrepiece, chapters, closing } = programmes['beyond-the-frame']
   expect(centrepiece.film.id).toBe(335984)
   expect(chapters.map(({ id, works }) => [id, works.map(({ film }) => film.id)])).toEqual([
-    ['light', [530915, 157336]],
-    ['worlds', [87827, 120467, 14784]],
-    ['colour', [843, 205017]],
+    ['light', [120467, 530915]],
+    ['worlds', [157336, 87827]],
+    ['colour', [843, 205017, 376047]],
   ])
-  expect(Object.keys(films['beyond-the-frame'])).toHaveLength(8)
+  expect(closing?.film).toMatchObject({ id: 14784, premiere: 2006 })
+  expect(filmCount('beyond-the-frame')).toBe(9)
   expect(exhibitionForFilm(693134)).toBeUndefined()
   expect(exhibitionForFilm(579974)).toBeUndefined()
 })

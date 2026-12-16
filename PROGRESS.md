@@ -1,3 +1,11 @@
+# Phase 3A.2 · Complete
+
+17 December 2026
+
+Beyond the Frame now opens with Blade Runner 2049, proceeds through two paired chapters and The Colours of Longing triptych, and closes with a panoramic presentation of The Fall. Fitoor (2016, Abhishek Kapoor, TMDB 376047) joins In the Mood for Love and Lootera. Gallery counts derive from the shared manifest. The three exhibitions contain 8, 8 and 9 films, 25 in total.
+
+Two content tests, focused Chromium and WebKit checks at 320, 768 and 1440 pixels, and the production build passed. Live preview confirmed all nine posters, Fitoor’s 3840 × 2160 original backdrop, mobile w780 selection, save state and backlink. Three local review images are in test-results-visual/3a2.
+
 # Phase 3A.1 · Complete
 
 17 December 2026
