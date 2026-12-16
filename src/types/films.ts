@@ -1,0 +1,65 @@
+export type Mode = 'fixture' | 'live'
+export interface Status {
+  mode: Mode
+  configured: boolean
+}
+export interface ApiError {
+  code: string
+  message: string
+}
+export interface Genre {
+  id: number
+  name: string
+}
+export interface Language {
+  code: string
+  name: string
+}
+export interface Country {
+  code: string
+  name: string
+}
+export interface MovieImage {
+  path: string
+}
+export interface Catalogue {
+  genres: Genre[]
+  languages: Language[]
+  images: { base: string; posters: string[]; backdrops: string[] }
+}
+export interface Summary {
+  id: number
+  title: string
+  original: string | null
+  year: number | null
+  language: string | null
+  poster: MovieImage | null
+}
+export interface Results {
+  page: number
+  pages: number
+  total: number
+  films: Summary[]
+}
+export interface Credit {
+  name: string
+  role: string | null
+}
+export interface Video {
+  site: 'YouTube' | 'Vimeo'
+  key: string
+  official: boolean
+}
+export interface Film extends Summary {
+  backdrop: MovieImage | null
+  runtime: number | null
+  genres: Genre[]
+  countries: Country[]
+  synopsis: string | null
+  rating: number | null
+  votes: number | null
+  cast: Credit[]
+  crew: Credit[]
+  trailers: Video[]
+  related: Summary[]
+}

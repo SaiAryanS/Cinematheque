@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" fill="#790b13" />
+  <g stroke="#fff0dc" stroke-width="2.3">
+    <path id="beam" d="M24 3v15m0 12v15"/>
+    <use href="#beam" transform="rotate(20 24 24)"/><use href="#beam" transform="rotate(40 24 24)"/>
+    <use href="#beam" transform="rotate(60 24 24)"/><use href="#beam" transform="rotate(80 24 24)"/>
+    <use href="#beam" transform="rotate(100 24 24)"/><use href="#beam" transform="rotate(120 24 24)"/>
+    <use href="#beam" transform="rotate(140 24 24)"/><use href="#beam" transform="rotate(160 24 24)"/>
+  </g>
+</svg>

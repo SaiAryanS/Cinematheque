@@ -1,0 +1,32 @@
+{
+  "the-human-condition": {
+    "featured": { "id": 489, "title": "Good Will Hunting", "year": 1997 },
+    "truman": { "id": 37165, "title": "The Truman Show", "year": 1998 },
+    "udaan": { "id": 45316, "title": "Udaan", "year": 2010 },
+    "poets": { "id": 207, "title": "Dead Poets Society", "year": 1989 },
+    "jersey": { "id": 592898, "title": "Jersey", "year": 2019 },
+    "happyness": { "id": 1402, "title": "The Pursuit of Happyness", "year": 2006 },
+    "shawshank": { "id": 278, "title": "The Shawshank Redemption", "year": 1994 },
+    "mitty": { "id": 116745, "title": "The Secret Life of Walter Mitty", "year": 2013 }
+  },
+  "love-loss": {
+    "featured": { "id": 455470, "title": "Meri Pyaari Bindu", "year": 2017 },
+    "hasee": { "id": 251626, "title": "Hasee Toh Phasee", "year": 2014 },
+    "sunrise": { "id": 76, "title": "Before Sunrise", "year": 1995 },
+    "past": { "id": 666277, "title": "Past Lives", "year": 2023 },
+    "reunion": { "id": 441717, "title": "96", "year": 2018 },
+    "aashiqui": { "id": 192558, "title": "Aashiqui 2", "year": 2013 },
+    "sunshine": { "id": 38, "title": "Eternal Sunshine of the Spotless Mind", "year": 2004 },
+    "la": { "id": 313369, "title": "La La Land", "year": 2016 }
+  },
+  "beyond-the-frame": {
+    "featured": { "id": 335984, "title": "Blade Runner 2049", "year": 2017 },
+    "war": { "id": 530915, "title": "1917", "year": 2019 },
+    "dune": { "id": 693134, "title": "Dune: Part Two", "year": 2024 },
+    "space": { "id": 157336, "title": "Interstellar", "year": 2014 },
+    "hotel": { "id": 120467, "title": "The Grand Budapest Hotel", "year": 2014 },
+    "fall": { "id": 14784, "title": "The Fall", "year": 2008, "premiere": 2006 },
+    "mood": { "id": 843, "title": "In the Mood for Love", "year": 2000 },
+    "rrr": { "id": 579974, "title": "RRR", "year": 2022 }
+  }
+}

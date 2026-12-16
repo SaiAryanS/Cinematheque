@@ -1,0 +1,54 @@
+node_modules
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+.DS_Store
+.env*
+!.env.example
+
+.venv/
+__pycache__/
+.pytest_cache/
+test-results-visual/
+
+# Local credentials and Python environments
+env
+venv/
+*.env
+*.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.npmrc
+
+# Development caches and generated reports
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+.cache/
+.vite/
+.eslintcache
+.coverage
+htmlcov/
+blob-report/
+build/
+
+# Local databases, including SQLite journals
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.duckdb
+
+# Desktop metadata
+Thumbs.db
+Desktop.ini
+._*

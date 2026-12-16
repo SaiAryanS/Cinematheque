@@ -1,0 +1,27 @@
+# Phase 3A · Complete
+
+17 December 2026
+
+Three permanent exhibitions now connect nine chapters and 24 verified films to the archive and saved films. Preserved the introductory studies and exercises. Added original essays, notes, centrepieces, chapter links, reflections and film backlinks. See [architecture](docs/ARCHITECTURE.md#permanent-exhibitions) and [selection and caching](docs/TMDB_INTEGRATION.md#exhibition-selection).
+
+- 25 backend and 17 unit tests passed. The full browser run passed 50 of 52. Two navigation checks exposed an overlapping note. After correcting the layout, all four exhibition cases passed in targeted Chromium and WebKit reruns, including mobile bookmark geometry.
+- Ruff, ESLint, Prettier, TypeScript and production build passed. Live checks confirmed all 24 IDs, titles, years and poster paths, three directors and backdrops, plus saving Udaan and returning from its detail page.
+- Production preview used Chromium at 1440 and WebKit at 768 and 390 CSS pixels. Backdrops selected original on desktop and high-density tablet, w780 on phone. Local review images are in test-results-visual/3a. Mobile chapter corrections verified by geometry after reaching the six-capture limit. Physical devices and screen readers remain unverified.
+
+Phase 3B is reserved for the Director’s Room. No new dependencies, push or deployment.
+
+# Phase 2.1 · Complete
+
+17 December 2026
+
+- Retained the museum layout. Removed the 1280px backdrop ceiling on large and high-density screens. Increased detail poster resolution and kept responsive gallery thumbnails. See [measurements](docs/IMAGERY.md).
+- Unified archive search and native selects, keyboard focus, clear action, reset and responsive layouts. No new dependencies.
+- Live comparison used Good Will Hunting, Aashiqui 2, Dune: Part Two and a missing-art record. Local report in test-results-visual/index.html. Aashiqui 2 remains limited to 1280 × 720. Larger originals increase bandwidth and decode cost.
+
+## Verification
+
+23 Pytest, 16 Vitest and 48 Playwright checks passed. Ruff, ESLint, TypeScript, Prettier and production build passed. Tested Chromium and Playwright WebKit on macOS with emulated DPR and viewport sizes. Native Safari menus, physical mobile devices and screen readers remain unverified.
+
+## Next
+
+Review media permissions, retention and commercial terms before release. Phase 3 remains pending. No deployment or push.

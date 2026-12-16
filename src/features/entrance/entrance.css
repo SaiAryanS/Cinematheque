@@ -1,0 +1,182 @@
+.entrance {
+  width: 96%;
+  margin: auto;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 45% 52%;
+  justify-content: space-between;
+  padding-block: clamp(3rem, 7.5svh, 7rem);
+}
+.eyebrow,
+.caption,
+figcaption {
+  display: flex;
+  align-items: center;
+}
+.eyebrow {
+  gap: 1rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 3rem;
+  height: 1px;
+  background: var(--accent);
+}
+.eyebrow .label {
+  letter-spacing: 0.18em;
+}
+.intro h1 {
+  font: 400 min(8.65vw, 10.38rem)/0.94 var(--display);
+  letter-spacing: -0.047em;
+  margin: clamp(1.75rem, 3.3svh, 3rem) 0 clamp(1.5rem, 3.6svh, 3rem) -0.035em;
+}
+.intro h1 span {
+  display: block;
+}
+.intro em {
+  font-weight: 400;
+  letter-spacing: -0.039em;
+}
+.intro p {
+  max-width: min(96%, 23em);
+  font-size: clamp(1rem, 1.22vw, 1.28rem);
+  line-height: 1.65;
+  color: var(--secondary);
+  margin-bottom: clamp(2rem, 4.8svh, 4rem);
+  text-wrap: balance;
+}
+.viewer {
+  min-width: 0;
+}
+.gate {
+  position: relative;
+}
+.gate::before,
+.gate::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background:
+    linear-gradient(currentColor 0 0) top left,
+    linear-gradient(currentColor 0 0) top right,
+    linear-gradient(currentColor 0 0) bottom left,
+    linear-gradient(currentColor 0 0) bottom right;
+  background-size: 12px 1px;
+  background-repeat: no-repeat;
+  color: var(--secondary);
+}
+.gate::after {
+  background-size: 1px 12px;
+}
+.gate .negative {
+  aspect-ratio: 1.32;
+}
+.gate img {
+  object-position: 70% 50%;
+}
+figcaption {
+  justify-content: space-between;
+  margin-top: clamp(1.4rem, 3.2svh, 2.25rem);
+}
+.caption {
+  gap: 1rem;
+}
+.caption .label {
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+}
+.slash {
+  margin-inline: 0.18em;
+  color: var(--secondary);
+}
+.caption em {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font: italic 500 clamp(1.2rem, 1.52vw, 1.8rem)/1.15 var(--display);
+}
+.caption em::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--border);
+}
+@media (max-width: 1100px) {
+  .entrance {
+    width: 98%;
+  }
+  .eyebrow {
+    gap: 0.7rem;
+  }
+  .eyebrow .label {
+    font-size: 0.63rem;
+  }
+  .caption,
+  .caption em {
+    gap: 0.65rem;
+  }
+  .caption em::before {
+    width: 1rem;
+  }
+}
+@media (max-width: 880px) {
+  .entrance {
+    grid-template-columns: 100%;
+    width: min(100%, 38rem);
+    gap: 3.75rem;
+    padding-block: 3.5rem 2.25rem;
+  }
+  .intro h1 {
+    font-size: min(18.85vw, 7.7rem);
+    margin-block: 1.35rem 1.45rem;
+  }
+  .intro p {
+    max-width: 24rem;
+  }
+  .gate .negative {
+    aspect-ratio: 1.5;
+  }
+  .gate::before,
+  .gate::after {
+    inset: -8px;
+  }
+  .viewer {
+    margin: 0 0.5rem;
+  }
+}
+@media (max-width: 540px) {
+  .entrance {
+    padding-block: 2.65rem 1.8rem;
+    gap: 3rem;
+  }
+  .eyebrow::before {
+    width: 2rem;
+  }
+  .intro p {
+    font-size: 0.94rem;
+    margin-bottom: 1.6rem;
+    max-width: 23em;
+  }
+  .caption {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.2rem;
+  }
+  .caption .label {
+    font-size: 0.59rem;
+  }
+  .caption em::before {
+    display: none;
+  }
+  figcaption {
+    margin-top: 1.25rem;
+  }
+}
+@media (min-width: 881px) and (min-aspect-ratio: 5/3) {
+  .entrance {
+    padding-block: 2rem;
+  }
+  .gate .negative {
+    aspect-ratio: 1.45;
+  }
+}

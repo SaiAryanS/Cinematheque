@@ -1,0 +1,211 @@
+.exhibition {
+  overflow-wrap: anywhere;
+  --space: clamp(3rem, 6vw, 7rem);
+}
+.exhibition :is(.curator, .chapter, .centrepiece, .farewell) {
+  padding-block: var(--space);
+}
+.exhibition :is(.paper, .centrepiece) {
+  box-shadow: 0 0 0 100vmax var(--background);
+  clip-path: inset(0 -100vmax);
+}
+.exhibition section:focus-visible {
+  outline-offset: -2px;
+}
+.exhibition :is(h2, h3),
+.farewell p {
+  font: 500 clamp(2.6rem, 5.2vw, 6.6rem)/0.98 var(--display);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  margin-top: 1rem;
+}
+.exhibition :is(.curator, .chapter) .label,
+.curator nav a {
+  color: var(--secondary);
+}
+.curator,
+.chapter header {
+  display: grid;
+  grid-template-columns: 46% 46%;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.curator p,
+.chapter p {
+  line-height: 1.75;
+  max-width: 58ch;
+}
+.curator p + p {
+  margin-top: 1em;
+}
+.curator nav {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 4vw;
+  padding-top: 1rem;
+}
+.curator nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+.curator nav a:hover,
+.work-link:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.exhibition .centrepiece {
+  --background: var(--midnight);
+  background: var(--background);
+  padding-top: 1rem;
+}
+.centrepiece .film-intro {
+  margin-bottom: 0;
+  align-items: start;
+}
+.centrepiece .film-intro .label,
+.farewell .label {
+  color: var(--ivory);
+}
+.centrepiece .film-scene {
+  margin-top: 1rem;
+}
+.chapter header {
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 5rem);
+}
+.chapter header p {
+  font: italic 500 clamp(1.5rem, 2.05vw, 2.4rem)/1.18 var(--display);
+  max-width: 34ch;
+}
+.works {
+  display: grid;
+  gap: 4vw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.work {
+  display: grid;
+  align-content: start;
+  grid-template-columns: 40% 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 1rem 6%;
+}
+.work-poster {
+  display: block;
+  grid-row: 1/3;
+  align-self: start;
+}
+.work-caption {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+.work h3 {
+  font-size: clamp(1.9rem, 2.6vw, 3.4rem);
+  margin-top: 0.45rem;
+}
+.work .save {
+  position: static;
+  flex: none;
+  background: transparent;
+}
+.work p {
+  font-size: clamp(0.94rem, 1.06vw, 1.15rem);
+}
+.triptych {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6vw;
+}
+@media (min-width: 801px) {
+  .triptych .work {
+    display: block;
+  }
+  .triptych .work-poster {
+    width: 78%;
+    margin: 0 auto 1.7rem;
+  }
+  .triptych .work p {
+    margin-top: 1rem;
+  }
+}
+.exhibition .missing small {
+  font: 400 0.75rem/1.4 var(--body);
+}
+.farewell {
+  border-top: 1px solid var(--border);
+}
+.farewell p {
+  font-size: clamp(2rem, 4vw, 5rem);
+  max-width: 33ch;
+  font-style: italic;
+  margin-bottom: 3rem;
+}
+@media (max-width: 1100px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .pair .work {
+    grid-template-columns: 28% 1fr;
+  }
+  .triptych {
+    gap: 3vw;
+  }
+
+  .triptych .work-poster {
+    width: 100%;
+  }
+}
+@media (max-width: 800px) {
+  .curator,
+  .chapter header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .curator nav {
+    display: grid;
+    margin-top: 0;
+  }
+  .triptych {
+    grid-template-columns: 1fr;
+  }
+  .works {
+    gap: 2.5rem;
+  }
+  .works .work {
+    grid-template-columns: 30% 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .works .work {
+    grid-template-columns: 33% 1fr;
+    align-items: center;
+  }
+  .work-poster {
+    grid-row: 1;
+  }
+  .work-caption {
+    flex-direction: column;
+  }
+  .work .save {
+    margin-left: -11px;
+  }
+  .works .work p {
+    grid-column: 1/-1;
+  }
+  .work h3 {
+    font-size: clamp(1.6rem, 6.8vw, 2.2rem);
+  }
+  .farewell .visit {
+    margin-top: 0;
+  }
+}

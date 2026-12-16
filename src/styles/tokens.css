@@ -1,0 +1,41 @@
+:root {
+  --burgundy: #790b13;
+  --ivory: #fff0dc;
+  --midnight: #260609;
+  --rose: #b76a60;
+  --gold: #b69a68;
+  --ink: #171311;
+  --background: var(--burgundy);
+  --surface: var(--ivory);
+  --text: var(--ivory);
+  --secondary: color-mix(in srgb, var(--text) 84%, var(--background));
+  --border: color-mix(in srgb, var(--text) 35%, transparent);
+  --accent: var(--gold);
+  --focus: var(--ivory);
+  --action: var(--ivory);
+  --on-action: var(--burgundy);
+  --hover: var(--midnight);
+  --on-hover: var(--ivory);
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body: Inter, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hover-time: 200ms;
+  --page-time: 320ms;
+}
+dialog,
+.paper {
+  --background: var(--ivory);
+  --surface: var(--midnight);
+  --text: var(--midnight);
+  --secondary: var(--burgundy);
+  --border: color-mix(in srgb, var(--text) 30%, transparent);
+  --accent: var(--rose);
+  --focus: var(--burgundy);
+  --action: var(--burgundy);
+  --on-action: var(--ivory);
+  --hover: var(--midnight);
+  --on-hover: var(--ivory);
+  color: var(--text);
+  background: var(--background);
+}

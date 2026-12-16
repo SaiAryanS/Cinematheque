@@ -1,0 +1,572 @@
+.archive {
+  flex: 1;
+  padding-block: 0.25rem 4rem;
+  box-shadow: 0 0 0 100vmax var(--background);
+  clip-path: inset(0 -100vmax);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.archive.paper {
+  --text: var(--burgundy);
+  color: var(--text);
+}
+.archive .folio {
+  border-bottom: 1px solid var(--border);
+}
+.archive-return,
+.film-pages button,
+.film-actions,
+.save-full,
+.title-search span {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.archive-return {
+  min-height: 44px;
+  font-size: 0.86rem;
+}
+.archive-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: clamp(2rem, 3.8vw, 5rem) 0;
+}
+.archive-heading h1,
+.film-intro h1 {
+  font: 400 clamp(3.2rem, 7.75vw, 9rem)/0.98 var(--display);
+  letter-spacing: -0.047em;
+}
+.archive-heading p {
+  font: italic 500 clamp(1.3rem, 1.9vw, 2.15rem)/1.2 var(--display);
+}
+.archive-tabs,
+.film-count,
+.film-pages,
+.film-credits li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.archive-tabs {
+  justify-content: start;
+  gap: clamp(0.8rem, 3vw, 3rem);
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--border);
+}
+.archive-tabs a {
+  padding-block: 0.95rem;
+  border-bottom: 2px solid transparent;
+}
+.archive-tabs [aria-current] {
+  border-color: currentColor;
+  font-weight: 600;
+}
+.archive-tabs a:last-child {
+  margin-left: auto;
+}
+.film-filters {
+  display: flex;
+  gap: 3%;
+  align-items: end;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.film-filters label,
+.film-facts dt,
+.missing small {
+  font: 0.69rem/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.film-filters > label,
+.title-search {
+  flex: 1;
+  min-width: 0;
+  color: var(--burgundy);
+  position: relative;
+  --line: color-mix(in srgb, var(--burgundy) 65%, transparent);
+}
+.film-filters .title-search {
+  flex: 3;
+}
+.title-search label {
+  display: block;
+}
+.film-filters select,
+.title-search span {
+  height: 48px;
+  margin-top: 0.35rem;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  transition: border-color var(--hover-time);
+}
+.film-filters select,
+.film-filters input {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  letter-spacing: normal;
+  font: 400 1rem var(--body);
+  text-transform: none;
+  text-overflow: ellipsis;
+  outline: none;
+}
+.film-filters select {
+  cursor: pointer;
+  padding: 0 1.55rem 0 0;
+}
+.film-filters > label::after {
+  content: '';
+  position: absolute;
+  width: 0.52rem;
+  height: 0.52rem;
+  right: 0.45rem;
+  bottom: 22px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.film-filters > label:has(select:open)::after {
+  transform: translateY(3px) rotate(225deg);
+}
+.film-filters option {
+  background: var(--ivory);
+  color: var(--ink);
+}
+.film-filters option:checked {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+.title-search input {
+  padding: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.title-search input::placeholder {
+  color: color-mix(in srgb, var(--ink) 67%, var(--ivory));
+  opacity: 1;
+}
+.title-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+.title-search svg {
+  flex: none;
+}
+.title-search button,
+.filter-reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+}
+.title-search button {
+  min-width: 36px;
+}
+.title-search button:focus-visible {
+  outline-offset: -5px;
+  border-radius: 50%;
+}
+.filter-reset {
+  height: 48px;
+  font-size: 0.875rem;
+}
+.filter-reset:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.film-filters > label:hover,
+.title-search:hover {
+  --line: var(--burgundy);
+}
+.film-filters select:focus,
+.title-search:focus-within span {
+  border-bottom: 3px solid var(--burgundy);
+}
+.film-filters > label:focus-within,
+.title-search:focus-within label {
+  font-weight: 600;
+}
+.film-filters > label:has(:disabled),
+.title-search:has(input:disabled),
+.filter-reset:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.film-filters :disabled {
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .film-filters select:focus,
+  .title-search:focus-within span {
+    outline: 2px solid Highlight;
+  }
+}
+.film-art picture,
+.film-scene picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 601px) {
+  .film-scene:not([data-study]) img {
+    object-position: 50% 22%;
+  }
+}
+.film-count {
+  padding-block: 1.6rem;
+}
+.result-state {
+  padding-block: 5rem;
+  font-size: 1.1rem;
+  line-height: 2;
+}
+.posters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3.5rem 2.4vw;
+}
+.posters li {
+  position: relative;
+}
+.record {
+  display: block;
+}
+.film-art,
+.film-scene {
+  background: var(--ink);
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 2/3;
+  color: var(--ivory);
+}
+.film-art img,
+.film-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-art[data-study] img {
+  filter: sepia(0.3);
+}
+.film-art[data-study='plaza'] img {
+  object-position: 61%;
+  filter: sepia(0.24) brightness(0.82);
+}
+.film-art[data-study='studio'] img {
+  object-position: 8%;
+}
+.film-art[data-study='projectionist'] img {
+  object-position: 35%;
+}
+.film-art[data-study='platform'] img {
+  object-position: 53%;
+}
+.study-title {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28% 7% 9%;
+  background: linear-gradient(transparent, rgba(23, 19, 17, 0.94));
+  text-align: center;
+  color: var(--ivory);
+  font: italic 500 min(3.1vw, 3.5rem)/0.99 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+[data-study='plaza'] .study-title,
+[data-study='auditorium'] .study-title {
+  inset: 0 0 auto;
+  padding: 9% 6% 25%;
+  font-style: normal;
+  background: linear-gradient(var(--midnight), transparent);
+}
+[data-study='platform'] .study-title,
+[data-study='projectionist'] .study-title {
+  background: linear-gradient(transparent, var(--burgundy));
+}
+[data-study='studio'] .study-title {
+  font-style: normal;
+  text-align: left;
+}
+.missing {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 1rem;
+  height: 100%;
+  font-size: 2rem;
+  background: var(--midnight);
+  border: 1px solid var(--border);
+}
+.record-name {
+  display: block;
+  margin: 1rem 2.4rem 0.4rem 0;
+  font: 600 clamp(1.45rem, 2vw, 2.25rem)/1.06 var(--display);
+  letter-spacing: -0.025em;
+}
+.record bdi {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 0.55rem;
+}
+.record .label {
+  font-size: 0.66rem;
+}
+.save {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  color: var(--text);
+  background: var(--background);
+}
+.posters li {
+  container-type: inline-size;
+}
+.save {
+  top: calc(150cqw + 4px);
+}
+.record:hover .record-name,
+.archive-return:hover,
+.archive-tabs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.save:hover {
+  outline: 1px solid var(--border);
+}
+.film-pages {
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+}
+.film-pages button {
+  min-height: 44px;
+}
+.film-pages button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.screening {
+  --background: var(--midnight);
+  background: var(--background);
+}
+.film-scene {
+  aspect-ratio: 3.7;
+  margin-top: 2rem;
+}
+.film-scene[data-study] {
+  filter: sepia(0.25);
+}
+.film-intro {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  gap: 6%;
+  margin: 3rem 4%;
+}
+.film-scene + .film-intro > div:first-child {
+  margin-top: -7vw;
+  position: relative;
+  border: 6px solid var(--midnight);
+}
+.film-intro h1 {
+  font-size: clamp(3rem, 6vw, 7.25rem);
+  margin: 0.9rem 0;
+}
+.director {
+  font: italic 500 1.7rem/1.25 var(--display);
+  margin-top: 0.8rem;
+}
+.synopsis {
+  max-width: 62ch;
+  line-height: 1.75;
+  margin-block: 1.6rem;
+  color: var(--secondary);
+}
+.film-actions {
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+.save-full {
+  background: var(--action);
+  color: var(--on-action);
+  padding: 0.9rem 1.4rem;
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+.film-actions .visit {
+  margin: 0;
+}
+.film-facts,
+.film-credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 7%;
+}
+.film-facts:not(:empty) {
+  border-block: 1px solid var(--border);
+  padding: 2rem 0;
+}
+.film-facts dd {
+  margin-top: 0.5rem;
+}
+.film-credits section {
+  flex: 1 1 20rem;
+}
+.film-credits li {
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+  padding: 1rem 0;
+}
+.film-credits li span {
+  text-align: right;
+  color: var(--secondary);
+}
+.screening h2 {
+  font: 500 clamp(2.4rem, 4vw, 5rem)/1 var(--display);
+  letter-spacing: -0.04em;
+  margin: 3rem 0 1.6rem;
+}
+@media (max-width: 900px) {
+  .posters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .study-title {
+    font-size: 4.2vw;
+  }
+  .film-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .film-filters .title-search {
+    grid-column: 1/-1;
+  }
+  .filter-reset {
+    justify-self: start;
+  }
+  .film-intro {
+    margin-inline: 0;
+    grid-template-columns: 28% minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .archive .folio {
+    gap: 0.3rem 0.8rem;
+  }
+  .archive .folio .label {
+    font-size: 0.57rem;
+  }
+  .archive-heading h1 {
+    font-size: 12.4vw;
+  }
+  .archive-heading p {
+    font-size: 1.22rem;
+  }
+  .archive-tabs {
+    font-size: 0.81rem;
+  }
+  .film-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.95rem;
+    padding: 1.3rem 0 0.7rem;
+  }
+  .film-filters label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+  .film-filters select,
+  .film-filters input {
+    font-size: 1rem;
+  }
+  .posters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 4vw;
+  }
+  .record-name {
+    font-size: 1.36rem;
+    margin-right: 1.6rem;
+  }
+  .save {
+    width: 32px;
+    height: 42px;
+    right: -5px;
+  }
+  .record .label {
+    font-size: 0.57rem;
+  }
+  .record bdi {
+    font-size: 0.77rem;
+  }
+  .study-title {
+    font-size: 6vw;
+  }
+  .film-scene {
+    aspect-ratio: 1.7;
+    margin-top: 1rem;
+  }
+  .film-intro {
+    display: block;
+    margin: 1rem 0 2rem;
+  }
+  .film-intro > div:first-child {
+    width: 37%;
+    margin-bottom: 1.5rem;
+  }
+  .film-scene + .film-intro > div:first-child {
+    margin: -24vw 0 1.3rem 1rem;
+    border-width: 4px;
+  }
+  .film-intro .study-title {
+    font-size: 4.7vw;
+  }
+  .film-intro h1 {
+    font-size: 12vw;
+  }
+  .film-pages {
+    font-size: 0.8rem;
+  }
+}
+.film-art[data-edition='7'] {
+  background: var(--burgundy);
+}
+[data-edition='7'] img {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  height: 56%;
+  border-radius: 50%;
+}
+[data-edition='7'] .study-title {
+  background: none;
+  padding: 0 5% 9%;
+}
+[data-edition='8'] img {
+  height: 64%;
+  margin-top: 28%;
+  filter: sepia(0.55);
+}
+[data-edition='8'] .study-title {
+  background: var(--ink);
+  font-size: 11cqw;
+  padding: 5%;
+}
+.missing-scene {
+  background: var(--ink) url('../../assets/auditorium.avif') center 55% / cover;
+}
