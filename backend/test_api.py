@@ -248,3 +248,86 @@ def test_offline_selections(run):
     assert len(rows.json()) == 7
     assert film.json()["title"] == "96"
     assert film.json()["poster"] is None
+
+
+def test_people_and_directing_credits(run):
+    calls = []
+
+    def upstream(request):
+        calls.append(request.url.path)
+        person = {"id": 5, "name": "A", "profile_path": "/portrait.jpg"}
+        if request.url.path.endswith("search/person"):
+            assert request.url.params["include_adult"] == "false"
+            return httpx.Response(200, json={"results": [person], "total_pages": 1})
+        assert request.url.params["append_to_response"] == "movie_credits"
+        credits = [
+            {"job": job, "id": i, "title": "Film"}
+            for i, job in enumerate(
+                ["Actor", "Writer", "Producer", "Assistant Director", "Director"], 1
+            )
+        ]
+        credits.append(credits[-1])
+        return httpx.Response(
+            200,
+            json={**person, "movie_credits": {"crew": credits, "cast": [{"id": 17}]}},
+        )
+
+    a, b, c, d = run(
+        ["people?query=A", "people?query=A", "people/5", "people/5"], upstream
+    )
+    assert calls == ["/3/search/person", "/3/person/5"]
+    assert a.json() == b.json() and a.json()["results"][0]["portrait"] == {
+        "path": "/portrait.jpg"
+    }
+    assert c.json() == d.json()
+    assert [f["id"] for f in c.json()["films"]] == [5]
+    assert c.json()["films"][0]["year"] is None
+
+
+def test_person_errors_and_fixtures(run):
+    assert [
+        r.status_code for r in run(["people/0", "people?query=%20", "people/1"])
+    ] == [422, 422, 503]
+    film, person = run(["films/205017", "people/223853"], mode="fixture")
+    assert film.json()["crew"][0]["id"] == person.json()["id"] == 223853
+
+
+def test_timeline_offline_records(run):
+    old, star, moon = run(["films/11", "films/1000000011", "films/775"], mode="fixture")
+    assert old.json()["title"] != star.json()["title"] == "Star Wars"
+    assert moon.json()["year"] == 1902
+    assert moon.json()["poster"] is None
+
+
+def test_expanded_timeline_fixture_details(run):
+    from fixtures import _landmarks
+
+    assert sum(bool(film.crew) for film in _landmarks.values()) == 40
+    responses = run([f"films/{key}" for key in _landmarks], mode="fixture")
+    for film, response in zip(_landmarks.values(), responses, strict=True):
+        detail = response.json()
+        assert (detail["id"], detail["year"], detail["title"]) == (
+            film.id, film.year, film.title
+        )
+
+
+def test_ray_fixture_directing_links(run):
+    ids = [5801, 897, 896, 822, 35790, 60567]
+    profile, *films = run(
+        ["people/12160", *[f"films/{key}" for key in ids]], mode="fixture"
+    )
+    assert [film["id"] for film in profile.json()["films"]] == ids
+    for response in films:
+        film = response.json()
+        assert film["language"] == "bn" and film["original"]
+        assert any(c["id"] == 12160 and c["role"] == "Director" for c in film["crew"])
+
+
+def test_atlas_offline_details(run):
+    from fixtures import _regional
+
+    details = run([f"films/{key}" for key in _regional], mode="fixture")
+    for film, response in zip(_regional.values(), details, strict=True):
+        assert response.status_code == 200
+        detail = response.json()
+        assert (detail["id"], detail["year"]) == (film.id, film.year)

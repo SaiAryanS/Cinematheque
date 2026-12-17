@@ -1,0 +1,549 @@
+{
+  "26910": {
+    "id": 26910,
+    "title": "Anbe Sivam",
+    "year": 2003,
+    "original": "அன்பே சிவம்",
+    "language": "ta",
+    "poster": "/nT556HbikCCLABe8xQ4zQ2QIb0O.jpg",
+    "backdrop": "/9QaebfA43SkffIy6sDFje5q0jdk.jpg",
+    "directors": [{ "name": "Sundar C", "id": 584275 }]
+  },
+  "45316": {
+    "id": 45316,
+    "title": "Udaan",
+    "year": 2010,
+    "original": "उड़ान",
+    "language": "hi",
+    "poster": "/8dQmrGk0WRPiCwiiGdIxnY5s8Pc.jpg",
+    "backdrop": "/ddkcwMd6H7kGfgqntkt2Af52mgl.jpg",
+    "directors": [{ "name": "Vikramaditya Motwane", "id": 223853 }]
+  },
+  "894803": {
+    "id": 894803,
+    "title": "Sita Ramam",
+    "year": 2022,
+    "original": "సీతా రామం",
+    "language": "te",
+    "poster": "/t1O94ZBzsQXJihtVkrsStRLyUDR.jpg",
+    "backdrop": "/28EqsZDeEAy4VMZfrYbiyJZznKn.jpg",
+    "directors": [{ "name": "Hanu Raghavapudi", "id": 1135092 }]
+  },
+  "548": {
+    "id": 548,
+    "title": "Rashomon",
+    "year": 1950,
+    "original": "羅生門",
+    "language": "ja",
+    "poster": "/ijWibsAU1iBcCD8tuIZfTmDzMVE.jpg",
+    "backdrop": "/tDn1dA52bQH9B85vilHeU7C83W1.jpg",
+    "directors": [{ "name": "Akira Kurosawa", "id": 5026 }]
+  },
+  "18148": {
+    "id": 18148,
+    "title": "Tokyo Story",
+    "year": 1953,
+    "original": "東京物語",
+    "language": "ja",
+    "poster": "/g2YbTYKpY7N2yDSk7BfXZ18I5QV.jpg",
+    "backdrop": "/jLq0ol1f0ZKXni9R9GsPBcyPrNN.jpg",
+    "directors": [{ "name": "Yasujirō Ozu", "id": 95501 }]
+  },
+  "14537": {
+    "id": 14537,
+    "title": "Harakiri",
+    "year": 1962,
+    "original": "切腹",
+    "language": "ja",
+    "poster": "/5konZnIbcAxZjP616Cz5o9bKEfW.jpg",
+    "backdrop": "/5UOJ8wYxblPNE9KIdzbGCUC7gti.jpg",
+    "directors": [{ "name": "Masaki Kobayashi", "id": 76978 }]
+  },
+  "129": {
+    "id": 129,
+    "title": "Spirited Away",
+    "year": 2001,
+    "original": "千と千尋の神隠し",
+    "language": "ja",
+    "poster": "/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
+    "backdrop": "/mSDsSDwaP3E7dEfUPWy4J0djt4O.jpg",
+    "directors": [{ "name": "Hayao Miyazaki", "id": 608 }]
+  },
+  "11423": {
+    "id": 11423,
+    "title": "Memories of Murder",
+    "year": 2003,
+    "original": "살인의 추억",
+    "language": "ko",
+    "poster": "/jcgUjx1QcupGzjntTVlnQ15lHqy.jpg",
+    "backdrop": "/6Kn6qW3an3DkPl3MahWemTzrjCt.jpg",
+    "directors": [{ "name": "Bong Joon Ho", "id": 21684 }]
+  },
+  "670": {
+    "id": 670,
+    "title": "Oldboy",
+    "year": 2003,
+    "original": "올드보이",
+    "language": "ko",
+    "poster": "/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg",
+    "backdrop": "/rwf5SUTiEsmfkXAgy15R0UtJUtv.jpg",
+    "directors": [{ "name": "Park Chan-wook", "id": 10099 }]
+  },
+  "290098": {
+    "id": 290098,
+    "title": "The Handmaiden",
+    "year": 2016,
+    "original": "아가씨",
+    "language": "ko",
+    "poster": "/dLlH4aNHdnmf62umnInL8xPlPzw.jpg",
+    "backdrop": "/eUKJrORgXWAMFoBwTqJgwqSFprs.jpg",
+    "directors": [{ "name": "Park Chan-wook", "id": 10099 }]
+  },
+  "491584": {
+    "id": 491584,
+    "title": "Burning",
+    "year": 2018,
+    "original": "버닝",
+    "language": "ko",
+    "poster": "/kXiF80o74fE9gf3Utf9moAI7ar0.jpg",
+    "backdrop": "/qQEt2FqF8McryFBNX30dyDJKiEK.jpg",
+    "directors": [{ "name": "Lee Chang-dong", "id": 96657 }]
+  },
+  "705996": {
+    "id": 705996,
+    "title": "Decision to Leave",
+    "year": 2022,
+    "original": "헤어질 결심",
+    "language": "ko",
+    "poster": "/zI8KZ4EdLUymWKX1YEkpZ0gtPUa.jpg",
+    "backdrop": "/y7efrL5RlIRsGfrhcaiP35V1x2g.jpg",
+    "directors": [{ "name": "Park Chan-wook", "id": 10099 }]
+  },
+  "9056": {
+    "id": 9056,
+    "title": "Police Story",
+    "year": 1985,
+    "original": "警察故事",
+    "language": "cn",
+    "poster": "/1eFB0Iy1TMU4VO5hMcoCE064JAT.jpg",
+    "backdrop": "/eYDAnSidN4rIEuneS5gEJkTyk3l.jpg",
+    "directors": [{ "name": "Jackie Chan", "id": 18897 }]
+  },
+  "11471": {
+    "id": 11471,
+    "title": "A Better Tomorrow",
+    "year": 1986,
+    "original": "英雄本色",
+    "language": "cn",
+    "poster": "/uxZIWxOm2yonHyjLARzW37aEZjF.jpg",
+    "backdrop": "/o3NOUSFVCHjQFUUvS6OYPvC4sBE.jpg",
+    "directors": [{ "name": "John Woo", "id": 11401 }]
+  },
+  "11104": {
+    "id": 11104,
+    "title": "Chungking Express",
+    "year": 1994,
+    "original": "重慶森林",
+    "language": "cn",
+    "poster": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+    "backdrop": "/8e6avmXiqurj5LHkmdHBq6rc5jm.jpg",
+    "directors": [{ "name": "Wong Kar-wai", "id": 12453 }]
+  },
+  "11220": {
+    "id": 11220,
+    "title": "Fallen Angels",
+    "year": 1995,
+    "original": "墮落天使",
+    "language": "cn",
+    "poster": "/yyM9BPdwttK5LKZSLvHae7QPKo1.jpg",
+    "backdrop": "/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+    "directors": [{ "name": "Wong Kar-wai", "id": 12453 }]
+  },
+  "10775": {
+    "id": 10775,
+    "title": "Infernal Affairs",
+    "year": 2002,
+    "original": "無間道",
+    "language": "cn",
+    "poster": "/gix9thDBXfjJ8M7rYbihqbQGBcP.jpg",
+    "backdrop": "/4Mm5l3TcKGynSNto0eyRJgBrkJ7.jpg",
+    "directors": [
+      { "name": "Alan Mak Siu-fai", "id": 66718 },
+      { "name": "Andrew Lau Wai-keung", "id": 65994 }
+    ]
+  },
+  "49982": {
+    "id": 49982,
+    "title": "A City of Sadness",
+    "year": 1989,
+    "original": "悲情城市",
+    "language": "zh",
+    "poster": "/n1aIYLgnrlsUrh77G2OdQT9NV1.jpg",
+    "backdrop": "/fClREI48zqOyESHlP5SZAgFfp3k.jpg",
+    "directors": [{ "name": "Hou Hsiao-hsien", "id": 64992 }]
+  },
+  "10404": {
+    "id": 10404,
+    "title": "Raise the Red Lantern",
+    "year": 1991,
+    "original": "大红灯笼高高挂",
+    "language": "zh",
+    "poster": "/j6MGZpg55cTqlHHwahBtzI2qQg1.jpg",
+    "backdrop": "/9UCHfC9tYojD4mMVBm0boyzYEQq.jpg",
+    "directors": [{ "name": "Zhang Yimou", "id": 607 }]
+  },
+  "10997": {
+    "id": 10997,
+    "title": "Farewell My Concubine",
+    "year": 1993,
+    "original": "霸王别姬",
+    "language": "zh",
+    "poster": "/f54hNIiHNINw3JiUJB2XaQl5wCN.jpg",
+    "backdrop": "/bBiZN1epQTu3F8iFLBuMhc4TRzr.jpg",
+    "directors": [{ "name": "Chen Kaige", "id": 20640 }]
+  },
+  "25538": {
+    "id": 25538,
+    "title": "Yi Yi",
+    "year": 2000,
+    "original": "一一",
+    "language": "zh",
+    "poster": "/mR8dSQZI8X6Z1NClJhFrtJp636z.jpg",
+    "backdrop": "/tAwgmXKnQ6WVczwcIq5LKFr0LDb.jpg",
+    "directors": [{ "name": "Edward Yang", "id": 143035 }]
+  },
+  "79": {
+    "id": 79,
+    "title": "Hero",
+    "year": 2002,
+    "original": "英雄",
+    "language": "zh",
+    "poster": "/1NBtOH3KPU9UUp1vzVHJ8qzdW88.jpg",
+    "backdrop": "/jDz6RYN3nKYtlo7J9IMvGoJit7B.jpg",
+    "directors": [{ "name": "Zhang Yimou", "id": 607 }]
+  },
+  "2346": {
+    "id": 2346,
+    "title": "Still Life",
+    "year": 2006,
+    "original": "三峡好人",
+    "language": "zh",
+    "poster": "/pJYBqUk9zZ3lotYo4711HqWh8QE.jpg",
+    "backdrop": "/8TIRO8lxg3yGRqQNIAE11FFfWZS.jpg",
+    "directors": [{ "name": "Jia Zhangke", "id": 24011 }]
+  },
+  "147": {
+    "id": 147,
+    "title": "The 400 Blows",
+    "year": 1959,
+    "original": "Les Quatre Cents Coups",
+    "language": "fr",
+    "poster": "/12PuU23kkDLvTd0nb8hMlE3oShB.jpg",
+    "backdrop": "/ebRB1IVvJEL6GsJAKNDITBTAgLC.jpg",
+    "directors": [{ "name": "François Truffaut", "id": 1650 }]
+  },
+  "499": {
+    "id": 499,
+    "title": "Cléo from 5 to 7",
+    "year": 1962,
+    "original": "Cléo de 5 à 7",
+    "language": "fr",
+    "poster": "/oelBStY4xpguaplRv15P3Za7Xsr.jpg",
+    "backdrop": "/oyatchDPpS4I9jpIIezFJGrmXcR.jpg",
+    "directors": [{ "name": "Agnès Varda", "id": 6817 }]
+  },
+  "406": {
+    "id": 406,
+    "title": "La Haine",
+    "year": 1995,
+    "original": "La Haine",
+    "language": "fr",
+    "poster": "/OHdz4GxlkcdLubyo7bSoIBkibu.jpg",
+    "backdrop": "/viGCwLxupyoaLsa6hrnu1gYrB0B.jpg",
+    "directors": [{ "name": "Mathieu Kassovitz", "id": 2406 }]
+  },
+  "194": {
+    "id": 194,
+    "title": "Amélie",
+    "year": 2001,
+    "original": "Le Fabuleux Destin d'Amélie Poulain",
+    "language": "fr",
+    "poster": "/nSxDa3M9aMvGVLoItzWTepQ5h5d.jpg",
+    "backdrop": "/6n53UI4mX9QMfe2S0Pgt8mGebY1.jpg",
+    "directors": [{ "name": "Jean-Pierre Jeunet", "id": 2419 }]
+  },
+  "531428": {
+    "id": 531428,
+    "title": "Portrait of a Lady on Fire",
+    "year": 2019,
+    "original": "Portrait de la jeune fille en feu",
+    "language": "fr",
+    "poster": "/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg",
+    "backdrop": "/ivJ5UzT6IzucLVfbZwCCwiJJoBz.jpg",
+    "directors": [{ "name": "Céline Sciamma", "id": 68813 }]
+  },
+  "439": {
+    "id": 439,
+    "title": "La Dolce Vita",
+    "year": 1960,
+    "original": "La dolce vita",
+    "language": "it",
+    "poster": "/dZ2v0DAX4aCZartCzZdg4ZinSW2.jpg",
+    "backdrop": "/eN2NdMeJLNzLYzWIEEoaGzZAsiD.jpg",
+    "directors": [{ "name": "Federico Fellini", "id": 4415 }]
+  },
+  "11216": {
+    "id": 11216,
+    "title": "Cinema Paradiso",
+    "year": 1988,
+    "original": "Nuovo Cinema Paradiso",
+    "language": "it",
+    "poster": "/aRgPnx4aPS96f7CnhJH7IG5dN1A.jpg",
+    "backdrop": "/zoVeIgKzGJzpdG6Gwnr7iOYfIMU.jpg",
+    "directors": [{ "name": "Giuseppe Tornatore", "id": 65314 }]
+  },
+  "637": {
+    "id": 637,
+    "title": "Life Is Beautiful",
+    "year": 1997,
+    "original": "La vita è bella",
+    "language": "it",
+    "poster": "/74hLDKjD5aGYOotO6esUVaeISa2.jpg",
+    "backdrop": "/6aNKD81RHR1DqUUa8kOZ1TBY1Lp.jpg",
+    "directors": [{ "name": "Roberto Benigni", "id": 4818 }]
+  },
+  "851": {
+    "id": 851,
+    "title": "Brief Encounter",
+    "year": 1945,
+    "original": "Brief Encounter",
+    "language": "en",
+    "poster": "/jC9EwLJcGhYMSQAHu2LxkKN5v7O.jpg",
+    "backdrop": "/vKvoOlhhaZCsiGQDvaZQqyGq1oA.jpg",
+    "directors": [{ "name": "David Lean", "id": 12238 }]
+  },
+  "1092": {
+    "id": 1092,
+    "title": "The Third Man",
+    "year": 1949,
+    "original": "The Third Man",
+    "language": "en",
+    "poster": "/vqnFHTx1phgTAsLfxZoejSbMVHA.jpg",
+    "backdrop": "/rLLhOCgAjuvlKmjUqVb7P1UAbUI.jpg",
+    "directors": [{ "name": "Carol Reed", "id": 15378 }]
+  },
+  "947": {
+    "id": 947,
+    "title": "Lawrence of Arabia",
+    "year": 1962,
+    "original": "Lawrence of Arabia",
+    "language": "en",
+    "poster": "/AiAm0EtDvyGqNpVoieRw4u65vD1.jpg",
+    "backdrop": "/eULrEMwgXnWmzdowUfegaw2YYgD.jpg",
+    "directors": [{ "name": "David Lean", "id": 12238 }]
+  },
+  "627": {
+    "id": 627,
+    "title": "Trainspotting",
+    "year": 1996,
+    "original": "Trainspotting",
+    "language": "en",
+    "poster": "/1jUC02qsqS2NxBMFarbIhcQtazV.jpg",
+    "backdrop": "/Aw0z8bUhGljT0ots6udf1MTLEMi.jpg",
+    "directors": [{ "name": "Danny Boyle", "id": 2034 }]
+  },
+  "71": {
+    "id": 71,
+    "title": "Billy Elliot",
+    "year": 2000,
+    "original": "Billy Elliot",
+    "language": "en",
+    "poster": "/mYtqgWCJiXpDeZwjVcC3OQGD8IR.jpg",
+    "backdrop": "/urzflyf41uySpgciGHdQzpcaMOY.jpg",
+    "directors": [{ "name": "Stephen Daldry", "id": 468 }]
+  },
+  "11798": {
+    "id": 11798,
+    "title": "This Is England",
+    "year": 2007,
+    "original": "This Is England",
+    "language": "en",
+    "poster": "/bmhVn89BoAAIziFklH3TusE26H0.jpg",
+    "backdrop": "/9JpS3EPGWVidpVW6LjTlXJ6jrKT.jpg",
+    "directors": [{ "name": "Shane Meadows", "id": 70520 }],
+    "premiere": 2006
+  },
+  "103": {
+    "id": 103,
+    "title": "Taxi Driver",
+    "year": 1976,
+    "original": "Taxi Driver",
+    "language": "en",
+    "poster": "/ekstpH614fwDX8DUln1a2Opz0N8.jpg",
+    "backdrop": "/9uddYYTNcLWpzUkl5iw1RUYhLhY.jpg",
+    "directors": [{ "name": "Martin Scorsese", "id": 1032 }]
+  },
+  "832": {
+    "id": 832,
+    "title": "M",
+    "year": 1931,
+    "original": "M - Eine Stadt sucht einen Mörder",
+    "language": "de",
+    "poster": "/bTdZk3q2DWpBRnLiaaItKFWOVhI.jpg",
+    "backdrop": "/5Pk1rGAtyblh9Xaq72T7ARCQSDQ.jpg",
+    "directors": [{ "name": "Fritz Lang", "id": 68 }]
+  },
+  "216": {
+    "id": 216,
+    "title": "Ali: Fear Eats the Soul",
+    "year": 1974,
+    "original": "Angst essen Seele auf",
+    "language": "de",
+    "poster": "/cRL8j5RhL4YUviwcfTiCVHfrBFM.jpg",
+    "backdrop": "/ih2q5hoclUTICLxMzV31vxgpCzR.jpg",
+    "directors": [{ "name": "Rainer Werner Fassbinder", "id": 2725 }]
+  },
+  "144": {
+    "id": 144,
+    "title": "Wings of Desire",
+    "year": 1987,
+    "original": "Der Himmel über Berlin",
+    "language": "de",
+    "poster": "/iZQs2vUeCzvS1KfZJ6uYNCGJBBV.jpg",
+    "backdrop": "/7TlGXrB4WQ3wbpOCUQnBXseCuOl.jpg",
+    "directors": [{ "name": "Wim Wenders", "id": 2303 }]
+  },
+  "582": {
+    "id": 582,
+    "title": "The Lives of Others",
+    "year": 2006,
+    "original": "Das Leben der Anderen",
+    "language": "de",
+    "poster": "/cVUDMnskSc01rdbyH0tLATTJUdP.jpg",
+    "backdrop": "/uyUdNIzl3FWBRxqeVK4ZQKdGGUS.jpg",
+    "directors": [{ "name": "Florian Henckel von Donnersmarck", "id": 8193 }]
+  },
+  "43984": {
+    "id": 43984,
+    "title": "The Cow",
+    "year": 1969,
+    "original": "گاو",
+    "language": "fa",
+    "poster": "/9MVUDF3o1ihrWSgGSvkF7IPesF9.jpg",
+    "backdrop": "/732Q6M5iyCljGQjymNmGLkPXA3d.jpg",
+    "directors": [{ "name": "Dariush Mehrjui", "id": 120227 }]
+  },
+  "49964": {
+    "id": 49964,
+    "title": "Where Is the Friend's House?",
+    "year": 1987,
+    "original": "خانه‌ی دوست کجاست؟",
+    "language": "fa",
+    "poster": "/xt7eYl1kFZO0ULyegrLLoNRw6DJ.jpg",
+    "backdrop": "/ylBiGZhgBsly0frseG2PvqoYM4o.jpg",
+    "directors": [{ "name": "Abbas Kiarostami", "id": 119294 }]
+  },
+  "30017": {
+    "id": 30017,
+    "title": "Close-Up",
+    "year": 1990,
+    "original": "کلوزآپ ، نمای نزدیک",
+    "language": "fa",
+    "poster": "/m9HG2N9ZKCmNN9qOHJTNyy18wn3.jpg",
+    "backdrop": "/3t1qZqP1e17wQshpPKSqII1OogM.jpg",
+    "directors": [{ "name": "Abbas Kiarostami", "id": 119294 }]
+  },
+  "30020": {
+    "id": 30020,
+    "title": "Taste of Cherry",
+    "year": 1997,
+    "original": "طعم گيلاس",
+    "language": "fa",
+    "poster": "/vgPwjgbSdbYWrS1ty8TIZtmi6Tn.jpg",
+    "backdrop": "/44SNTCSZTdbF5bzgUy4IfPV3DUq.jpg",
+    "directors": [{ "name": "Abbas Kiarostami", "id": 119294 }]
+  },
+  "21334": {
+    "id": 21334,
+    "title": "Children of Heaven",
+    "year": 1997,
+    "original": "بچه‌های آسمان",
+    "language": "fa",
+    "poster": "/jWqh1CJWAEcxckMRrf6ARhIEh0R.jpg",
+    "backdrop": "/9W250lyDDC3P9AgW5ZKGRj7R2Pv.jpg",
+    "directors": [{ "name": "Majid Majidi", "id": 110695 }]
+  },
+  "60243": {
+    "id": 60243,
+    "title": "A Separation",
+    "year": 2011,
+    "original": "جدایی نادر از سیمین",
+    "language": "fa",
+    "poster": "/xQadpnoLokxzN3hRpCPbBGpxsiz.jpg",
+    "backdrop": "/vSQ2FK4LzevXeHeXvEHb7t4I0SW.jpg",
+    "directors": [{ "name": "Asghar Farhadi", "id": 229931 }]
+  },
+  "29263": {
+    "id": 29263,
+    "title": "The Official Story",
+    "year": 1985,
+    "original": "La historia oficial",
+    "language": "es",
+    "poster": "/kkeUKaETggOrR0eW9nzPOIoZkZH.jpg",
+    "backdrop": "/qYQmznfMC433HrX5m58MJB0QOlK.jpg",
+    "directors": [{ "name": "Luis Puenzo", "id": 69315 }]
+  },
+  "666": {
+    "id": 666,
+    "title": "Central Station",
+    "year": 1998,
+    "original": "Central do Brasil",
+    "language": "pt",
+    "poster": "/zJvp7XjQ2LhPbDVYhFXyucs40vR.jpg",
+    "backdrop": "/lrLIy9OFRQg4VkhrCyolfNXJEUH.jpg",
+    "directors": [{ "name": "Walter Salles", "id": 8574 }]
+  },
+  "1391": {
+    "id": 1391,
+    "title": "Y Tu Mamá También",
+    "year": 2001,
+    "original": "Y tu mamá también",
+    "language": "es",
+    "poster": "/aj3rqjab8jfc2fWmcS3H3c5qbur.jpg",
+    "backdrop": "/orIxqUMEcU3DT7qCs16Si8KWjBO.jpg",
+    "directors": [{ "name": "Alfonso Cuarón", "id": 11218 }]
+  },
+  "598": {
+    "id": 598,
+    "title": "City of God",
+    "year": 2002,
+    "original": "Cidade de Deus",
+    "language": "pt",
+    "poster": "/k7eYdWvhYQyRQoU2TB2A2Xu2TfD.jpg",
+    "backdrop": "/uvitbjFU4JqvMwIkMWHp69bmUzG.jpg",
+    "directors": [
+      { "name": "Fernando Meirelles", "id": 8557 },
+      { "name": "Kátia Lund", "id": 8559 }
+    ]
+  },
+  "25376": {
+    "id": 25376,
+    "title": "The Secret in Their Eyes",
+    "year": 2009,
+    "original": "El secreto de sus ojos",
+    "language": "es",
+    "poster": "/dkeAwfZzwL3WvToydE3CXiY80E0.jpg",
+    "backdrop": "/zaANf06OtqDJr5saqp5ymEkDPsi.jpg",
+    "directors": [{ "name": "Juan José Campanella", "id": 84714 }]
+  },
+  "426426": {
+    "id": 426426,
+    "title": "Roma",
+    "year": 2018,
+    "original": "Roma",
+    "language": "es",
+    "poster": "/dtIIyQyALk57ko5bjac7hi01YQ.jpg",
+    "backdrop": "/zl9uqCl5iUSb50sTk2BPzw6bJnU.jpg",
+    "directors": [{ "name": "Alfonso Cuarón", "id": 11218 }]
+  }
+}

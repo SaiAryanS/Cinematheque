@@ -11,12 +11,16 @@ from models import (
     Catalogue,
     Country,
     Credit,
+    DirectedFilm,
     Film,
     Filters,
     Genre,
     Images,
     Language,
     MovieImage,
+    People,
+    Person,
+    Profile,
     Results,
     Summary,
     Video,
@@ -44,7 +48,7 @@ class Cache:
                 continue
             if isinstance(value, Summary) and value.id == film_id:
                 return value
-            if isinstance(value, (Film, Results)):
+            if isinstance(value, (Film, Results, Profile)):
                 rows = value.related if isinstance(value, Film) else value.films
                 for row in rows:
                     if row.id == film_id:
@@ -127,7 +131,7 @@ def details(row: dict) -> Film:
             if c.get("name")
         ],
         crew=[
-            Credit(name=c["name"], role=c["job"])
+            Credit(id=c.get("id"), name=c["name"], role=c["job"])
             for c in credits.get("crew") or []
             if c.get("name") and c.get("job") in jobs
         ],
@@ -272,3 +276,60 @@ class TMDB:
                 return summary(row)
 
             return await self.cache.get(f"summary/{film_id}", 1800, load)
+
+    async def people(self, query: str, page: int) -> People:
+        async def load():
+            data = await self._request(
+                "search/person",
+                query=query,
+                page=page,
+                language="en-US",
+                include_adult="false",
+            )
+            return People(
+                results=[
+                    person(r)
+                    for r in data["results"]
+                    if r.get("id") and r.get("name") and not r.get("adult")
+                ],
+                pages=min(data["total_pages"], 500),
+            )
+
+        return await self.cache.get(f"people/{page}/{query}", 300, load)
+
+    async def profile(self, person_id: int) -> Profile:
+        async def load():
+            data = await self._request(
+                f"person/{person_id}",
+                language="en-US",
+                append_to_response="movie_credits",
+            )
+            if data["id"] != person_id:
+                raise ValueError("Mismatched person")
+            films = {}
+            for row in data["movie_credits"]["crew"]:
+                movie = row.get("id")
+                if row.get("job") != "Director" or not movie or movie in films:
+                    continue
+                films[movie] = DirectedFilm(
+                    **summary(row).model_dump(),
+                    backdrop=image(row.get("backdrop_path")),
+                )
+            return Profile(
+                **person(data).model_dump(),
+                birthday=data.get("birthday"),
+                deathday=data.get("deathday"),
+                birthplace=data.get("place_of_birth"),
+                films=list(films.values()),
+            )
+
+        return await self.cache.get(f"person/{person_id}", 1800, load)
+
+
+def person(row: dict) -> Person:
+    return Person(
+        id=row["id"],
+        name=row.get("name") or "Unknown filmmaker",
+        portrait=image(row.get("profile_path")),
+        department=row.get("known_for_department"),
+    )

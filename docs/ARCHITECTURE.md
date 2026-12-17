@@ -4,15 +4,15 @@
 
 Vite builds a client-rendered React application in strict TypeScript. `src/main.tsx` attaches StrictMode and BrowserRouter. `src/app/App.tsx` owns the masthead, main landmark, footer, native dialog host and route switch. The shell persists across routes. A pathname change replaces the page, focuses main and scrolls new visits to the top. History traversal uses browser scrolling. Route fragments focus and scroll to their targets. A future static host needs a rewrite of client routes to index.html while serving existing assets directly.
 
-| Path                                 | Purpose                                  | Phase 3A status        |
+| Path                                 | Purpose                                  | Phase 4A status        |
 | ------------------------------------ | ---------------------------------------- | ---------------------- |
 | `/`                                  | Museum entrance                          | Working prototype      |
 | `/lobby`                             | Grand Lobby, `#gallery` and `#directory` | Available              |
 | `/exhibitions`, `/exhibitions/:slug` | Gallery and permanent exhibitions        | Three open             |
 | `/films`, `/films/:id`               | Discovery and individual films           | Available              |
-| `/directors`, `/directors/:id`       | Director archive and profiles            | Placeholder            |
-| `/timeline`                          | Cinema history                           | Placeholder            |
-| `/atlas`                             | Geography and languages                  | Placeholder            |
+| `/directors`, `/directors/:id`       | Filmmaker gallery and retrospectives     | Available              |
+| `/timeline`                          | Cinema Through Time                      | Available              |
+| `/atlas`, `/atlas/:region`           | The Cinematic Atlas                      | Available              |
 | `/colour`                            | Colour of Cinema                         | Placeholder            |
 | `/archive`                           | Personal archive                         | Placeholder            |
 | `/discover`                          | Intelligent discovery                    | Placeholder            |
@@ -20,7 +20,7 @@ Vite builds a client-rendered React application in strict TypeScript. `src/main.
 | `/design-system`                     | Internal specimens                       | Lazy, development only |
 | Unmatched paths                      | Page missing, with return link           | Client-side fallback   |
 
-The shell routes to Lobby and Gallery in `src/features/museum/Museum.tsx` and lazy-loads ExhibitionPage for individual exhibitions. Gallery also renders inside Lobby with nested headings. Typed local records in content.ts provide three slugs (the-human-condition, love-loss, beyond-the-frame), essays, exercises and original images. Unknown slugs offer a return link. The first directory entry links to the archive. Other collections remain planned. Only planned routes in src/app/routes.ts use development notices.
+The shell routes to Lobby and Gallery in `src/features/museum/Museum.tsx` and lazy-loads ExhibitionPage for individual exhibitions. Gallery also renders inside Lobby with nested headings. Typed local records in content.ts provide three slugs (the-human-condition, love-loss, beyond-the-frame), essays, exercises and original images. Unknown slugs offer a return link. The first four directory entries link to the archive, the Director’s Room, Cinema Through Time and the Cinematic Atlas. Other collections remain planned. Only planned routes in src/app/routes.ts use development notices.
 
 Admission pushes a single history entry immediately. The projector effect runs on that push only. Refresh and history traversal skip it. Section links focus their fragment targets. The guide identifies current and planned destinations separately.
 
@@ -45,6 +45,18 @@ The lazy /films route uses query state for browse, title search, paging and save
 src/data/films.ts uses fetch with AbortController, response keys and explicit retry. The 350 ms search delay respects IME composition. Native fetch fits these short request chains without another state library. src/features/films/watchlist.ts stores minimal versioned summaries locally. Separate keys isolate fixture and live saves.
 
 backend/main.py defines the FastAPI routes, origin restrictions and error boundary. backend/models.py and src/types/films.ts define normalized contracts. backend/service.py implements the asynchronous TMDB adapter and bounded TTL cache. backend/fixtures.py provides deterministic responses through the same methods. See [TMDB integration](TMDB_INTEGRATION.md) for setup, endpoint parameters and retention.
+
+## The Director’s Room
+
+The lazy /directors route accepts a curated slug or numeric TMDB person ID. [registry.json](../src/features/directors/registry.json) holds verified portrait references and six dated films for each of thirteen people. Fixtures also read this file. [content.ts](../src/features/directors/content.ts) joins original writing by slug and film ID. Each timeline sorts six releases and any additional career events by year, independently of viewing order. Optional series labels keep the Apu Trilogy together. The first film links to /timeline#horizons. The live directing credits independently supply posters, a still for the essay, the sortable filmography and exhibition links. Non-curated profiles omit the editorial material. All saves share the archive’s mode-specific watchlist.
+
+## Cinema Through Time
+
+The lazy /timeline route uses ten named fragments, native links and a sticky rail. Scroll position updates the current era once per animation frame. [Era and movement texts](../src/features/timeline/content.ts) reference [historical sources](../src/features/timeline/sources.json) and a [verified film manifest](../src/features/timeline/films.json). The route fetches status and catalogue configuration. Poster and backdrop requests load progressively, with full film data fetched on the existing detail route. Dates and essays remain readable during API errors. The same manifest supplies forty landmarks and eleven additional study examples to the fixture backend. Director, essential viewing and exhibition links use existing film and person IDs. Each era requires exactly four works. Offline Star Wars uses a separate fixture ID because fictional record 11 predates the timeline.
+
+## The Cinematic Atlas
+
+The [Atlas overview](../src/features/atlas/Atlas.tsx) loads a static land silhouette, three film images and a local region index. Only status is requested from the API. The separately loaded regional gallery resolves the editorial manifest and joins existing timeline, exhibition and director data. It requests catalogue configuration for responsive artwork. Failure leaves the editorial content and navigation intact. See [records, limitations and sources](ATLAS.md).
 
 ## Future integration boundaries
 

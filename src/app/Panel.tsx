@@ -49,6 +49,9 @@ export function Panel() {
               ['/lobby', 'Grand Lobby'],
               ['/exhibitions', 'Featured exhibitions'],
               ['/films', 'The Film Archive'],
+              ['/directors', 'The Director’s Room'],
+              ['/timeline', 'Cinema Through Time'],
+              ['/atlas', 'The Cinematic Atlas'],
               ['/lobby#directory', 'Museum directory'],
             ].map(([path, name]) => (
               <Link
@@ -58,6 +61,10 @@ export function Panel() {
                 onClick={close}
                 aria-current={
                   pathname + hash === path ||
+                  (path === '/atlas' &&
+                    (pathname === '/atlas' || pathname.startsWith('/atlas/'))) ||
+                  (path === '/timeline' && pathname === path) ||
+                  (path === '/directors' && pathname.startsWith('/directors/')) ||
                   (path === '/films' && pathname.startsWith('/films/')) ||
                   (path === '/exhibitions' &&
                     (pathname.startsWith('/exhibitions') || hash === '#gallery'))

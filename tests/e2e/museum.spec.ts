@@ -75,9 +75,13 @@ test('skip, keyboard focus, modal dismissal and route history', async ({ page, b
   await page.keyboard.press('Escape')
   await expect(menu).toBeFocused()
   await page.keyboard.press('Enter')
-  await page.getByRole('link', { name: 'Directors' }).click()
+  await expect(page.getByRole('link', { name: 'The Director’s Room' })).toHaveAttribute(
+    'href',
+    '/directors',
+  )
+  await page.getByRole('link', { name: 'The Cinematic Atlas' }).press('Enter')
   await expect(page.getByRole('main')).toBeFocused()
-  await expect(page.getByText('Planned room · In development')).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Region directory' })).toBeVisible()
   await page.goBack()
   await expect(enter).toBeVisible()
   await expect(page.getByRole('dialog')).toHaveCount(0)

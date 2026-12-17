@@ -5,6 +5,16 @@ import { useRequest } from '../../data/films'
 import type { Film, Credit } from '../../types/films'
 import { Artwork, Gallery, Save, RequestState, type Collection } from './Parts'
 
+function CreditName({ person }: { person: Credit }) {
+  return person.role === 'Director' && person.id ? (
+    <Link className="text-link" to={'/directors/' + person.id}>
+      <bdi>{person.name}</bdi>
+    </Link>
+  ) : (
+    <bdi>{person.name}</bdi>
+  )
+}
+
 function Credits({ heading, people }: { heading: string; people: Credit[] }) {
   if (!people.length) return null
   return (
@@ -13,7 +23,7 @@ function Credits({ heading, people }: { heading: string; people: Credit[] }) {
       <ul>
         {people.map((person, i) => (
           <li key={i}>
-            <bdi>{person.name}</bdi>
+            <CreditName person={person} />
             <span>{person.role}</span>
           </li>
         ))}
@@ -27,7 +37,7 @@ export function Screening({ id, collection }: { id: string; collection: Collecti
   const film = request.data
   if (!valid) return <h1 className="heading">Film not found</h1>
   if (!film) return <RequestState {...request} />
-  const directors = film.crew.filter((c) => c.role === 'Director').map((c) => c.name)
+  const directors = film.crew.filter((c) => c.role === 'Director')
   const lang =
     collection.meta.languages.find((l) => l.code === film.language)?.name ?? film.language
   const info = [
@@ -53,7 +63,17 @@ export function Screening({ id, collection }: { id: string; collection: Collecti
           {film.original && film.original !== film.title && (
             <bdi lang={film.language ?? undefined}>{film.original}</bdi>
           )}
-          {directors.length > 0 && <p className="director">Directed by {directors.join(', ')}</p>}
+          {directors.length > 0 && (
+            <p className="director">
+              Directed by{' '}
+              {directors.map((d, i) => (
+                <span key={i}>
+                  {i > 0 ? ', ' : ''}
+                  <CreditName person={d} />
+                </span>
+              ))}
+            </p>
+          )}
           {film.synopsis && <p className="synopsis">{film.synopsis}</p>}
           <div className="film-actions">
             <Save film={film} collection={collection} full />

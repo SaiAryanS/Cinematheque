@@ -1,5 +1,8 @@
 """Fictional browsing records plus title-only exhibition references."""
 
+import json
+from pathlib import Path
+
 from exhibitions import records
 from models import (
     Catalogue,
@@ -11,6 +14,9 @@ from models import (
     Images,
     Language,
     MovieImage,
+    People,
+    Person,
+    Profile,
     Results,
     Summary,
 )
@@ -187,7 +193,63 @@ def record(index: int) -> Film:
     )
 
 
+# Offline profiles contain only the verified selections, without portraits.
+_registry = Path(__file__).resolve().parents[1] / "src/features/directors/registry.json"
+_profiles = {r["id"]: Profile(**r) for r in json.loads(_registry.read_text())}
+_profiles[223853] = Profile(
+    id=223853,
+    name="Vikramaditya Motwane",
+    films=[records[i].model_dump() for i in (45316, 205017)],
+)
+_directed = {film.id: (film, p) for p in _profiles.values() for film in p.films}
+
+
+# Keep fictional record 11 distinct from Star Wars (TMDB 11).
+_timeline = _registry.parent.parent / "timeline/films.json"
+_atlas = _registry.parent.parent / "atlas/films.json"
+
+
+def _film_records(path: Path) -> dict[int, Film]:
+    return {
+        r.get("fixtureId", r["id"]): Film(
+            id=r.get("fixtureId", r["id"]),
+            title=r["title"],
+            year=r["year"],
+            language=r.get("language"),
+            original=r.get("original"),
+            crew=[
+                Credit(
+                    name=d["name"],
+                    role="Director",
+                    id=d["id"] if d["id"] in _profiles else None,
+                )
+                for d in r.get("directors", [])
+            ],
+        )
+        for r in json.loads(path.read_text()).values()
+    }
+
+
+_landmarks = _film_records(_timeline)
+_regional = _film_records(_atlas)
+
+
 class Fixtures:
+    async def people(self, query: str, page: int) -> People:
+        return People(
+            results=[
+                Person(**p.model_dump())
+                for p in _profiles.values()
+                if query.casefold() in p.name.casefold() and page == 1
+            ],
+            pages=1,
+        )
+
+    async def profile(self, person_id: int) -> Profile:
+        if person_id not in _profiles:
+            raise Failure(404, "missing", "Profile unavailable in fixture mode.")
+        return _profiles[person_id]
+
     async def catalogue(self) -> Catalogue:
         return Catalogue(
             genres=[Genre(id=i, name=n) for i, n in GENRES.items()],
@@ -223,8 +285,18 @@ class Fixtures:
         return records[film_id]
 
     async def film(self, film_id: int) -> Film:
+        if film_id in _directed:
+            film, director = _directed[film_id]
+            return Film(
+                **film.model_dump(),
+                crew=[Credit(id=director.id, name=director.name, role="Director")],
+            )
         if film_id in records:
             return Film(**records[film_id].model_dump())
+        if film_id in _regional:
+            return _regional[film_id]
+        if film_id in _landmarks:
+            return _landmarks[film_id]
         if film_id > len(ROWS):
             raise Failure(404, "missing", "Film not found.")
         film = record(film_id - 1)

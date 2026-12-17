@@ -1,0 +1,427 @@
+{
+  "775": {
+    "id": 775,
+    "title": "A Trip to the Moon",
+    "year": 1902,
+    "language": "fr",
+    "original": "Le Voyage dans la Lune",
+    "poster": "/9o0v5LLFk51nyTBHZSre6OB37n2.jpg",
+    "backdrop": "/g67r1eiQD3ERSEQFCFkSn7TeGw5.jpg",
+    "directors": [{ "id": 11523, "name": "Georges Méliès" }]
+  },
+  "234": {
+    "id": 234,
+    "title": "The Cabinet of Dr. Caligari",
+    "year": 1920,
+    "language": "de",
+    "original": "Das Cabinet des Dr. Caligari",
+    "poster": "/myK9DeIsXWGKgUTZyGXg2IfFk0W.jpg",
+    "backdrop": "/sLq72hBx8Xs2IISVsZJqgjOd31b.jpg",
+    "directors": [{ "id": 2991, "name": "Robert Wiene" }]
+  },
+  "19": {
+    "id": 19,
+    "title": "Metropolis",
+    "year": 1927,
+    "language": "de",
+    "original": "Metropolis",
+    "poster": "/kr9wXRN23zLuWJIelahas1mtnYj.jpg",
+    "backdrop": "/eeMoFKxjjiCi6iep2GEZtSAMYIr.jpg",
+    "directors": [{ "id": 68, "name": "Fritz Lang" }]
+  },
+  "3082": {
+    "id": 3082,
+    "title": "Modern Times",
+    "year": 1936,
+    "language": "en",
+    "original": "Modern Times",
+    "poster": "/uEMekS25hwXrCJOZZ3NKMGcAFJo.jpg",
+    "backdrop": "/kSlO1pHpwQfPQdgVPr7dJiJNtJ8.jpg",
+    "directors": [{ "id": 13848, "name": "Charlie Chaplin" }]
+  },
+  "15": {
+    "id": 15,
+    "title": "Citizen Kane",
+    "year": 1941,
+    "language": "en",
+    "original": "Citizen Kane",
+    "poster": "/sav0jxhqiH0bPr2vZFU0Kjt2nZL.jpg",
+    "backdrop": "/ruF3Lmd4A8MHbnEBE6lxPMbsHGL.jpg",
+    "directors": [{ "id": 40, "name": "Orson Welles" }]
+  },
+  "289": {
+    "id": 289,
+    "title": "Casablanca",
+    "year": 1943,
+    "language": "en",
+    "original": "Casablanca",
+    "poster": "/lGCEKlJo2CnWydQj7aamY7s1S7Q.jpg",
+    "backdrop": "/87wqeMeUeMRLjsE1IWNKJcPlpuC.jpg",
+    "directors": [{ "id": 4109, "name": "Michael Curtiz" }],
+    "premiere": 1942
+  },
+  "346": {
+    "id": 346,
+    "title": "Seven Samurai",
+    "year": 1954,
+    "language": "ja",
+    "original": "七人の侍",
+    "poster": "/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
+    "backdrop": "/qvZ91FwMq6O47VViAr8vZNQz3WI.jpg",
+    "directors": [{ "id": 5026, "name": "Akira Kurosawa" }]
+  },
+  "5801": {
+    "id": 5801,
+    "title": "Pather Panchali",
+    "year": 1955,
+    "language": "bn",
+    "original": "পথের পাঁচালী",
+    "poster": "/frZj5djlU9hFEjMcL21RJZVuG5O.jpg",
+    "backdrop": "/wadoNHCMPElgYuOqLxqDQqXpTMx.jpg",
+    "directors": [{ "id": 12160, "name": "Satyajit Ray" }]
+  },
+  "426": {
+    "id": 426,
+    "title": "Vertigo",
+    "year": 1958,
+    "language": "en",
+    "original": "Vertigo",
+    "poster": "/15uOEfqBNTVtDUT7hGBVCka0rZz.jpg",
+    "backdrop": "/rtVwkTqllcmyY4TVOycgVBHppWf.jpg",
+    "directors": [{ "id": 2636, "name": "Alfred Hitchcock" }]
+  },
+  "269": {
+    "id": 269,
+    "title": "Breathless",
+    "year": 1960,
+    "language": "fr",
+    "original": "À bout de souffle",
+    "poster": "/9Wx0Wdn2EOqeCZU4SP6tlS3LOml.jpg",
+    "backdrop": "/4WGuyWf1f94CsEeVIIqDKGw5rmO.jpg",
+    "directors": [{ "id": 3776, "name": "Jean-Luc Godard" }]
+  },
+  "422": {
+    "id": 422,
+    "title": "8½",
+    "year": 1963,
+    "language": "it",
+    "original": "8½",
+    "poster": "/23VIf7zNxAgaXwIlvzd3IvOd9sY.jpg",
+    "backdrop": "/y2FNZLHynsevBnVTocGW6c3pQpr.jpg",
+    "directors": [{ "id": 4415, "name": "Federico Fellini" }]
+  },
+  "62": {
+    "id": 62,
+    "title": "2001: A Space Odyssey",
+    "year": 1968,
+    "language": "en",
+    "original": "2001: A Space Odyssey",
+    "poster": "/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg",
+    "backdrop": "/w5IDXtifKntw0ajv2co7jFlTQDM.jpg",
+    "directors": [{ "id": 240, "name": "Stanley Kubrick" }]
+  },
+  "238": {
+    "id": 238,
+    "title": "The Godfather",
+    "year": 1972,
+    "language": "en",
+    "original": "The Godfather",
+    "poster": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+    "backdrop": "/tSPT36ZKlP2WVHJLM4cQPLSzv3b.jpg",
+    "directors": [{ "id": 1776, "name": "Francis Ford Coppola" }]
+  },
+  "12259": {
+    "id": 12259,
+    "title": "Sholay",
+    "year": 1975,
+    "language": "hi",
+    "original": "शोले",
+    "poster": "/ya9bwgqA4eNl5bQ9QqS0jcmRoBS.jpg",
+    "backdrop": "/mUAvhPWY4r7O32txXa7VvzKMrhJ.jpg",
+    "directors": [{ "id": 85446, "name": "Ramesh Sippy" }]
+  },
+  "11": {
+    "id": 11,
+    "title": "Star Wars",
+    "year": 1977,
+    "language": "en",
+    "original": "Star Wars",
+    "poster": "/fai0rspsNeJCS69wHNjOdWxcI7P.jpg",
+    "backdrop": "/zqkmTXzjkAgXmEWLRsY4UpTWCeo.jpg",
+    "directors": [{ "id": 1, "name": "George Lucas" }],
+    "fixtureId": 1000000011
+  },
+  "78": {
+    "id": 78,
+    "title": "Blade Runner",
+    "year": 1982,
+    "language": "en",
+    "original": "Blade Runner",
+    "poster": "/63N9uy8nd9j7Eog2axPQ8lbr3Wj.jpg",
+    "backdrop": "/2spEHYDcyE9r9mS7AFEscfKVDzO.jpg",
+    "directors": [{ "id": 578, "name": "Ridley Scott" }]
+  },
+  "105": {
+    "id": 105,
+    "title": "Back to the Future",
+    "year": 1985,
+    "language": "en",
+    "original": "Back to the Future",
+    "poster": "/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg",
+    "backdrop": "/5bzPWQ2dFUl2aZKkp7ILJVVkRed.jpg",
+    "directors": [{ "id": 24, "name": "Robert Zemeckis" }]
+  },
+  "29971": {
+    "id": 29971,
+    "title": "Nayakan",
+    "year": 1987,
+    "language": "ta",
+    "original": "நாயகன்",
+    "poster": "/hnCKKPG5VkUiGQV0DTniyMTEZsT.jpg",
+    "backdrop": "/u4iRTMD0oJPUP2kjmH3XIEhsDKF.jpg",
+    "directors": [{ "id": 78747, "name": "Mani Ratnam" }]
+  },
+  "329": {
+    "id": 329,
+    "title": "Jurassic Park",
+    "year": 1993,
+    "language": "en",
+    "original": "Jurassic Park",
+    "poster": "/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg",
+    "backdrop": "/yDouuYvRwt1Z8oAyi2ZplngPDrZ.jpg",
+    "directors": [{ "id": 488, "name": "Steven Spielberg" }]
+  },
+  "680": {
+    "id": 680,
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "language": "en",
+    "original": "Pulp Fiction",
+    "poster": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
+    "backdrop": "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+    "directors": [{ "id": 138, "name": "Quentin Tarantino" }]
+  },
+  "603": {
+    "id": 603,
+    "title": "The Matrix",
+    "year": 1999,
+    "language": "en",
+    "original": "The Matrix",
+    "poster": "/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
+    "backdrop": "/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg",
+    "directors": [
+      { "id": 9340, "name": "Lana Wachowski" },
+      { "id": 9339, "name": "Lilly Wachowski" }
+    ]
+  },
+  "843": {
+    "id": 843,
+    "title": "In the Mood for Love",
+    "year": 2000,
+    "language": "cn",
+    "original": "花樣年華",
+    "poster": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+    "backdrop": "/ffQFnAUm2Uu4RU0nijpjPRf9TBT.jpg",
+    "directors": [{ "id": 12453, "name": "Wong Kar-wai" }]
+  },
+  "120": {
+    "id": 120,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": 2001,
+    "language": "en",
+    "original": "The Lord of the Rings: The Fellowship of the Ring",
+    "poster": "/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+    "backdrop": "/z51Wzj94hvAIsWfknifKTqKJRwp.jpg",
+    "directors": [{ "id": 108, "name": "Peter Jackson" }]
+  },
+  "155": {
+    "id": 155,
+    "title": "The Dark Knight",
+    "year": 2008,
+    "language": "en",
+    "original": "The Dark Knight",
+    "poster": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "backdrop": "/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg",
+    "directors": [{ "id": 525, "name": "Christopher Nolan" }]
+  },
+  "157336": {
+    "id": 157336,
+    "title": "Interstellar",
+    "year": 2014,
+    "language": "en",
+    "original": "Interstellar",
+    "poster": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+    "backdrop": "/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+    "directors": [{ "id": 525, "name": "Christopher Nolan" }]
+  },
+  "76341": {
+    "id": 76341,
+    "title": "Mad Max: Fury Road",
+    "year": 2015,
+    "language": "en",
+    "original": "Mad Max: Fury Road",
+    "poster": "/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
+    "backdrop": "/uT895WNwm0aIJRtGizcQhrejWUo.jpg",
+    "directors": [{ "id": 20629, "name": "George Miller" }]
+  },
+  "496243": {
+    "id": 496243,
+    "title": "Parasite",
+    "year": 2019,
+    "language": "ko",
+    "original": "기생충",
+    "poster": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    "backdrop": "/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+    "directors": [{ "id": 21684, "name": "Bong Joon Ho" }]
+  },
+  "579974": {
+    "id": 579974,
+    "title": "RRR",
+    "year": 2022,
+    "language": "te",
+    "original": "రౌద్రం రణం రుధిరం",
+    "poster": "/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+    "backdrop": "/i0Y0wP8H6SRgjr6QmuwbtQbS24D.jpg",
+    "directors": [{ "id": 147021, "name": "S. S. Rajamouli" }]
+  },
+  "545611": {
+    "id": 545611,
+    "title": "Everything Everywhere All at Once",
+    "year": 2022,
+    "language": "en",
+    "original": "Everything Everywhere All at Once",
+    "poster": "/u68AjlvlutfEIcpmbYpKcdi09ut.jpg",
+    "backdrop": "/fIwiFha3WPu5nHkBeMQ4GzEk0Hv.jpg",
+    "directors": [
+      { "id": 1317730, "name": "Daniel Scheinert" },
+      { "id": 1383612, "name": "Daniel Kwan" }
+    ]
+  },
+  "872585": {
+    "id": 872585,
+    "title": "Oppenheimer",
+    "year": 2023,
+    "language": "en",
+    "original": "Oppenheimer",
+    "poster": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+    "backdrop": "/neeNHeXjMF5fXoCJRsOmkNGC7q.jpg",
+    "directors": [{ "id": 525, "name": "Christopher Nolan" }]
+  },
+  "643": { "id": 643, "title": "Battleship Potemkin", "year": 1925 },
+  "26317": { "id": 26317, "title": "Man with a Movie Camera", "year": 1929 },
+  "5156": {
+    "id": 5156,
+    "title": "Bicycle Thieves",
+    "year": 1948,
+    "language": "it",
+    "original": "Ladri di biciclette",
+    "poster": "/fGvWNHxCaYX4UgnByZXytPjZRzP.jpg",
+    "backdrop": "/kTUUiKGKrdRhJsCcYT3Ivtfuuzh.jpg",
+    "directors": [{ "id": 12329, "name": "Vittorio De Sica" }]
+  },
+  "307": { "id": 307, "title": "Rome, Open City", "year": 1945 },
+  "147": { "id": 147, "title": "The 400 Blows", "year": 1959 },
+  "18148": { "id": 18148, "title": "Tokyo Story", "year": 1953 },
+  "171492": { "id": 171492, "title": "Ankur", "year": 1974 },
+  "176219": { "id": 176219, "title": "The Secret", "year": 1979 },
+  "72445": { "id": 72445, "title": "Boat People", "year": 1982 },
+  "309": { "id": 309, "title": "The Celebration", "year": 1998 },
+  "452": { "id": 452, "title": "The Idiots", "year": 1998 },
+  "11423": { "id": 11423, "title": "Memories of Murder", "year": 2003 },
+  "578": {
+    "id": 578,
+    "title": "Jaws",
+    "year": 1975,
+    "language": "en",
+    "original": "Jaws",
+    "poster": "/lxM6kqilAdpdhqUl2biYp5frUxE.jpg",
+    "backdrop": "/i1yf91svRHX45l9BXL8rVFzLoPH.jpg",
+    "directors": [{ "id": 488, "name": "Steven Spielberg" }]
+  },
+  "961": {
+    "id": 961,
+    "title": "The General",
+    "year": 1926,
+    "language": "en",
+    "original": "The General",
+    "poster": "/4NmV1Wei4LxT2lpjViCAScgCZLq.jpg",
+    "backdrop": "/mzox4HbcV9W42MH2dB1QsdDVGo3.jpg",
+    "directors": [
+      { "id": 10517, "name": "Clyde Bruckman" },
+      { "id": 8635, "name": "Buster Keaton" }
+    ]
+  },
+  "872": {
+    "id": 872,
+    "title": "Singin' in the Rain",
+    "year": 1952,
+    "language": "en",
+    "original": "Singin' in the Rain",
+    "poster": "/jDNkVrNtVeTdctYdUUgEHNl7VnM.jpg",
+    "backdrop": "/6qOyw4yfzbzTp5YsCX26C28Do0S.jpg",
+    "directors": [
+      { "id": 13294, "name": "Gene Kelly" },
+      { "id": 13284, "name": "Stanley Donen" }
+    ]
+  },
+  "429": {
+    "id": 429,
+    "title": "The Good, the Bad and the Ugly",
+    "year": 1966,
+    "language": "it",
+    "original": "Il buono, il brutto, il cattivo",
+    "poster": "/bX2xnavhMYjWDoZp1VM6VnU1xwe.jpg",
+    "backdrop": "/x4biAVdPVCghBlsVIzB6NmbghIz.jpg",
+    "directors": [{ "id": 4385, "name": "Sergio Leone" }]
+  },
+  "12477": {
+    "id": 12477,
+    "title": "Grave of the Fireflies",
+    "year": 1988,
+    "language": "ja",
+    "original": "火垂るの墓",
+    "poster": "/k9tv1rXZbOhH7eiCk378x61kNQ1.jpg",
+    "backdrop": "/aHaqZpOL7UyVu0nKqp3SMz0o2E1.jpg",
+    "directors": [{ "id": 628, "name": "Isao Takahata" }]
+  },
+  "489": {
+    "id": 489,
+    "title": "Good Will Hunting",
+    "year": 1997,
+    "language": "en",
+    "original": "Good Will Hunting",
+    "poster": "/z2FnLKpFi1HPO7BEJxdkv6hpJSU.jpg",
+    "backdrop": "/xj1Sv1xm4Y0ydBueGuf10Y9qM0O.jpg",
+    "directors": [{ "id": 5216, "name": "Gus Van Sant" }]
+  },
+  "10315": {
+    "id": 10315,
+    "title": "Fantastic Mr. Fox",
+    "year": 2009,
+    "language": "en",
+    "original": "Fantastic Mr. Fox",
+    "poster": "/bOVr292mwn3jxr1e0NmUPM1rcjo.jpg",
+    "backdrop": "/3DiMsjOhdybyStKcCyEnfeGTCwQ.jpg",
+    "directors": [{ "id": 5655, "name": "Wes Anderson" }]
+  },
+  "120467": {
+    "id": 120467,
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "language": "en",
+    "original": "The Grand Budapest Hotel",
+    "poster": "/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
+    "backdrop": "/xHDynIimfsgj0ZOs0j5ma8v1vmM.jpg",
+    "directors": [{ "id": 5655, "name": "Wes Anderson" }]
+  },
+  "693134": {
+    "id": 693134,
+    "title": "Dune: Part Two",
+    "year": 2024,
+    "language": "en",
+    "original": "Dune: Part Two",
+    "poster": "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+    "backdrop": "/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
+    "directors": [{ "id": 137427, "name": "Denis Villeneuve" }]
+  }
+}

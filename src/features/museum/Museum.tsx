@@ -60,15 +60,18 @@ export function Lobby() {
       </section>
       <Gallery embedded />
       <section id="directory" tabIndex={-1} className="directory">
-        <Label>Permanent collections · One open</Label>
+        <Label>Permanent collections · Four open</Label>
         <h2 className="heading">Museum directory</h2>
         <ol>
           {collections.map(([name, description], i) => (
             <li key={name}>
               <Label>0{i + 1}</Label>
               <h3>
-                {i === 0 ? (
-                  <Link className="text-link" to="/films">
+                {i < 4 ? (
+                  <Link
+                    className="text-link"
+                    to={['/films', '/directors', '/timeline', '/atlas'][i]!}
+                  >
                     {name}
                   </Link>
                 ) : (
@@ -76,7 +79,7 @@ export function Lobby() {
                 )}
               </h3>
               <p>
-                <span className="label">{i === 0 ? 'Open' : 'Planned'}</span>
+                <span className="label">{i < 4 ? 'Open' : 'Planned'}</span>
                 <br />
                 {description}
               </p>

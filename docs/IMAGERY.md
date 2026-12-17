@@ -65,3 +65,19 @@ Actual decoded backdrop dimensions and response body sizes from Chromium at 1440
 Aashiqui 2 remains source-limited. Yeh Saali Aashiqui 2 (1511978) had neither poster nor backdrop. At 390px DPR 2 the three illustrated titles kept w780 (780 × 439) for a 343 × 202 slot. Desktop detail posters at 274 × 411 CSS pixels moved from w342 to w500 at DPR 1 and stayed w780 at DPR 2. WebKit confirmed the Good Will Hunting selections. Originals increase transfer and decode memory for large assets.
 
 Local review captures and request records are in test-results-visual/ (ignored by Git). Open index.html for comparisons. Retain privately for review, without treating live artwork as redistributable project assets.
+
+## Director’s Room
+
+Ray’s [TMDB portrait](https://www.themoviedb.org/person/12160) is referenced in src/features/directors/registry.json. The essay uses the monochrome [Charulata](https://www.themoviedb.org/movie/35790) backdrop /hXYf2k0igWcfReM98949EVTfSgP.jpg from the live directing credits, framed at 2.15:1 to preserve the opera glasses. Posters and stills use the shared TMDB artwork component. No image binaries are bundled.
+
+The thirteen portrait paths in src/features/directors/registry.json were checked against TMDB person records on 17 December 2026. The gallery uses the TMDB h632 variant with CSS grayscale. Opening portraits also offer original at high density. Refresh the references if TMDB replaces a portrait. Film imagery comes from movie credits via the existing Artwork component. No third-party image files are bundled. The six live review captures in test-results-visual/3b are private local documentation.
+
+## Cinema Through Time
+
+TMDB provided poster and backdrop paths for all forty landmarks on 17 December 2026. Only references are stored in src/features/timeline/films.json. Refresh this snapshot when artwork changes and review retention before release. Three w780 images introduce the exhibition. Panoramas and posters use the shared responsive Artwork component. Film artwork illustrates the selections and is not presented as documentary evidence of production. Era VIII uses the [TMDB dining-room still](https://image.tmdb.org/t/p/original/3DiMsjOhdybyStKcCyEnfeGTCwQ.jpg) from Fantastic Mr. Fox. A higher focal point keeps the puppets visible at 2.35:1, opening to 1.78:1 on mobile. Five private captures in test-results-visual/4a predate the expansion to forty.
+
+## Cinematic Atlas
+
+The [Natural Earth 1:110m land layer](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) is [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Converted to a locally served, border-free [SVG](../src/features/atlas/land.svg) on 17 December 2026. The equirectangular view maps longitude to 540 + 3λ and latitude to 255 − 3φ, rounds to whole units and drops repeated points and Antarctic geometry. Numbered controls connect to city coordinates with leader lines. No mapping service or runtime geometry library is used.
+
+The introductory photographs in src/features/atlas/Atlas.tsx are TMDB backdrop references for Sita Ramam (894803), Chungking Express (11104) and Roma (426426). The galleries use the shared responsive Artwork component and [film manifests](ATLAS.md). All three entrance images, twelve hero backdrops and 72 posters were checked in live preview. No film images are bundled. Five private visual checks are in test-results-visual/4b.

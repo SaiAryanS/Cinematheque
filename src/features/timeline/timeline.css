@@ -1,0 +1,441 @@
+.timeline {
+  --rail-height: 4.3rem;
+  --breath: clamp(2.8rem, 5vw, 5.7rem);
+  overflow-wrap: anywhere;
+}
+.timeline :where(h1, h2, h3, h4, .period-date, .time-index summary span) {
+  font: 500 clamp(2.8rem, 4.6vw, 5.7rem)/1 var(--display);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.timeline h1 {
+  font-size: clamp(3rem, 5.6vw, 6.7rem);
+  line-height: 0.92;
+}
+.timeline h1 em {
+  display: block;
+}
+.timeline p,
+.time-notes dd {
+  line-height: 1.7;
+  max-width: 58ch;
+}
+.time-lead,
+.period header,
+.time-notes {
+  display: grid;
+  align-items: end;
+  justify-content: space-between;
+  grid-template-columns: 60% 34%;
+  margin: 3vw 0 var(--breath);
+}
+.time-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--ink);
+  padding-block: 6px;
+}
+.time-strip figure {
+  position: relative;
+  aspect-ratio: 1.45;
+  overflow: hidden;
+}
+.time-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.time-strip figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0.65rem 1rem;
+  background: var(--ink);
+  color: var(--ivory);
+}
+.time-opening {
+  padding-bottom: var(--breath);
+}
+.time-rail,
+.period,
+.time-index {
+  background: var(--background);
+  box-shadow: 0 0 0 100vmax var(--background);
+  clip-path: inset(0 -100vmax);
+}
+.time-rail,
+.period.midnight {
+  --background: var(--midnight);
+}
+.time-rail {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  height: var(--rail-height);
+  border-bottom: 1px solid var(--border);
+}
+.time-rail a {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  align-items: center;
+  font: 500 1.25rem var(--display);
+  color: var(--ivory);
+}
+.time-rail b {
+  font: 400 0.8rem var(--mono);
+}
+.time-rail i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.28s var(--ease-out);
+}
+.time-rail a:not([aria-current]):hover {
+  background: var(--burgundy);
+}
+.time-rail [aria-current] {
+  background: var(--ivory);
+  color: var(--midnight);
+  --focus: var(--burgundy);
+}
+.time-rail a:focus-visible,
+.timeline section:focus-visible {
+  outline-offset: -3px;
+}
+.period {
+  padding: var(--breath) 0 1rem;
+  scroll-margin-top: var(--rail-height);
+}
+.timeline .paper {
+  --text: var(--burgundy);
+  color: var(--text);
+}
+.timeline .paper :is(p, dd) {
+  color: var(--midnight);
+}
+.period header {
+  grid-template-columns: 44% 53%;
+  align-items: start;
+  margin: 0 0 3vw;
+}
+.period h2 {
+  margin-bottom: 1.2rem;
+}
+.timeline .period-date {
+  font-size: min(8vw, 9.5rem);
+  font-weight: 400;
+  margin-top: 0.6rem;
+  letter-spacing: -0.065em;
+}
+.period:last-child .period-date {
+  font-size: min(6.4vw, 7.6rem);
+}
+.period .film-scene {
+  margin: 0;
+  aspect-ratio: 3.3;
+}
+.period.midnight .film-scene {
+  aspect-ratio: 2.85;
+}
+.period .film-scene:not([data-study]) img {
+  object-position: 50% 39%;
+}
+.time-empty {
+  display: grid;
+  place-items: center;
+}
+.time-empty .label {
+  color: var(--ivory);
+}
+.period figcaption {
+  margin-top: 0.8rem;
+  text-align: right;
+}
+.timeline h3 {
+  font-size: clamp(2rem, 3vw, 3.6rem);
+  margin-bottom: 1.3rem;
+}
+.time-notes {
+  grid-template-columns: 42% 50%;
+  align-items: start;
+  margin-block: var(--breath);
+}
+.time-notes p,
+.time-index > p {
+  font: italic 500 clamp(1.55rem, 2.1vw, 2.55rem)/1.22 var(--display);
+  max-width: 38ch;
+}
+.time-notes dl > div {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  gap: 4%;
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+}
+.time-notes dd {
+  font-size: 0.94rem;
+}
+.time-notes dt {
+  padding-top: 0.22rem;
+}
+.study-links,
+.period-links,
+.time-sources,
+.time-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.4rem;
+  font-size: 0.9rem;
+}
+.timeline summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 0.65rem;
+}
+.time-sources {
+  font-size: 0.85rem;
+  margin: 1rem 0;
+}
+.time-sources a:hover,
+.period-links a:hover,
+.timeline .folio a:hover,
+.landmark-link:hover h4 {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+.landmark-heading {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.landmarks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 5rem) 5%;
+  margin: 2.5rem 0 var(--breath);
+}
+.landmarks li {
+  position: relative;
+  container-type: inline-size;
+}
+.landmark-link {
+  display: block;
+}
+.landmarks .film-art {
+  width: 64%;
+  margin: 0 auto 1.7rem;
+}
+.landmarks .save {
+  right: 0;
+  top: calc(96cqw + 1.25rem);
+  background: transparent;
+}
+.landmarks h4 {
+  font-size: clamp(1.8rem, 2.6vw, 3.25rem);
+  margin: 0.65rem 0 1rem;
+}
+.landmarks .label {
+  display: block;
+  min-height: 2.5rem;
+  padding-right: 2.8rem;
+}
+.landmarks p {
+  font-size: 0.98rem;
+}
+.landmarks .missing small {
+  font-size: 0.68rem;
+  padding: 0.4rem;
+}
+.period-links {
+  font-size: 0.86rem;
+}
+.period > .folio {
+  border-top: 1px solid var(--border);
+}
+.time-index {
+  padding-block: var(--breath);
+}
+.time-index h2 {
+  margin: 1rem 0;
+}
+.time-index > p {
+  margin-bottom: 3rem;
+}
+.time-index details {
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+  scroll-margin-top: 1.2rem;
+}
+.time-index summary {
+  display: grid;
+  grid-template-columns: 48% 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+.time-index summary::after {
+  content: '+';
+  font-size: 1.8rem;
+}
+.time-index details[open] summary::after {
+  content: '−';
+}
+.time-index summary span {
+  font-size: clamp(1.7rem, 2.7vw, 3.4rem);
+}
+.time-index details p {
+  margin-top: 1rem;
+}
+#worlds .film-scene:not([data-study]) img {
+  object-position: 50% 10%;
+}
+@media (min-width: 741px) {
+  #worlds .film-scene {
+    aspect-ratio: 2.35;
+  }
+}
+@media (min-width: 1051px) {
+  .landmarks li {
+    display: flow-root;
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+  }
+  .landmarks .film-art {
+    float: left;
+    width: 37%;
+    margin: 0 5% 1rem 0;
+  }
+  .landmarks h4 {
+    font-size: clamp(1.9rem, 2.1vw, 2.65rem);
+  }
+  .landmarks .label,
+  .landmarks h4,
+  .landmarks p,
+  .landmarks .period-links {
+    margin-left: 42%;
+  }
+  .landmarks .save {
+    top: 1rem;
+  }
+}
+@media (max-width: 960px) {
+  .time-rail a {
+    gap: 0.25rem;
+    flex-direction: column;
+  }
+  .time-notes dl > div {
+    display: block;
+  }
+  .time-notes dt {
+    margin-bottom: 0.4rem;
+  }
+  .time-lead {
+    grid-template-columns: 54% 41%;
+  }
+}
+@media (max-width: 740px) {
+  .timeline {
+    --rail-height: 3rem;
+  }
+  .time-rail b,
+  .time-strip span {
+    display: none;
+  }
+  .time-rail a {
+    font-size: 1rem;
+  }
+  .time-lead,
+  .period header,
+  .time-notes {
+    grid-template-columns: 100%;
+    gap: 1.6rem;
+  }
+  .timeline h1 {
+    font-size: 11.2vw;
+  }
+  .time-lead {
+    margin: 2rem 0;
+  }
+  .time-strip figure {
+    aspect-ratio: 0.8;
+  }
+  .time-strip figcaption {
+    padding: 0.4rem;
+  }
+  .period header {
+    margin-bottom: 1.8rem;
+  }
+  .timeline .period-date,
+  .period:last-child .period-date {
+    font-size: 14vw;
+  }
+  .timeline .period .film-scene {
+    aspect-ratio: 1.78;
+  }
+  .period figcaption {
+    text-align: left;
+  }
+  .time-notes dl > div {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+  }
+  .landmarks {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+  .landmarks li {
+    display: flow-root;
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+  }
+  .landmarks .film-art {
+    float: left;
+    width: 32%;
+    margin: 0 6% 1rem 0;
+  }
+  .landmarks .save {
+    top: 1rem;
+  }
+  .landmarks h4 {
+    margin-top: 0.3rem;
+  }
+  .landmarks p {
+    font-size: 0.94rem;
+  }
+  .time-index summary {
+    grid-template-columns: 1fr auto;
+    gap: 0.55rem;
+  }
+  .time-index summary::after {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+@media (max-width: 480px) {
+  .time-notes dl > div {
+    display: block;
+  }
+  .landmarks .film-art {
+    width: 39%;
+  }
+  .landmarks p {
+    clear: both;
+    padding-top: 0.8rem;
+  }
+  .landmarks h4 {
+    font-size: 1.63rem;
+  }
+  .landmarks .label {
+    font-size: 0.6rem;
+  }
+  .time-rail a {
+    font-size: 0.88rem;
+  }
+}

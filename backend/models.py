@@ -67,6 +67,7 @@ class Summary(BaseModel):
 
 
 class Credit(BaseModel):
+    id: int | None = None
     name: str
     role: str | None = None
 
@@ -96,3 +97,26 @@ class Results(BaseModel):
     pages: int
     total: int
     films: list[Summary]
+
+
+class Person(BaseModel):
+    id: int = Field(gt=0)
+    name: str
+    portrait: MovieImage | None = None
+    department: str | None = None
+
+
+class People(BaseModel):
+    results: list[Person]
+    pages: int
+
+
+class DirectedFilm(Summary):
+    backdrop: MovieImage | None = None
+
+
+class Profile(Person):
+    birthday: str | None = None
+    deathday: str | None = None
+    birthplace: str | None = None
+    films: list[DirectedFilm]

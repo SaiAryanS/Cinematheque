@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { matchPath } from 'react-router'
-import { archivePath, rooms, plannedRoutes } from '../../src/app/routes'
+import { archivePath, directorPath, rooms, plannedRoutes } from '../../src/app/routes'
 import { createReel } from '../../src/data/reel'
 import { frames } from '../../src/mocks/frames'
 import { useMuseum } from '../../src/state/museum'
@@ -33,7 +33,9 @@ describe('museum guide', () => {
   })
   it.each(['/directors/12', '/films/7'])('resolves %s once', (path) => {
     expect(
-      [...plannedRoutes, { path: archivePath }].filter((route) => matchPath(route.path, path)),
+      [...plannedRoutes, { path: archivePath }, { path: directorPath }].filter((route) =>
+        matchPath(route.path, path),
+      ),
     ).toHaveLength(1)
   })
 })

@@ -1,0 +1,215 @@
+[
+  {
+    "name": "Christopher Nolan",
+    "id": 525,
+    "profile": "/xuAIuYSmsUzKlUMBFGVZaWsY3DZ.jpg",
+    "slug": "christopher-nolan",
+    "films": [
+      { "id": 77, "title": "Memento", "year": 2000 },
+      { "id": 1124, "title": "The Prestige", "year": 2006 },
+      { "id": 155, "title": "The Dark Knight", "year": 2008 },
+      { "id": 27205, "title": "Inception", "year": 2010 },
+      { "id": 157336, "title": "Interstellar", "year": 2014 },
+      { "id": 872585, "title": "Oppenheimer", "year": 2023 }
+    ]
+  },
+  {
+    "name": "Denis Villeneuve",
+    "id": 137427,
+    "profile": "/433lXlkdMGXzrpwnKM4Ul1sln15.jpg",
+    "slug": "denis-villeneuve",
+    "films": [
+      { "id": 46738, "title": "Incendies", "year": 2010 },
+      { "id": 146233, "title": "Prisoners", "year": 2013 },
+      { "id": 273481, "title": "Sicario", "year": 2015 },
+      { "id": 329865, "title": "Arrival", "year": 2016 },
+      { "id": 335984, "title": "Blade Runner 2049", "year": 2017 },
+      { "id": 693134, "title": "Dune: Part Two", "year": 2024 }
+    ]
+  },
+  {
+    "name": "Wong Kar-wai",
+    "id": 12453,
+    "profile": "/cHW4xmQaHkoXIg5TZ0om6XyHuSJ.jpg",
+    "slug": "wong-kar-wai",
+    "films": [
+      { "id": 18311, "title": "Days of Being Wild", "year": 1990 },
+      { "id": 11104, "title": "Chungking Express", "year": 1994 },
+      { "id": 11220, "title": "Fallen Angels", "year": 1995 },
+      { "id": 18329, "title": "Happy Together", "year": 1997 },
+      { "id": 843, "title": "In the Mood for Love", "year": 2000 },
+      { "id": 844, "title": "2046", "year": 2004 }
+    ]
+  },
+  {
+    "name": "Wes Anderson",
+    "id": 5655,
+    "profile": "/s03CeUeC5yAXyB1acqP0zGNo2SC.jpg",
+    "slug": "wes-anderson",
+    "films": [
+      { "id": 9428, "title": "The Royal Tenenbaums", "year": 2001 },
+      { "id": 421, "title": "The Life Aquatic with Steve Zissou", "year": 2004 },
+      { "id": 10315, "title": "Fantastic Mr. Fox", "year": 2009 },
+      { "id": 83666, "title": "Moonrise Kingdom", "year": 2012 },
+      { "id": 120467, "title": "The Grand Budapest Hotel", "year": 2014 },
+      {
+        "id": 542178,
+        "title": "The French Dispatch of the Liberty, Kansas Evening Sun",
+        "year": 2021
+      }
+    ]
+  },
+  {
+    "name": "Martin Scorsese",
+    "id": 1032,
+    "profile": "/g3DjfKsgZQWZiw30I20hZVk1oMX.jpg",
+    "slug": "martin-scorsese",
+    "films": [
+      { "id": 103, "title": "Taxi Driver", "year": 1976 },
+      { "id": 1578, "title": "Raging Bull", "year": 1980 },
+      { "id": 769, "title": "GoodFellas", "year": 1990 },
+      { "id": 1422, "title": "The Departed", "year": 2006 },
+      { "id": 106646, "title": "The Wolf of Wall Street", "year": 2013 },
+      { "id": 398978, "title": "The Irishman", "year": 2019 }
+    ]
+  },
+  {
+    "name": "Quentin Tarantino",
+    "id": 138,
+    "profile": "/1gjcpAa99FAOWGnrUvHEXXsRs7o.jpg",
+    "slug": "quentin-tarantino",
+    "films": [
+      { "id": 500, "title": "Reservoir Dogs", "year": 1992 },
+      { "id": 680, "title": "Pulp Fiction", "year": 1994 },
+      { "id": 184, "title": "Jackie Brown", "year": 1997 },
+      { "id": 16869, "title": "Inglourious Basterds", "year": 2009 },
+      { "id": 68718, "title": "Django Unchained", "year": 2012 },
+      { "id": 466272, "title": "Once Upon a Time in... Hollywood", "year": 2019 }
+    ]
+  },
+  {
+    "name": "Mani Ratnam",
+    "id": 78747,
+    "profile": "/iXRdku91Hp8nHSL3uWxnInxN6TH.jpg",
+    "slug": "mani-ratnam",
+    "films": [
+      { "id": 29971, "title": "Nayakan", "year": 1987 },
+      { "id": 29811, "title": "Thalapathi", "year": 1991 },
+      { "id": 21463, "title": "Roja", "year": 1992 },
+      { "id": 26247, "title": "Bombay", "year": 1995 },
+      { "id": 49032, "title": "Iruvar", "year": 1997 },
+      { "id": 49035, "title": "Alaipayuthey", "year": 2000 }
+    ]
+  },
+  {
+    "name": "Imtiaz Ali",
+    "id": 71276,
+    "profile": "/FLcxKO8DEjtzXvAz8xLN2gMeO9.jpg",
+    "slug": "imtiaz-ali",
+    "films": [
+      { "id": 11807, "title": "Jab We Met", "year": 2007 },
+      { "id": 19663, "title": "Love Aaj Kal", "year": 2009 },
+      { "id": 79464, "title": "Rockstar", "year": 2011 },
+      { "id": 252841, "title": "Highway", "year": 2014 },
+      { "id": 339274, "title": "Tamasha", "year": 2015 },
+      { "id": 1086729, "title": "Amar Singh Chamkila", "year": 2024 }
+    ]
+  },
+  {
+    "name": "S. S. Rajamouli",
+    "id": 147021,
+    "profile": "/qPskSZxvoYflC8Bye4tGNBSroy5.jpg",
+    "slug": "s-s-rajamouli",
+    "films": [
+      { "id": 79210, "title": "Chatrapathi", "year": 2005 },
+      { "id": 23790, "title": "Magadheera", "year": 2009 },
+      { "id": 148265, "title": "Eega", "year": 2012 },
+      { "id": 256040, "title": "Bāhubali: The Beginning", "year": 2015 },
+      { "id": 350312, "title": "Bāhubali 2: The Conclusion", "year": 2017 },
+      { "id": 579974, "title": "RRR", "year": 2022 }
+    ]
+  },
+  {
+    "name": "Bong Joon-ho",
+    "id": 21684,
+    "profile": "/stwnTvZAoD8gEJEDHpDQyLCyDy5.jpg",
+    "slug": "bong-joon-ho",
+    "films": [
+      { "id": 11423, "title": "Memories of Murder", "year": 2003 },
+      { "id": 30018, "title": "Mother", "year": 2009 },
+      { "id": 110415, "title": "Snowpiercer", "year": 2013 },
+      { "id": 387426, "title": "Okja", "year": 2017 },
+      { "id": 496243, "title": "Parasite", "year": 2019 },
+      { "id": 696506, "title": "Mickey 17", "year": 2025 }
+    ]
+  },
+  {
+    "name": "David Fincher",
+    "id": 7467,
+    "profile": "/tpEczFclQZeKAiCeKZZ0adRvtfz.jpg",
+    "slug": "david-fincher",
+    "films": [
+      { "id": 807, "title": "Se7en", "year": 1995 },
+      { "id": 550, "title": "Fight Club", "year": 1999 },
+      { "id": 1949, "title": "Zodiac", "year": 2007 },
+      { "id": 37799, "title": "The Social Network", "year": 2010 },
+      { "id": 210577, "title": "Gone Girl", "year": 2014 },
+      { "id": 800158, "title": "The Killer", "year": 2023 }
+    ]
+  },
+  {
+    "name": "Steven Spielberg",
+    "id": 488,
+    "profile": "/tZxcg19YQ3e8fJ0pOs7hjlnmmr6.jpg",
+    "slug": "steven-spielberg",
+    "films": [
+      { "id": 578, "title": "Jaws", "year": 1975 },
+      { "id": 601, "title": "E.T. the Extra-Terrestrial", "year": 1982 },
+      { "id": 329, "title": "Jurassic Park", "year": 1993 },
+      { "id": 424, "title": "Schindler's List", "year": 1993 },
+      { "id": 857, "title": "Saving Private Ryan", "year": 1998 },
+      { "id": 804095, "title": "The Fabelmans", "year": 2022 }
+    ]
+  },
+  {
+    "name": "Satyajit Ray",
+    "id": 12160,
+    "profile": "/qTuD2RLc0CBgIAIMEG8DOYmdQcr.jpg",
+    "slug": "satyajit-ray",
+    "films": [
+      {
+        "id": 5801,
+        "title": "Pather Panchali",
+        "year": 1955,
+        "original": "পথের পাঁচালী",
+        "language": "bn",
+        "series": "The Apu Trilogy · I"
+      },
+      {
+        "id": 897,
+        "title": "Aparajito",
+        "year": 1956,
+        "original": "অপরাজিত",
+        "language": "bn",
+        "series": "The Apu Trilogy · II"
+      },
+      {
+        "id": 896,
+        "title": "The World of Apu",
+        "year": 1959,
+        "original": "অপুর সংসার",
+        "language": "bn",
+        "series": "The Apu Trilogy · III"
+      },
+      {
+        "id": 822,
+        "title": "The Music Room",
+        "year": 1958,
+        "original": "জলসাঘর",
+        "language": "bn"
+      },
+      { "id": 35790, "title": "Charulata", "year": 1964, "original": "চারুলতা", "language": "bn" },
+      { "id": 60567, "title": "The Big City", "year": 1963, "original": "মহানগর", "language": "bn" }
+    ]
+  }
+]

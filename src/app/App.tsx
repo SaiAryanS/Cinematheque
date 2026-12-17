@@ -6,9 +6,12 @@ import { Entrance } from '../features/entrance/Entrance'
 import { Label, Wordmark } from '../shared/ui/Primitives'
 import { useMuseum } from '../state/museum'
 import { Panel } from './Panel'
-import { archivePath, plannedRoutes } from './routes'
+import { atlasPath, archivePath, directorPath, plannedRoutes } from './routes'
 
 const ExhibitionPage = lazy(() => import('../features/museum/exhibitions/ExhibitionPage'))
+const Atlas = lazy(() => import('../features/atlas/Atlas'))
+const Timeline = lazy(() => import('../features/timeline/Timeline'))
+const Directors = lazy(() => import('../features/directors/Directors'))
 const Archive = lazy(() => import('../features/films/Archive'))
 const Showcase = import.meta.env.DEV
   ? lazy(() => import('../features/design-system/Showcase'))
@@ -82,6 +85,22 @@ export function App() {
         <div className="page" key={pathname}>
           <Routes>
             <Route path="/" element={<Entrance />} />
+            <Route
+              path="/timeline"
+              element={
+                <Suspense fallback={<p role="status">Opening Cinema Through Time…</p>}>
+                  <Timeline />
+                </Suspense>
+              }
+            />
+            <Route
+              path={atlasPath}
+              element={
+                <Suspense fallback={<p role="status">Opening the Atlas…</p>}>
+                  <Atlas />
+                </Suspense>
+              }
+            />
             <Route path="/lobby" element={<Lobby />} />
             <Route path="/exhibitions" element={<Gallery />} />
             <Route
@@ -97,6 +116,14 @@ export function App() {
               element={
                 <Suspense fallback={<p role="status">Opening the archive…</p>}>
                   <Archive />
+                </Suspense>
+              }
+            />
+            <Route
+              path={directorPath}
+              element={
+                <Suspense fallback={<p role="status">Opening the Director’s Room…</p>}>
+                  <Directors />
                 </Suspense>
               }
             />

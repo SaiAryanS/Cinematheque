@@ -9,7 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fixtures import Fixtures
-from models import ApiError, Catalogue, Film, Filters, Results, Summary
+from models import ApiError, Catalogue, Film, Filters, People, Profile, Results, Summary
 from service import TMDB, Failure
 
 
@@ -71,6 +71,21 @@ def create_app(transport=None):
             "mode": "fixture" if fixture else "live",
             "configured": fixture or bool(token),
         }
+
+    @app.get("/api/people")
+    async def people(
+        query: Annotated[
+            str, Query(min_length=1, max_length=100, pattern=r"^[^\x00-\x1f]+$")
+        ],
+        page: Annotated[int, Query(ge=1, le=500)] = 1,
+    ) -> People:
+        if not query.strip():
+            raise Failure(422, "invalid", "Enter a name.")
+        return await app.state.service.people(query.strip(), page)
+
+    @app.get("/api/people/{person_id}")
+    async def profile(person_id: Annotated[int, Path(gt=0, le=2147483647)]) -> Profile:
+        return await app.state.service.profile(person_id)
 
     @app.get("/api/catalogue")
     async def catalogue() -> Catalogue:

@@ -60,6 +60,12 @@ The [manifest](../src/features/museum/exhibitions/films.json) is the allowlist. 
 
 The centrepiece and optional closing exhibit use cached detail requests. backend/exhibitions.py resolves the chapter selections through TMDB.selection with three concurrent chapter lookups per process. Fresh summaries from listings, details and related films are reused. Misses request movie data without appended resources and cache normalized summaries for 30 minutes. Partial successes omit unavailable IDs. Retry reuses successful entries. Fixture mode adds title and year records for exhibition links outside the 12 fictional browse results, without artwork or invented credits.
 
+## Filmmakers
+
+- `GET /api/people?query=…&page=1` searches TMDB people by name with adult results excluded. Results show the known department. A person may direct outside their main department, so opening the profile checks actual movie credits. Searches cache for five minutes.
+- `GET /api/people/{id}` appends movie_credits to person details. Only crew rows with job Director enter the filmography, once per film ID. The response contains basic biographical fields, portrait and film summaries with backdrops. The existing 30-minute cache and size limit apply. Cached summaries can supply exhibition selections. A film detail request now carries person IDs on crew credits.
+- Fixture profiles contain only verified selections plus a limited Motwane example. They do not represent complete filmographies or include live portraits.
+
 ## Operational limits
 
 The async HTTPX client targets api.themoviedb.org over HTTPS, with fixed paths, no redirects or environment proxies, a three-second connection timeout and eight-second I/O timeouts. Transport failures and 502/503/504 get at most one retry after 200 ms. The [rate limit](https://developer.themoviedb.org/docs/rate-limiting) is variable. A 429 starts a process-wide upstream cooldown using integer Retry-After seconds or 30 seconds by default. No polling. API responses use no-store.

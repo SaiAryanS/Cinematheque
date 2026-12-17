@@ -42,6 +42,7 @@ export interface Results {
   films: Summary[]
 }
 export interface Credit {
+  id?: number | null
   name: string
   role: string | null
 }
@@ -62,4 +63,21 @@ export interface Film extends Summary {
   crew: Credit[]
   trailers: Video[]
   related: Summary[]
+}
+
+export interface Person {
+  id: number
+  name: string
+  portrait: MovieImage | null
+  department: string | null
+}
+export interface People {
+  results: Person[]
+  pages: number
+}
+export interface Profile extends Person {
+  birthday: string | null
+  deathday: string | null
+  birthplace: string | null
+  films: (Summary & { backdrop: MovieImage | null })[]
 }
