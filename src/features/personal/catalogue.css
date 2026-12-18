@@ -1,0 +1,762 @@
+.shelf,
+.shelf-dialog {
+  --rule: color-mix(in srgb, var(--burgundy) 28%, transparent);
+  color: var(--midnight);
+  font: 400 0.9rem/1.5 var(--body);
+  overflow-wrap: anywhere;
+}
+.shelf {
+  padding: clamp(1.35rem, 2.5vw, 3rem) var(--edge);
+  container-type: inline-size;
+}
+.shelf-intro,
+.shelf-display,
+.shelf-chips,
+.shelf-draw {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.shelf-intro {
+  justify-content: space-between;
+  padding-bottom: 0.45rem;
+  gap: 1rem;
+}
+.shelf h1,
+.shelf h2,
+.shelf-dialog h2 {
+  font: 500 clamp(2.7rem, 4.6vw, 5.3rem)/1 var(--display);
+  color: var(--burgundy);
+  letter-spacing: -0.045em;
+  margin: 0.42rem 0;
+}
+.shelf-intro .label,
+.shelf-dialog .label {
+  color: var(--burgundy);
+  letter-spacing: 0.14em;
+  font: 400 0.72rem var(--mono);
+  text-transform: uppercase;
+}
+.shelf-counts,
+.shelf-state,
+.shelf-display,
+.shelf-progress summary,
+.shelf-name small {
+  font: 400 0.74rem/1.65 var(--mono);
+  color: var(--burgundy);
+}
+.shelf-counts {
+  text-align: right;
+  font-size: 0.82rem;
+}
+.shelf :is(.shelf-pick, .shelf-load),
+.shelf-dialog .shelf-draw button:last-child {
+  display: block;
+  background: var(--burgundy);
+  color: var(--ivory);
+  padding: 0.72rem 1.25rem;
+  font: 500 0.86rem/1.4 var(--body);
+  margin: 0.65rem 0 0 auto;
+}
+.shelf :is(.shelf-pick, .shelf-load):hover,
+.shelf-dialog .shelf-draw button:last-child:hover {
+  background: var(--midnight);
+}
+.shelf .shelf-load {
+  margin: 2.25rem auto 0;
+}
+.shelf button:disabled,
+.shelf-dialog button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.shelf-hint {
+  font-size: 0.76rem;
+  color: var(--burgundy);
+  padding-bottom: 0.8rem;
+}
+.shelf-progress {
+  padding: 0.45rem 0;
+  border-block: 1px solid var(--rule);
+  font-size: 0.85rem;
+}
+.shelf-progress summary {
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+.shelf-progress p {
+  margin: 0.45rem 0;
+}
+.shelf :is(.shelf-progress, .shelf-empty) :is(button, a),
+.shelf-dialog a,
+.shelf-dialog button:not(.shelf-close) {
+  display: inline-block;
+  color: var(--burgundy);
+  border-bottom: 1px solid currentColor;
+  margin: 0 1rem 0.5rem 0;
+  padding: 0.55rem 0;
+  font-size: 0.86rem;
+}
+.shelf-tools,
+.shelf-advanced:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  padding-block: 0.85rem;
+}
+.shelf-tools > * {
+  flex: 1 1 6rem;
+  min-width: 0;
+}
+.shelf-tools .shelf-search {
+  flex: 2.3 1 12rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--burgundy);
+}
+.shelf-tools .shelf-advanced-button {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--burgundy);
+  color: var(--burgundy);
+  height: 2.6rem;
+}
+.shelf-advanced-button:is(:hover, [aria-expanded='true']) {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+.shelf-choice {
+  min-width: 0;
+}
+.shelf-choice label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.shelf-choice label > span,
+.shelf-date {
+  font: 400 0.67rem/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--burgundy);
+}
+.shelf-choice svg {
+  position: absolute;
+  right: 0.12rem;
+  bottom: 0.8rem;
+  pointer-events: none;
+  color: var(--burgundy);
+}
+.shelf :is(select, input),
+.shelf-dialog :is(select, textarea, input:not([type='checkbox'], [type='radio'])) {
+  min-width: 0;
+  width: 100%;
+  display: block;
+  max-width: 100%;
+  font: 400 0.9rem/1.4 var(--body);
+  color: var(--midnight);
+  height: 2.6rem;
+  border: 0;
+  border-bottom: 1px solid var(--burgundy);
+  border-radius: 0;
+  padding: 0.45rem 0;
+  background: transparent;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.shelf select {
+  appearance: none;
+  padding-right: 1.35rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.shelf option {
+  background: var(--ivory);
+  color: var(--midnight);
+}
+.shelf-search {
+  height: 2.6rem;
+  border-bottom: 1px solid var(--burgundy);
+}
+.shelf-search svg {
+  flex: none;
+}
+.shelf .shelf-search input {
+  border: 0;
+  height: 100%;
+}
+.shelf-search input:focus-visible {
+  outline: 0;
+}
+.shelf-search:focus-within,
+.shelf :is(select, input:not(.shelf-search input)):focus-visible {
+  box-shadow: 0 2px var(--burgundy);
+  outline: none;
+}
+.shelf-advanced:not([hidden]) {
+  border-block: 1px solid var(--rule);
+  margin-bottom: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 1rem 1.5rem;
+  align-items: end;
+}
+.shelf-advanced .shelf-choice > input {
+  font-size: 0.78rem;
+  height: 2rem;
+  margin-bottom: 0.25rem;
+  border-color: var(--rule);
+}
+.shelf-chips {
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.shelf-chips button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  color: var(--burgundy);
+  background: color-mix(in srgb, var(--rose) 14%, transparent);
+  font-size: 0.78rem;
+}
+.shelf-chips button:last-child {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.shelf-display {
+  border-top: 1px solid var(--rule);
+  padding: 0.65rem 0 1.1rem;
+  gap: 0.2rem;
+}
+.shelf-display > span {
+  margin-right: auto;
+}
+.shelf-display .shelf-choice {
+  margin-right: 0.8rem;
+}
+.shelf-display .shelf-choice label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.shelf-display .shelf-choice select {
+  border: 0;
+  font-size: 0.8rem;
+  width: auto;
+}
+.shelf-display button,
+.shelf-edit,
+.shelf-close {
+  width: 2.35rem;
+  height: 2.35rem;
+  display: grid;
+  place-items: center;
+  color: var(--burgundy);
+}
+.shelf-display button:is(:hover, [aria-pressed='true']),
+.shelf-edit:hover,
+.shelf-close:hover {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+.shelf-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  --min: max(10rem, 10.9cqw);
+  --poster-gap: clamp(0.85rem, 1.6cqw, 1.65rem);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--min), calc((100% - var(--poster-gap)) / 2)), 1fr)
+  );
+  gap: clamp(1.5rem, 2.8vw, 3rem) var(--poster-gap);
+}
+.shelf-grid[data-density='Compact'] {
+  --min: 8.5rem;
+}
+.shelf-grid[data-density='Large'] {
+  --min: 13.3rem;
+}
+.shelf-grid article,
+.shelf-film,
+.shelf-name,
+.shelf-info {
+  min-width: 0;
+  position: relative;
+}
+.shelf-film {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.shelf-poster {
+  display: grid;
+  container-type: inline-size;
+  min-width: 0;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 2/3;
+  width: 100%;
+  background: var(--midnight);
+  color: var(--ivory);
+}
+.personal-archive .shelf-poster picture {
+  z-index: 0;
+}
+.shelf-poster picture,
+.shelf-poster img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.shelf-poster img {
+  transition: transform 0.45s var(--ease-out);
+}
+.shelf-film:is(:hover, :focus-visible) img {
+  transform: scale(1.04);
+}
+.shelf-poster > .archive-placeholder {
+  position: absolute;
+  inset: 5%;
+  border: 1px solid var(--gold);
+  padding: 4cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqw;
+  overflow: hidden;
+  text-align: center;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.shelf-poster .archive-placeholder > i {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  width: 100%;
+  overflow: hidden;
+  font: italic 500 clamp(0.78rem, 11cqw, 2rem)/1.06 var(--display);
+}
+.shelf-poster .archive-placeholder > span {
+  font: 400 clamp(0.5rem, 6cqw, 0.8rem)/1.2 var(--mono);
+  color: var(--gold);
+}
+@container (max-width: 6rem) {
+  .shelf-poster .archive-placeholder > i {
+    font-size: clamp(0.63rem, 15cqw, 0.82rem);
+    -webkit-line-clamp: 3;
+  }
+  .shelf-poster .archive-placeholder > span:first-child {
+    display: none;
+  }
+}
+@container (max-width: 4.5rem) {
+  .shelf-poster .archive-placeholder > span:last-child {
+    display: none;
+  }
+  .shelf-poster .archive-placeholder > i {
+    -webkit-line-clamp: 2;
+  }
+}
+.personal-archive .archive-caption,
+.personal-archive .archive-caption strong {
+  display: block;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.personal-archive .archive-caption small {
+  display: block;
+  margin: 0.45rem 0 0;
+  font: 400 0.74rem/1.55 var(--mono);
+  letter-spacing: normal;
+}
+.shelf-name {
+  display: block;
+}
+.shelf-grid .shelf-name {
+  padding: 0.75rem 2.15rem 0 0;
+}
+.shelf-name strong {
+  display: block;
+  font: 600 clamp(1.22rem, 1.65cqw, 1.85rem)/1.06 var(--display);
+  letter-spacing: -0.025em;
+}
+.shelf-name small {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 0.38rem;
+}
+.shelf-state {
+  font-size: 0.69rem;
+  color: var(--ink);
+  margin-top: 0.25rem;
+}
+.shelf-grid .shelf-edit {
+  position: absolute;
+  right: -0.2rem;
+  top: 0;
+  margin-top: 150%;
+  transform: translateY(0.15rem);
+}
+.shelf-list article {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.68fr) auto;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.85rem 0;
+}
+.shelf-list .shelf-film {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.shelf-list .shelf-poster {
+  width: 4rem;
+  flex: none;
+}
+.shelf-info {
+  font-size: 0.86rem;
+}
+.shelf-info p {
+  font-size: 0.8rem;
+  color: var(--burgundy);
+}
+.shelf-empty {
+  padding-block: clamp(1.75rem, 4vw, 4rem);
+  text-align: center;
+}
+.shelf-empty h2 {
+  font-size: clamp(2.3rem, 4vw, 4rem);
+}
+.shelf-dialog {
+  margin: auto;
+  border: 0;
+  width: min(92vw, 36rem);
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+}
+.shelf-dialog::backdrop {
+  background: rgb(23 5 7 / 78%);
+}
+.shelf-dialog > div {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.shelf-dialog .shelf-close {
+  position: absolute;
+  right: 0.65rem;
+  top: 0.65rem;
+}
+.shelf-dialog .label {
+  margin-right: 2rem;
+}
+.shelf-selection {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: clamp(0.8rem, 2vw, 1.25rem);
+  align-items: center;
+  margin: 1.4rem 0;
+}
+.shelf-dialog h2 {
+  font-size: clamp(1.75rem, 3vw, 2.7rem);
+}
+.shelf-dialog p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.shelf-dialog details {
+  border-top: 1px solid var(--rule);
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+}
+.shelf-dialog summary {
+  cursor: pointer;
+  color: var(--burgundy);
+  padding: 0.5rem 0;
+}
+.shelf-dialog .personal-edit > summary {
+  display: none;
+}
+.shelf-dialog .personal-edit {
+  border-bottom: 0;
+}
+.shelf-dialog .personal-edit label {
+  color: var(--burgundy);
+  font-size: 0.83rem;
+}
+.shelf-dialog .personal-edit textarea {
+  min-height: 5rem;
+  border: 1px solid var(--rule);
+  padding: 0.6rem;
+  resize: vertical;
+}
+.shelf-dialog input[type='checkbox'],
+.shelf-dialog input[type='date'] {
+  accent-color: var(--burgundy);
+}
+.shelf-dialog .shelf-draw button:last-child {
+  color: var(--ivory);
+  margin: 0;
+  padding: 0.7rem 1rem;
+}
+.shelf-rating {
+  border: 0;
+  margin: 0.75rem 0;
+  padding: 0;
+  min-width: 0;
+  color: var(--burgundy);
+}
+.shelf-rating legend {
+  font-size: 0.85rem;
+}
+.shelf-rating > div {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: 1rem;
+}
+.shelf-dialog .shelf-rating label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+  width: 1.05rem;
+  height: 2.5rem;
+  overflow: hidden;
+}
+.shelf-rating label:has(input:focus-visible) {
+  box-shadow: inset 0 -3px var(--burgundy);
+}
+.shelf-rating input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.shelf-rating span {
+  display: block;
+  width: 2.1rem;
+  line-height: 2.5rem;
+  font-size: 2.1rem;
+  text-align: center;
+  color: color-mix(in srgb, var(--burgundy) 45%, var(--ivory));
+  pointer-events: none;
+}
+.shelf-rating label:nth-child(even) span {
+  transform: translateX(-50%);
+}
+.shelf-rating label[data-lit='true'] span {
+  color: var(--burgundy);
+}
+.shelf-rating label:focus-within {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 1px;
+}
+@container (max-width:56rem) {
+  .shelf-tools {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .shelf-tools .shelf-search {
+    grid-column: span 2;
+  }
+  .shelf-list article {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+    gap: 0.5rem 1rem;
+  }
+  .shelf-list .shelf-film {
+    grid-row: span 2;
+  }
+  .shelf-list .shelf-edit {
+    grid-area: 1/3/3/4;
+  }
+}
+@container (max-width:36rem) {
+  .shelf-intro {
+    gap: 0.75rem;
+  }
+  .shelf-counts {
+    text-align: left;
+  }
+  .shelf .shelf-pick {
+    margin-left: 0;
+  }
+  .shelf-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1rem;
+  }
+  .shelf-tools .shelf-search {
+    grid-column: 1/-1;
+  }
+  .shelf-list article {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem;
+  }
+  .shelf-list .shelf-film {
+    grid-row: auto;
+  }
+  .shelf-list .shelf-edit {
+    grid-area: 1/2/2/3;
+  }
+  .shelf-list .shelf-info,
+  .shelf-list .shelf-state {
+    grid-column: 1/-1;
+  }
+  .shelf-display .shelf-choice label > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .shelf-grid {
+    --min: 8.7rem;
+  }
+  .shelf-grid[data-density='Compact'] {
+    --min: 6.8rem;
+  }
+  .shelf-grid[data-density='Large'] {
+    --min: 10.8rem;
+  }
+  .shelf-grid .shelf-name {
+    padding-right: 1.65rem;
+  }
+  .shelf-grid .shelf-edit {
+    width: 1.85rem;
+  }
+}
+@container (max-width:20rem) {
+  .shelf-display > span {
+    width: 100%;
+  }
+  .shelf-advanced-button {
+    font-size: 0.78rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shelf-advanced:not([hidden]),
+  .shelf-grid,
+  .shelf-list,
+  .shelf-dialog[open] {
+    animation: shelf-enter var(--page-time) var(--ease-out);
+  }
+  @keyframes shelf-enter {
+    from {
+      opacity: 0.3;
+      transform: translateY(0.4rem);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf .shelf-film img {
+    transition: none;
+  }
+}
+
+.personal-archive .shelf-search input::placeholder {
+  color: color-mix(in srgb, var(--midnight) 72%, var(--ivory));
+}
+.personal-archive .shelf-search:hover,
+.personal-archive .shelf select:hover {
+  border-color: var(--midnight);
+}
+.personal-archive .shelf-chips button {
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.personal-archive .shelf-chips svg {
+  flex: none;
+}
+.personal-archive .shelf-chips button:hover {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+.personal-archive .shelf-display button {
+  border: 1px solid var(--rule);
+}
+.personal-archive .shelf-display button[aria-pressed='true'] {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+.personal-archive .shelf-display button:hover {
+  border-color: var(--burgundy);
+}
+.personal-archive .shelf-dialog {
+  border-top: 4px solid var(--burgundy);
+}
+.personal-archive .shelf-dialog .shelf-selection h2 {
+  font-size: clamp(1.7rem, 4vw, 2.55rem);
+  margin: 0.4rem 0;
+  line-height: 1.06;
+}
+.personal-archive .shelf-dialog :is(button, a, summary):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.personal-archive .shelf-rating label:hover {
+  background: color-mix(in srgb, var(--rose) 16%, transparent);
+}
+.personal-archive .shelf-dialog :is(select, textarea, input):focus-visible {
+  outline-offset: 2px;
+}
+.personal-archive .shelf-dialog .shelf-rating input:focus-visible {
+  outline: 0;
+}
+@container (max-width:22rem) {
+  .shelf-tools .shelf-advanced-button {
+    padding-inline: 0.35rem;
+    gap: 0.3rem;
+    height: auto;
+    min-height: 2.6rem;
+  }
+  .shelf-tools .shelf-advanced-button svg {
+    flex: none;
+  }
+  .shelf-display > span {
+    width: 100%;
+    margin-bottom: 0.35rem;
+  }
+}
+
+.personal-archive .shelf-dialog.match-review {
+  width: min(92vw, 57rem);
+  background: var(--ivory);
+  color: var(--midnight);
+}
+.match-review .match-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem;
+}
+.match-review section {
+  min-width: 0;
+  margin-block: 1rem;
+}
+.match-review input {
+  width: 100%;
+}
+@media (max-width: 680px) {
+  .match-review .match-columns {
+    display: block;
+  }
+}

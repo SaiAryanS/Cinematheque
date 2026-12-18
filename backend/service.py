@@ -112,8 +112,14 @@ def details(row: dict) -> Film:
             trailers.append(
                 Video(site=v["site"], key=v["key"], official=bool(v.get("official")))
             )
+    base = summary(row)
     return Film(
-        **summary(row).model_dump(),
+        **base.model_dump(),
+        releaseDate=date.fromisoformat(row["release_date"]).isoformat() if base.year else None,
+        alternateTitles=list(dict.fromkeys(
+            item["title"] for item in (row.get("alternative_titles") or {}).get("titles") or []
+            if item.get("title")
+        )),
         backdrop=image(row.get("backdrop_path")),
         runtime=row.get("runtime") or None,
         synopsis=row.get("overview") or None,
@@ -126,7 +132,7 @@ def details(row: dict) -> Film:
             if c.get("name")
         ],
         cast=[
-            Credit(name=c["name"], role=c.get("character"))
+            Credit(id=c.get("id"), name=c["name"], role=c.get("character"))
             for c in (credits.get("cast") or [])[:10]
             if c.get("name")
         ],
@@ -258,7 +264,7 @@ class TMDB:
                 await self._request(
                     f"movie/{film_id}",
                     language="en-US",
-                    append_to_response="credits,videos,recommendations",
+                    append_to_response="credits,videos,recommendations,alternative_titles",
                 )
             )
 

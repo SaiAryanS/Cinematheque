@@ -79,6 +79,8 @@ class Video(BaseModel):
 
 
 class Film(Summary):
+    releaseDate: str | None = None
+    alternateTitles: list[str] = []
     backdrop: MovieImage | None = None
     runtime: int | None = None
     genres: list[Genre] = []

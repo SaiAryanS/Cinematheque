@@ -52,6 +52,7 @@ export function Panel() {
               ['/directors', 'The Director’s Room'],
               ['/timeline', 'Cinema Through Time'],
               ['/atlas', 'The Cinematic Atlas'],
+              ['/archive', 'Personal Archive'],
               ['/lobby#directory', 'Museum directory'],
             ].map(([path, name]) => (
               <Link

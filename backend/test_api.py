@@ -107,7 +107,7 @@ def test_detail_and_cache(run):
 
     a, b = run(["films/7", "films/7"], handler)
     assert len(calls) == 1 and calls[0].headers["authorization"] == "Bearer " + SECRET
-    assert calls[0].url.params["append_to_response"] == "credits,videos,recommendations"
+    assert calls[0].url.params["append_to_response"] == "credits,videos,recommendations,alternative_titles"
     data = a.json()
     assert data == b.json() and data["crew"][0]["name"] == "J"
     assert data["year"] is data["poster"] is data["runtime"] is data["rating"] is None
@@ -136,7 +136,23 @@ def test_failures(run, status, expected, count, caplog):
 
     a, b = run(["films", "films"], handler)
     assert a.status_code == b.status_code == expected
+    if status == 429:
+        assert int(b.headers["Retry-After"]) > 0
     assert len(calls) == count and SECRET not in caplog.text
+
+
+def test_enrichment_fields(run):
+    def handler(request):
+        return httpx.Response(200, json={
+            "id": 7, "title": "Rain", "release_date": "2002-06-01",
+            "alternative_titles": {"titles": [{"title": "Varsham"}]},
+            "credits": {"cast": [{"name": "A", "id": 11}]},
+        })
+
+    data = run(["films/7"], handler)[0].json()
+    assert data["releaseDate"] == "2002-06-01"
+    assert data["alternateTitles"] == ["Varsham"]
+    assert data["cast"][0]["id"] == 11
 
 
 def test_missing_token(run):
@@ -235,17 +251,19 @@ def test_exhibition_records(run):
     path = "exhibitions/the-human-condition"
     bad, first, second = run(["exhibitions/123", path, path], upstream)
     assert bad.status_code == 404
-    assert len(first.json()) == 6
+    assert len(first.json()) == 7
+    assert 334541 in {row["id"] for row in first.json()}
     assert first.json() == second.json()
     assert first.json()[0]["poster"] == {"path": "/p.jpg"}
-    assert len(calls) == 8 and calls.count(207) == 2 and 489 not in calls
+    assert len(calls) == 9 and calls.count(207) == 2 and 489 not in calls
     assert peak == 3
     assert run([path], token="")[0].status_code == 503
 
 
 def test_offline_selections(run):
     rows, film = run(["exhibitions/love-loss", "films/441717"], mode="fixture")
-    assert len(rows.json()) == 7
+    assert len(rows.json()) == 8
+    assert 191714 in {row["id"] for row in rows.json()}
     assert film.json()["title"] == "96"
     assert film.json()["poster"] is None
 

@@ -1,3 +1,4 @@
+import { FilmEditor } from '../personal/Editor'
 import { Link } from 'react-router'
 import { exhibitionForFilm } from '../museum/content'
 import { ArrowUpRight } from 'lucide-react'
@@ -74,6 +75,7 @@ export function Screening({ id, collection }: { id: string; collection: Collecti
               ))}
             </p>
           )}
+          <FilmEditor detail={film} mode={collection.mode} />
           {film.synopsis && <p className="synopsis">{film.synopsis}</p>}
           <div className="film-actions">
             <Save film={film} collection={collection} full />

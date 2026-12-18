@@ -113,10 +113,6 @@
     "name": "Criterion · Ann Hui",
     "url": "https://www.criterion.com/current/posts/7096-history-in-waves"
   },
-  "43": {
-    "name": "BFI · Action cinema",
-    "url": "https://www.bfi.org.uk/lists/great-action-film-every-year-1924-now"
-  },
   "45": {
     "name": "BFI · UK distribution in 2020",
     "url": "https://www.bfi.org.uk/news/bfi-official-2020-statistics"
@@ -166,5 +162,17 @@
     "name": "ASC · Dune: Part Two",
     "url": "https://theasc.com/article/expanding-view-dune-part-two/"
   },
-  "59": { "name": "Academy · 2025", "url": "https://www.oscars.org/oscars/ceremonies/2025" }
+  "59": { "name": "Academy · 2025", "url": "https://www.oscars.org/oscars/ceremonies/2025" },
+  "60": {
+    "name": "Telangana SCERT · Maya Bazaar",
+    "url": "https://scert.telangana.gov.in/pdf/publication/ebooks/10%20english%202024-25.pdf#page=123"
+  },
+  "61": {
+    "name": "The Indian Express · Nag Ashwin on recreating Mayabazar",
+    "url": "https://indianexpress.com/article/entertainment/telugu/nag-ashwin-mahanati-5170065/lite/"
+  },
+  "62": {
+    "name": "The Quint · Photographing Mahanati",
+    "url": "https://www.thequint.com/entertainment/dani-sanchez-photography-mahanati-savitri-dulquer-salmaan-keerthy-suresh"
+  }
 }

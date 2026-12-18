@@ -1,0 +1,756 @@
+/* Shared wayfinding stays within the museum's existing page margins. */
+.personal-archive .wing-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem clamp(0.75rem, 1.25vw, 1.5rem);
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: clamp(0.9rem, 1.6vw, 1.8rem);
+  font: 500 clamp(0.84rem, 1vw, 1rem)/1.4 var(--body);
+}
+.personal-archive .wing-nav a {
+  position: relative;
+  text-decoration: none;
+  padding: 0.8rem 0;
+}
+.wing-nav .wing-return {
+  margin-right: auto;
+  font: 400 0.75rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.wing-nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.2rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--hover-time) var(--ease-out);
+}
+.wing-nav a:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
+.personal-archive {
+  --edge: clamp(1.25rem, 4vw, 5rem);
+  max-width: 108rem;
+  margin-inline: auto;
+  --space: clamp(2.15rem, 4.3vw, 5.4rem);
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font: 400 clamp(0.95rem, 1.15vw, 1.15rem)/1.6 var(--body);
+  color: var(--ivory);
+}
+/* Keep the full measure even when a section uses inline-size containment. */
+.personal-archive > :where(.wing-nav, header, section, .journal, .dna, .explore, .cur, .wr) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.personal-archive
+  :where(
+    .folio-intro,
+    .folio-heading,
+    .folio-actions,
+    .folio-wall dl,
+    .folio-gallery,
+    .folio-support,
+    .folio-dna,
+    .folio-pair,
+    .folio-rooms,
+    .folio-ledger
+  )
+  > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.personal-archive :is(h1, h2, h3, h4, strong, .shelf-name, .wr-prints, .exp-prints, .cur-result) {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.personal-archive :where(h1, h2, h3, strong, dd) {
+  font: 500 clamp(2.65rem, 5.2vw, 6.1rem)/0.99 var(--display);
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+}
+.personal-archive :where(h1, h2, h3, p, dl, dd, figure) {
+  margin: 0;
+}
+.personal-archive .label {
+  display: block;
+  font-size: clamp(0.65rem, 0.75vw, 0.82rem);
+  letter-spacing: 0.14em;
+}
+.personal-archive h2 {
+  margin-block: 0.95rem 1.8rem;
+}
+.personal-archive :where(.folio-band, .folio-wall) {
+  padding: var(--space) var(--edge);
+}
+.personal-archive :where(.folio-hero, .folio-band:not(.paper), .folio-pair) {
+  --background: var(--midnight);
+  background: var(--midnight);
+}
+.personal-archive :where(.paper h2, .paper .label, .paper dd) {
+  color: var(--burgundy);
+}
+.personal-archive :where(.folio-band:not(.paper), .folio-hero, .folio-pair) .label {
+  color: var(--gold);
+}
+.personal-archive
+  :where(.folio-wall a, .folio-status button, .folio-heading a, .folio-dna a, .folio-actions a) {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.92rem;
+  font-weight: 500;
+  border-bottom: 1px solid;
+  padding-block: 0.65rem;
+  transition:
+    color var(--hover-time),
+    background var(--hover-time);
+}
+.personal-archive :where(.paper a, .paper button):hover {
+  color: var(--burgundy);
+}
+.personal-archive :where(.folio-theatre, .folio-dna) a:hover {
+  color: var(--gold);
+}
+.folio-hero,
+.folio-feature,
+.folio-pair > a,
+.folio-rooms a > span {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--midnight);
+}
+.personal-archive :where(picture, picture img, .folio-rooms img) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.personal-archive picture {
+  z-index: -3;
+}
+.personal-archive :where(picture img, .folio-rooms img) {
+  transition: transform 0.65s var(--ease-out);
+}
+.personal-archive a:is(:hover, :focus-visible) img {
+  transform: scale(1.035);
+}
+.personal-archive :where(.folio-hero, .folio-feature, .folio-pair > a)::before,
+.folio-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    0deg,
+    rgba(23, 19, 17, 0.96),
+    rgba(23, 19, 17, 0.62) 44%,
+    rgba(23, 19, 17, 0.1)
+  );
+}
+.folio-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(28rem, 40vw, 45rem);
+  padding: var(--space) var(--edge) calc(var(--space) + 1rem);
+}
+.personal-archive .folio-hero::before {
+  background: linear-gradient(
+    90deg,
+    rgba(23, 4, 6, 0.92),
+    rgba(23, 4, 6, 0.7) 52%,
+    rgba(23, 4, 6, 0.12) 90%
+  );
+}
+.folio-hero::after {
+  background: url('../../assets/grain.svg');
+  opacity: 0.15;
+  mix-blend-mode: soft-light;
+  z-index: -1;
+}
+.folio-hero:not(:has(picture))::before {
+  content: 'VI';
+  display: grid;
+  align-content: center;
+  justify-content: end;
+  padding-right: 5%;
+  font: 400 min(38vw, 44rem)/1 var(--display);
+  letter-spacing: -0.09em;
+  color: color-mix(in srgb, var(--gold) 13%, transparent);
+  background: none;
+}
+.folio-hero h1 {
+  font-size: clamp(3.6rem, 7.65vw, 8.8rem);
+  line-height: 0.93;
+  margin: clamp(1.8rem, 3vw, 3.5rem) 0 1.8rem;
+  letter-spacing: -0.055em;
+}
+.folio-hero h1 em {
+  font-weight: 400;
+}
+.folio-intro > p:not(.label) {
+  max-width: min(41ch, 47vw);
+  font-size: clamp(1rem, 1.28vw, 1.35rem);
+}
+.personal-archive .folio-intro .label,
+.personal-archive .folio-credit.label,
+.personal-archive .folio-pair .label {
+  color: var(--ivory);
+}
+.folio-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.7rem;
+  margin-top: 2rem;
+}
+.folio-actions a:first-child {
+  background: var(--ivory);
+  color: var(--midnight);
+  padding: 0.9rem 1.3rem;
+  border: 0;
+}
+.folio-actions a:first-child:hover {
+  background: var(--gold);
+}
+.folio-actions a + a:hover {
+  color: var(--gold);
+}
+.folio-credit {
+  position: absolute;
+  bottom: 1.1rem;
+  right: 1.2rem;
+  padding: 0.45rem 0.75rem;
+  max-width: 85%;
+  background: var(--midnight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.folio-hero:not(:has(picture)) .folio-credit {
+  display: none;
+}
+.folio-wall dl {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-block: 1px solid var(--border);
+  margin-top: 1.45rem;
+}
+.folio-wall dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  padding: 1.15rem 0.45rem 1.15rem 0;
+  gap: 0.65rem;
+}
+.folio-wall dd {
+  font-size: clamp(2.55rem, 4vw, 4.75rem);
+  font-variant-numeric: lining-nums;
+}
+.folio-wall dt.label {
+  letter-spacing: 0.07em;
+  color: var(--midnight);
+}
+.folio-ledger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 2.5rem;
+  font-size: 0.86rem;
+}
+.folio-ledger:not(:empty) {
+  margin-top: 1.5rem;
+}
+.folio-ledger b {
+  display: block;
+  font: 400 0.84rem/1.8 var(--mono);
+  color: var(--burgundy);
+}
+.folio-status {
+  font-size: 0.88rem;
+  margin-top: 1.6rem;
+}
+.folio-status summary {
+  cursor: pointer;
+  color: var(--burgundy);
+  font: 400 0.8rem/1.65 var(--mono);
+  padding-block: 0.55rem;
+}
+.folio-status p {
+  margin-top: 0.4rem;
+}
+.folio-status :is(button, a) {
+  margin: 0.3rem 1.4rem 0 0;
+  cursor: pointer;
+}
+.folio-heading {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 2rem;
+}
+.folio-heading h2 {
+  margin-bottom: 0;
+}
+.folio-heading > span {
+  color: var(--burgundy);
+  font-size: 0.85rem;
+}
+.folio-strip {
+  display: grid;
+  min-width: 0;
+  grid-auto-flow: column;
+  grid-auto-columns: 18.4%;
+  gap: 2%;
+  overflow: auto hidden;
+  padding: 0.6rem 0.5rem 1.4rem;
+  margin-inline: -0.5rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+.folio-print,
+.folio-rooms > a {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.folio-print {
+  scroll-snap-align: start;
+  scroll-margin-inline: 0.5rem;
+}
+.folio-print .shelf-poster {
+  margin-bottom: 1rem;
+}
+.folio-feature > .shelf-poster {
+  width: min(45%, 12rem);
+  margin-bottom: 1rem;
+}
+.personal-archive :is(.folio-hero, .folio-feature):not(:has(> picture)) {
+  min-height: auto;
+  align-self: start;
+}
+.personal-archive :where(.folio-print, .folio-rooms) strong {
+  display: block;
+  font-size: clamp(1.45rem, 2.1vw, 2.55rem);
+  margin: 0.55rem 0;
+}
+.personal-archive :where(.folio-print, .folio-rooms, .folio-feature) small {
+  display: block;
+  font: 400 clamp(0.7rem, 0.78vw, 0.85rem)/1.55 var(--mono);
+}
+.folio-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 4rem);
+}
+.folio-feature {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: clamp(1.45rem, 3vw, 3.5rem);
+  min-height: clamp(25rem, 42vw, 48rem);
+  color: var(--ivory);
+  --focus: var(--burgundy);
+}
+.personal-archive .folio-feature:hover {
+  color: var(--ivory);
+}
+.personal-archive .folio-feature .label {
+  color: var(--ivory);
+}
+.folio-feature strong {
+  margin-block: 0.8rem;
+  font-size: clamp(2.7rem, 4.2vw, 5rem);
+}
+.folio-feature:only-child {
+  grid-column: 1/-1;
+  min-height: clamp(17rem, 32vw, 38rem);
+}
+.folio-support {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+}
+.folio-support .folio-print strong {
+  font-size: clamp(1.3rem, 1.65vw, 2.25rem);
+}
+.folio-support:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 20rem;
+}
+.folio-gallery:has(.folio-support > :nth-child(3)) .folio-feature {
+  align-self: stretch;
+}
+.folio-dna {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+}
+.folio-dna > div:only-child {
+  grid-column: 1/-1;
+  max-width: 52rem;
+}
+.folio-dna h3 {
+  font-size: clamp(2rem, 3vw, 3.5rem);
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.folio-dna p:not(.label) {
+  max-width: 45ch;
+}
+.folio-affinities {
+  font: 0.85rem/1.7 var(--mono);
+  margin: 1.3rem 0;
+}
+.folio-dna a {
+  margin-top: 1rem;
+}
+.personal-archive .fingerprint {
+  display: grid;
+  justify-items: center;
+  color: var(--gold);
+}
+.personal-archive .fingerprint svg {
+  max-width: 22rem;
+  width: 100%;
+}
+.personal-archive .fingerprint figcaption {
+  font-size: 0.8rem;
+  color: var(--ivory);
+  max-width: 40ch;
+}
+.folio-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.folio-pair > a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 4.5vw, 5.4rem);
+  min-height: clamp(19rem, 28vw, 35rem);
+  background: var(--burgundy);
+}
+.folio-pair a + a {
+  background: var(--ink);
+}
+.folio-pair a:focus-visible {
+  outline-offset: -6px;
+}
+.folio-pair .label {
+  align-self: flex-start;
+  background: var(--midnight);
+  padding: 0.4rem 0.65rem;
+}
+.folio-pair h2 {
+  font-size: clamp(2.5rem, 4vw, 5rem);
+}
+.folio-pair > a::before {
+  background: rgb(23 5 7 / 65%);
+}
+.folio-pair > a:not(:has(picture))::before {
+  background: url('../../assets/grain.svg');
+  opacity: 0.12;
+}
+.folio-rooms {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2.8rem);
+}
+.folio-rooms a > span {
+  display: block;
+  aspect-ratio: 1.6;
+}
+.folio-rooms a[href='/atlas'] > span {
+  background: var(--gold);
+}
+.folio-rooms a[href='/atlas'] img {
+  object-fit: contain;
+}
+.folio-note {
+  font-size: 0.81rem;
+  margin-top: 2rem;
+}
+@media (max-width: 1250px) {
+  .personal-archive .wing-nav .wing-return {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  .personal-archive .wing-nav {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 1100px) {
+  .folio-wall dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .folio-wall dl > div:nth-child(n + 4) {
+    border-top: 1px solid var(--border);
+  }
+  .folio-strip {
+    grid-auto-columns: 23.5%;
+  }
+}
+@media (max-width: 850px) {
+  .folio-gallery,
+  .folio-dna {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .folio-feature {
+    min-height: clamp(16rem, 48vw, 27rem);
+  }
+  .folio-support {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .folio-support:has(> :only-child) {
+    max-width: 10rem;
+  }
+  .folio-rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .folio-strip {
+    grid-auto-columns: 30.5%;
+    gap: 4%;
+  }
+}
+@media (max-width: 1050px) {
+  .personal-archive .wing-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 0.5rem;
+  }
+  .personal-archive .wing-nav .wing-return {
+    grid-column: 1/-1;
+  }
+  .wing-nav a {
+    min-width: 0;
+    max-width: 100%;
+    width: fit-content;
+  }
+}
+@media (max-width: 850px) {
+  .folio-intro > p:not(.label) {
+    max-width: 35ch;
+  }
+  .personal-archive .folio-hero::before {
+    background: rgb(23 5 7 / 68%);
+  }
+}
+@media (max-width: 600px) {
+  .personal-archive {
+    --edge: clamp(1rem, 5vw, 1.7rem);
+  }
+  .folio-hero {
+    min-height: 24rem;
+    padding-block: 3rem 4.6rem;
+  }
+  .folio-hero h1 {
+    font-size: clamp(2.65rem, 12vw, 4.4rem);
+    line-height: 0.95;
+  }
+  .folio-actions {
+    align-items: start;
+    flex-direction: column;
+    margin-top: 1.4rem;
+  }
+  .folio-credit {
+    right: var(--edge);
+  }
+  .folio-strip {
+    grid-auto-columns: max(7rem, 44%);
+    gap: 6%;
+  }
+  .folio-wall dl,
+  .folio-support {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .folio-wall dl > div:nth-child(3) {
+    border-top: 1px solid var(--border);
+  }
+  .folio-wall dd {
+    font-size: clamp(2rem, 9vw, 3.6rem);
+  }
+  .folio-heading {
+    margin-bottom: 1.4rem;
+  }
+  .folio-dna {
+    gap: 1.2rem;
+  }
+  .folio-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .folio-pair > a {
+    min-height: 17rem;
+    padding: 1.8rem var(--edge);
+  }
+  .personal-archive :where(.folio-print, .folio-rooms) strong {
+    font-size: 1.35rem;
+  }
+}
+@media (max-width: 700px) {
+  .personal-archive .wing-nav {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    padding: 0.7rem 0.4rem;
+    justify-content: start;
+    scrollbar-width: thin;
+  }
+  .personal-archive .wing-nav .wing-return {
+    flex-basis: auto;
+  }
+  .wing-nav a {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folio-intro {
+    animation: folio-reveal 0.65s var(--ease-out) both;
+  }
+  @keyframes folio-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(0.7rem);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal-archive img,
+  .wing-nav a::after,
+  .folio-actions a {
+    transition: none;
+  }
+}
+.exp-dna-links,
+.exploration-links {
+  display: flex;
+  gap: 0.75rem 2rem;
+  flex-wrap: wrap;
+  margin-block: 1rem 2rem;
+}
+.exploration-links a {
+  border-bottom: 1px solid;
+  padding-block: 0.45rem;
+  color: var(--burgundy);
+}
+
+.personal-archive .catalogue-status {
+  margin-block: 0.85rem;
+  padding-block: 0.7rem;
+  border-block: 1px solid var(--border);
+  font: 400 0.83rem/1.45 var(--body);
+}
+.catalogue-status > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.3rem;
+}
+.catalogue-status > div:first-child {
+  justify-content: space-between;
+  font: 400 0.8rem/1.6 var(--mono);
+}
+.catalogue-status progress {
+  display: block;
+  width: 100%;
+  height: 0.38rem;
+  margin-block: 0.45rem;
+  accent-color: var(--text);
+}
+.personal-archive .catalogue-status p {
+  margin: 0.35rem 0;
+}
+.personal-archive .catalogue-status :is(a, button) {
+  display: inline-block;
+  cursor: pointer;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid currentColor;
+  margin: 0;
+}
+.personal-archive .catalogue-status button.catalogue-start {
+  background: var(--text);
+  color: var(--background);
+  padding: 0.7rem 1rem;
+  border: none;
+}
+
+.personal-archive .wing-nav [aria-current] {
+  font-weight: 650;
+}
+.personal-archive .wing-nav [aria-current]::after {
+  height: 2px;
+}
+.personal-archive .wing-nav .wing-return {
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+}
+.personal-archive > :is([role='alert'], [role='status']):not(:empty) {
+  padding: 1rem var(--edge);
+  background: var(--midnight);
+  border-left: 3px solid var(--gold);
+  font-size: 0.92rem;
+}
+.personal-archive .folio-heading h2 {
+  margin-bottom: 0;
+}
+.personal-archive .folio-hero img {
+  object-position: 50% 40%;
+}
+.personal-archive .folio-wall dl > div {
+  justify-content: flex-start;
+}
+.personal-archive .folio-wall dd {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.personal-archive .catalogue-status p:empty {
+  margin: 0;
+}
+.personal-archive .catalogue-status :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.personal-archive .catalogue-status button.catalogue-start:hover {
+  background: var(--hover);
+  color: var(--on-hover);
+}
+.personal-archive:not([data-wing='wrapped']) :is(input, button, select, textarea):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.personal-archive:not([data-wing='wrapped']) :is(button:enabled, a):active {
+  opacity: 0.78;
+}
+.personal-archive:not([data-wing='wrapped']) input[type='checkbox'] {
+  accent-color: var(--burgundy);
+  width: 1rem;
+  height: 1rem;
+  vertical-align: middle;
+}
+@media (max-width: 700px) {
+  .personal-archive .wing-nav {
+    scroll-padding-inline: 0.6rem;
+    margin-bottom: 0.65rem;
+  }
+  .personal-archive .wing-nav a {
+    padding-block: 0.65rem;
+  }
+}

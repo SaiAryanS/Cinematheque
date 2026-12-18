@@ -9,6 +9,7 @@ import { Panel } from './Panel'
 import { atlasPath, archivePath, directorPath, plannedRoutes } from './routes'
 
 const ExhibitionPage = lazy(() => import('../features/museum/exhibitions/ExhibitionPage'))
+const Personal = lazy(() => import('../features/personal/Archive'))
 const Atlas = lazy(() => import('../features/atlas/Atlas'))
 const Timeline = lazy(() => import('../features/timeline/Timeline'))
 const Directors = lazy(() => import('../features/directors/Directors'))
@@ -98,6 +99,14 @@ export function App() {
               element={
                 <Suspense fallback={<p role="status">Opening the Atlas…</p>}>
                   <Atlas />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/archive/:section?"
+              element={
+                <Suspense fallback={<p role="status">Opening personal archive…</p>}>
+                  <Personal />
                 </Suspense>
               }
             />

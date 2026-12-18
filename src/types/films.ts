@@ -52,6 +52,8 @@ export interface Video {
   official: boolean
 }
 export interface Film extends Summary {
+  releaseDate?: string | null
+  alternateTitles?: string[]
   backdrop: MovieImage | null
   runtime: number | null
   genres: Genre[]

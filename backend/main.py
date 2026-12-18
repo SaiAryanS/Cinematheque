@@ -1,5 +1,7 @@
 import os
 from contextlib import asynccontextmanager
+from math import ceil
+from time import monotonic
 from typing import Annotated
 
 import httpx
@@ -40,6 +42,8 @@ def create_app(transport=None):
         return JSONResponse(
             ApiError(code=exc.code, message=exc.message).model_dump(),
             status_code=exc.status,
+            headers={"Retry-After": str(max(1, ceil(app.state.service.cooldown - monotonic())))}
+            if exc.status == 429 else None,
         )
 
     @app.exception_handler(RequestValidationError)

@@ -13,13 +13,13 @@ it('orders ten historical galleries with forty distinct dated landmarks', () => 
   expect(eras.map((era) => era.works.map(([id]) => id))).toEqual([
     [775, 234, 961, 19],
     [3082, 15, 289, 5156],
-    [872, 346, 5801, 426],
+    [872, 346, 5801, 158023],
     [269, 422, 429, 62],
     [238, 12259, 578, 11],
     [78, 105, 29971, 12477],
     [329, 680, 489, 603],
     [843, 120, 155, 10315],
-    [157336, 120467, 76341, 496243],
+    [157336, 120467, 459713, 496243],
     [579974, 545611, 872585, 693134],
   ])
   for (const era of eras) {
@@ -46,5 +46,15 @@ it('links every movement and tradition to verified examples and sources', () => 
     expect(m.examples.length).toBeGreaterThanOrEqual(2)
     expect(m.examples.every((id) => films[id]?.title)).toBe(true)
     expect(m.sources.every((id) => sources[id])).toBe(true)
+  }
+})
+
+it('connects Savitri’s two Telugu landmarks through verified film and director IDs', () => {
+  for (const [id, year, director, other] of [
+    [158023, 1957, 1139297, 459713],
+    [459713, 2018, 1508808, 158023],
+  ] as const) {
+    expect(films[id]).toMatchObject({ year, language: 'te', directors: [{ id: director }] })
+    expect(eras.flatMap((e) => e.works).find(([key]) => key === id)?.[2]).toBe(other)
   }
 })

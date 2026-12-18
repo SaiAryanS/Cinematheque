@@ -1,11 +1,23 @@
 import { useEffect, useState } from 'react'
 import type { ApiError } from '../types/films'
 
-async function get<T>(path: string, signal: AbortSignal): Promise<T> {
+export class CatalogueError extends Error {
+  status: number
+  retryAfter: number
+  code?: string
+  constructor(response: Response, error?: ApiError) {
+    super(error?.message)
+    this.status = response.status
+    this.code = error?.code
+    this.retryAfter = Math.max(0, Number(response.headers.get('Retry-After')) || 0) * 1000
+  }
+}
+export async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch('/api/' + path, { signal })
-  if (!response.headers.get('content-type')?.includes('application/json')) throw new Error()
+  if (!response.headers.get('content-type')?.includes('application/json'))
+    throw new CatalogueError(response)
   const body = await response.json()
-  if (!response.ok) throw new Error((body as ApiError).message)
+  if (!response.ok) throw new CatalogueError(response, body as ApiError)
   return body
 }
 

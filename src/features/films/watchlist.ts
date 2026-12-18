@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { change, mapped, metadata, useRecords } from '../personal/store'
+import { useMemo, useState, useEffect } from 'react'
 import type { Mode, Summary } from '../../types/films'
 
 type Entry = Summary & { savedAt: number }
@@ -28,41 +29,85 @@ export function parseSaved(raw: string | null): Entry[] {
   }
 }
 
-export function useWatchlist(mode: Mode | undefined) {
-  const key = mode && 'cinematheque.watchlist.v1.' + mode
-  const [saved, setSaved] = useState(() => {
-    if (!key) return []
-    try {
-      return parseSaved(localStorage.getItem(key))
-    } catch {
-      return []
+// A tab may reload between a bookmark click and IndexedDB's commit callback.
+async function commitBookmark(mode: Mode, s: Summary, selected: boolean, time: number) {
+  const key = 'cinematheque.pending.' + mode + '.' + s.id
+  const payload = JSON.stringify({ s, selected, time })
+  await change(mode, (records) => {
+    const f = mapped(records, s)
+    if (records.has(f.key) && f.updated > time) return
+    for (const row of records.values()) {
+      if (
+        row.kind === 'film' &&
+        row.tmdb === s.id &&
+        row.saved &&
+        row.key !== f.key &&
+        row.updated <= time
+      ) {
+        records.set(row.key, { ...row, manual: true, saved: false, updated: time })
+      }
     }
+    records.set(f.key, { ...f, manual: true, saved: selected, updated: time })
+    const m = metadata(s)
+    if (!records.has(m.key)) records.set(m.key, m)
   })
+  if (sessionStorage.getItem(key) === payload) sessionStorage.removeItem(key)
+}
+export function useWatchlist(mode: Mode | undefined) {
+  const { rows, error } = useRecords(mode)
+  const [warning, warn] = useState('')
+  const saved = useMemo(() => {
+    const metadataById = new Map(rows.filter((r) => r.kind === 'meta').map((r) => [r.id, r]))
+    const seen = new Set<number>()
+    return rows
+      .filter((r) => r.kind === 'film')
+      .filter((r) => r.saved && r.tmdb)
+      .sort((a, b) => b.updated - a.updated)
+      .filter((r) => {
+        if (seen.has(r.tmdb!)) return false
+        seen.add(r.tmdb!)
+        return true
+      })
+      .map((r) => {
+        const m = metadataById.get(r.tmdb!)
+        return {
+          id: r.tmdb!,
+          title: r.title,
+          year: r.year,
+          poster: m?.poster ? { path: m.poster } : null,
+          language: m?.language ?? null,
+          original: m?.original ?? null,
+          savedAt: r.updated,
+        }
+      })
+  }, [rows])
   useEffect(() => {
-    if (!key) return
+    if (!mode) return
     try {
-      const raw = localStorage.getItem(key)
-      if (raw) {
-        const clean = JSON.stringify(parseSaved(raw))
-        if (raw !== clean) localStorage.setItem(key, clean)
+      for (const key of Object.keys(sessionStorage)) {
+        if (!key.startsWith('cinematheque.pending.' + mode + '.')) continue
+        const { s, selected, time } = JSON.parse(sessionStorage.getItem(key)!)
+        void commitBookmark(mode, s, selected, time).catch(() =>
+          warn('Could not finish saving the bookmark.'),
+        )
       }
     } catch {
-      // Read-only browsers may still display previously saved entries.
+      queueMicrotask(() => warn('Could not recover pending bookmarks.'))
     }
-  }, [key])
-  const [warning, warn] = useState('')
-  function toggle({ id, title, year, original, language, poster }: Summary) {
-    if (!key) return
-    const next = saved.some((s) => s.id === id)
-      ? saved.filter((s) => s.id !== id)
-      : [{ id, title, year, original, language, poster, savedAt: Date.now() }, ...saved]
+  }, [mode])
+  function toggle(s: Summary) {
+    if (!mode) return
+    const selected = !saved.some((f) => f.id === s.id),
+      time = Date.now()
     try {
-      localStorage.setItem(key, JSON.stringify(next))
-      setSaved(next)
-      warn('')
+      sessionStorage.setItem(
+        'cinematheque.pending.' + mode + '.' + s.id,
+        JSON.stringify({ s, selected, time }),
+      )
     } catch {
-      warn('This browser could not update your saved films. Enable local storage or free up space.')
+      /* IndexedDB can still accept the write. */
     }
+    void commitBookmark(mode, s, selected, time).catch(() => warn('Could not save your change.'))
   }
-  return { saved, toggle, warning }
+  return { saved, toggle, warning: warning || error }
 }

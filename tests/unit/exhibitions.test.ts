@@ -3,10 +3,12 @@ import { exhibitions, exhibitionForFilm, filmCount } from '../../src/features/mu
 import { programmes } from '../../src/features/museum/exhibitions/programme'
 import films from '../../src/features/museum/exhibitions/films.json'
 
-it('pairs all 25 references with distinct notes and navigable chapters', () => {
+it('pairs all 27 references with distinct notes and navigable chapters', () => {
   const notes = new Set<string>()
   const ids = new Set<number>()
+  expect(exhibitions).toHaveLength(3)
   for (const item of exhibitions) {
+    expect(filmCount(item.slug)).toBe(9)
     const programme = programmes[item.slug]
     expect(programme.centrepiece.film).toEqual(films[item.slug].featured)
     expect(new Set(programme.chapters.map((c) => c.id)).size).toBe(3)
@@ -21,8 +23,8 @@ it('pairs all 25 references with distinct notes and navigable chapters', () => {
       ids.add(film.id)
     }
   }
-  expect(notes.size).toBe(25)
-  expect(ids.size).toBe(25)
+  expect(notes.size).toBe(27)
+  expect(ids.size).toBe(27)
 })
 
 it('keeps the Beyond the Frame chapters and film backlinks in sync', () => {

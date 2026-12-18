@@ -119,7 +119,7 @@ export const movements = {
   },
 } satisfies Record<string, Movement>
 
-type Work = [LandmarkId, string]
+type Work = [LandmarkId, string, LandmarkId?]
 export interface Era {
   id: string
   start: number
@@ -243,9 +243,9 @@ export const eras: Era[] = [
     surface: 'burgundy',
     hero: 2,
     intro:
-      'A festival audience encounters a Japanese period drama. Two children in Bengal run to see a train. In Hollywood a musical looks back at the moment when pictures began to talk.',
+      'A festival audience encounters a Japanese period drama. In Bengal, two children run through a field to see a train. In a Madras studio, a wedding feast takes flight. Indian filmmakers are discovering what a camera can reveal on location and what it can conjure on a set.',
     language:
-      'Compare the paths a camera can follow. A dancer leads it across a studio street. Two children guide it through tall grass. As screens widen, the distance between figures becomes another way to tell a story.',
+      'A dancer leads the camera down a studio street. Two children guide it through tall grass. In Mayabazar the camera can stay perfectly still while the dishes move. Watch how much of the joke depends on knowing exactly where everything was a moment ago.',
     works: [
       [
         872,
@@ -260,8 +260,9 @@ export const eras: Era[] = [
         'A distant sound draws Apu and Durga away from home. Ray gives the walk to the railway line the time it might take a child to discover a world.',
       ],
       [
-        426,
-        'A particular green returns in a hotel room. Hitchcock makes colour carry a memory so insistently that it begins to interfere with the woman standing before us.',
+        158023,
+        'In “Vivaha Bhojanambu”, the wedding sweets seem as eager to be eaten as Ghatotkacha is to eat them. Stop-motion tricks give real food comic timing. Marcus Bartley’s camera makes the palace sets glow, yet Savitri can upstage all that splendour with a glance. Here is a secret of this Telugu favourite’s long life. A tale drawn from the world of the Mahabharata sounds wonderfully like a quarrel at a family wedding.',
+        459713,
       ],
     ],
     developments: [
@@ -281,9 +282,13 @@ export const eras: Era[] = [
         '1955 · Indian art cinema',
         'Satyajit Ray’s debut Pather Panchali brings the rhythms of rural Bengal to the centre of a feature film.',
       ],
+      [
+        '1957 · Studio illusion',
+        'K. V. Reddy makes Mayabazar in Telugu and Tamil. Elaborate palace sets, trick photography and wedding songs bring mythological fantasy into the rhythms of domestic comedy. The selection here is the Telugu version.',
+      ],
     ],
     movements: ['japan', 'parallel'],
-    sources: [51, 5, 26, 6],
+    sources: [51, 5, 26, 6, 60, 61],
   },
   {
     id: 'rules',
@@ -539,9 +544,9 @@ export const eras: Era[] = [
     surface: 'paper',
     hero: 2,
     intro:
-      'A film can travel to a festival, into a cinema or straight into a living room. Watch how a hotel, a spacecraft and two very different homes change the way we measure distance.',
+      'Films cross borders between countries and between generations. A Seoul hillside travels to Cannes. In a Telugu studio, a contemporary actor steps into a scene made sixty years earlier. What can a new audience recognise in an image it has never seen before?',
     language:
-      'Follow the edges of the picture. A hotel changes proportions with the period. A vehicle holds the centre of a dust storm. A family running downhill gives the eye a route through a divided city.',
+      'Follow the edges of the picture. A hotel changes proportions with the period. A face framed to recall an old film makes us look for the slightest difference in expression. A family running downhill gives the eye a route through a divided city.',
     works: [
       [
         157336,
@@ -552,8 +557,9 @@ export const eras: Era[] = [
         'The hotel changes shape in the telling. Anderson shifts the proportions of the frame between periods, and the pink miniature on the hillside seems almost small enough to carry away. Production design gives nostalgia an object to keep.',
       ],
       [
-        76341,
-        'In the rush of a chase, a hand reaches from one moving vehicle to another. A brief act of cooperation changes the meaning of speed.',
+        459713,
+        'When Mahanati revisits Mayabazar, watch the interval between a look and a smile. Keerthy Suresh has to find Savitri’s comic timing inside a composition audiences already know. Period saris, rebuilt sets and the grain of Dani Sánchez-López’s images recover the texture of classical Telugu and Tamil cinema. Nag Ashwin’s Telugu biography takes on a more elusive task, preserving the choices an actor made in a fraction of a second.',
+        158023,
       ],
       [
         496243,
@@ -570,8 +576,8 @@ export const eras: Era[] = [
         'The Grand Budapest Hotel combines miniature photography with changes of aspect ratio to distinguish layers of a remembered past.',
       ],
       [
-        '2015 · Action',
-        'Fury Road returns to the Mad Max series with a pursuit organised around a group escaping captivity.',
+        '2018 · Cinema remembers',
+        'Nag Ashwin recreates part of Mayabazar for Mahanati. Savitri, who played Sasirekha in 1957, is now herself the subject of a film, played by Keerthy Suresh.',
       ],
       [
         '2019 · Festivals',
@@ -579,7 +585,7 @@ export const eras: Era[] = [
       ],
     ],
     movements: ['korea'],
-    sources: [57, 24, 43, 29],
+    sources: [57, 24, 61, 62, 29],
   },
   {
     id: 'reinvention',

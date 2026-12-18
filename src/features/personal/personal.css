@@ -1,0 +1,356 @@
+.personal {
+  padding: clamp(1rem, 4vw, 5rem) 0;
+  overflow-wrap: anywhere;
+}
+.personal header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2rem;
+}
+.personal h1,
+.personal h2,
+.personal h3 {
+  font: 500 clamp(2rem, 5vw, 5rem)/1 var(--display);
+  letter-spacing: -0.035em;
+  margin: 1.2rem 0;
+}
+.personal h1 {
+  font-size: clamp(3rem, 8vw, 8rem);
+}
+.personal h3 {
+  font-size: clamp(1.6rem, 3vw, 3rem);
+}
+.personal nav,
+.personal-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+.personal nav a {
+  padding-block: 0.6rem;
+}
+.personal nav [aria-current],
+.personal a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.personal p {
+  margin-block: 0.8rem;
+  line-height: 1.6;
+}
+.personal details,
+.personal-edit,
+.personal article {
+  border-top: 1px solid var(--border);
+  padding-block: 1rem;
+}
+.personal summary,
+.personal-edit summary {
+  cursor: pointer;
+}
+.personal label,
+.personal-edit label {
+  display: block;
+  margin-block: 0.75rem;
+}
+.personal :is(select, input:not([type='checkbox']), textarea),
+.personal-edit :is(select, input:not([type='checkbox']), textarea) {
+  display: block;
+  max-width: 100%;
+  padding: 0.5rem;
+  border-bottom: 1px solid currentColor;
+  background: var(--ivory);
+  color: var(--midnight);
+}
+.personal button,
+.personal-edit button {
+  margin: 0.4rem 0.8rem 0.4rem 0;
+  padding: 0.5rem;
+  border-bottom: 1px solid;
+}
+.personal button:disabled {
+  opacity: 0.55;
+}
+.personal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2rem;
+}
+.personal img {
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+.personal canvas {
+  display: block;
+}
+.personal-edit textarea {
+  width: 100%;
+}
+.yearbook {
+  margin-block: 2rem;
+  padding: clamp(1.25rem, 4vw, 4rem);
+}
+.year-stills {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.year-stills figure {
+  max-width: 16rem;
+}
+.personal-map {
+  width: 100%;
+  max-width: 64rem;
+  background: var(--ivory);
+  margin-block: 1.25rem;
+}
+.personal-grid article,
+.personal details {
+  min-width: 0;
+}
+.personal h2 + figure {
+  margin-block: 2rem;
+}
+.personal nav a[aria-current] {
+  font-weight: 600;
+}
+.personal :is(summary, button, a) {
+  min-height: 36px;
+}
+.personal .fingerprint {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: clamp(1rem, 4vw, 4rem);
+  margin-block: 2rem;
+  background: var(--midnight);
+  color: var(--ivory);
+  gap: 2rem;
+}
+.fingerprint svg {
+  width: min(100%, 25rem);
+  justify-self: center;
+}
+.fingerprint figcaption {
+  max-width: 32ch;
+  line-height: 1.75;
+}
+.personal-list article {
+  display: flow-root;
+}
+.personal-list img {
+  float: left;
+  margin-inline-end: 2rem;
+  margin-bottom: 1rem;
+}
+.personal-list details {
+  clear: both;
+}
+.personal .personal-grid article > img {
+  width: min(100%, 18rem);
+}
+.personal .personal-grid article > h3 {
+  font-size: clamp(1.75rem, 2.8vw, 3rem);
+}
+.personal fieldset {
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--border);
+  min-width: 0;
+}
+.personal legend {
+  font: 1rem var(--mono);
+  padding-inline-end: 1rem;
+}
+.personal .yearbook {
+  animation: personal-in 0.35s ease-out;
+}
+@keyframes personal-in {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal .yearbook {
+    animation: none;
+  }
+}
+@media (max-width: 38rem) {
+  .personal .fingerprint {
+    grid-template-columns: 1fr;
+  }
+  .personal-list img {
+    width: 26%;
+    margin-inline-end: 1rem;
+  }
+}
+
+/* Settings follow the same numbered register as the collection. */
+.personal-archive .archive-settings {
+  counter-reset: entry;
+  padding: var(--edge);
+  font: 400 clamp(0.93rem, 1.12vw, 1.1rem)/1.6 var(--body);
+}
+.archive-settings header {
+  padding-bottom: clamp(1.6rem, 3vw, 3rem);
+}
+.archive-settings h1 {
+  margin-top: 0.8rem;
+  color: var(--burgundy);
+  font-size: clamp(2.7rem, 6.6vw, 7rem);
+}
+.archive-settings > section {
+  counter-increment: entry;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 1.2rem var(--edge);
+  border-top: 1px solid var(--border);
+  padding-block: clamp(1.6rem, 3.2vw, 3.5rem);
+}
+.archive-settings section > div {
+  min-width: 0;
+  max-width: 64ch;
+}
+.archive-settings section h2 {
+  margin: 0;
+  font-size: clamp(1.95rem, 3.3vw, 3.8rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+.archive-settings h2::before {
+  content: counter(entry, decimal-leading-zero) ' /';
+  display: block;
+  margin-bottom: 0.7rem;
+  font: 400 0.78rem var(--mono);
+  letter-spacing: 0.12em;
+}
+.archive-settings fieldset {
+  margin-block: 1.1rem;
+  min-width: 0;
+  padding: 0.65rem clamp(0.8rem, 2vw, 1.5rem);
+  border: 1px dashed var(--border);
+}
+.archive-settings fieldset:focus-within {
+  border-color: var(--burgundy);
+}
+.archive-settings :is(legend, summary, label) {
+  color: var(--burgundy);
+  font: 500 0.85rem/1.55 var(--body);
+}
+.archive-settings legend {
+  padding-inline: 0.5rem;
+}
+.archive-settings label {
+  display: block;
+  margin-bottom: 0.8rem;
+}
+.archive-settings label:has([type='file']) {
+  margin-top: 1rem;
+}
+.archive-settings input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.4rem;
+  border-radius: 0;
+  font: 400 1rem/1.5 var(--body);
+  color: var(--ink);
+}
+.archive-settings input[type='text'] {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--burgundy);
+}
+.archive-settings input[type='file'] {
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.archive-settings fieldset p,
+.archive-settings details p {
+  font-size: 0.86rem;
+  margin-block: 0.65rem;
+  overflow-wrap: anywhere;
+}
+.archive-settings summary {
+  cursor: pointer;
+  padding-block: 0.6rem;
+}
+
+.archive-settings button,
+.archive-settings input::file-selector-button {
+  color: var(--burgundy);
+  border: 1px solid currentColor;
+  padding: 0.7rem 1rem;
+  background: transparent;
+  font: 500 0.88rem/1.45 var(--body);
+  margin: 0.8rem 0.65rem 0.25rem 0;
+  max-width: 100%;
+}
+.archive-settings input::file-selector-button {
+  margin-block: 0;
+  cursor: pointer;
+}
+.archive-settings button.settings-primary,
+.archive-settings input:hover::file-selector-button,
+.archive-settings button:enabled:hover {
+  color: var(--ivory);
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+}
+.archive-settings button.settings-primary:hover {
+  background: var(--midnight);
+}
+.archive-settings button.settings-danger {
+  border-width: 0 0 1px;
+  padding-inline: 0.25rem;
+}
+.archive-settings .settings-clear {
+  border-top: 3px double var(--burgundy);
+  padding-bottom: 0;
+}
+.personal-archive .archive-settings .catalogue-status {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.archive-settings > [role='status']:not(:empty) {
+  position: sticky;
+  bottom: 0.5rem;
+  padding: 0.8rem 1rem;
+  max-height: 30svh;
+  overflow: auto;
+  z-index: 1;
+  margin-top: 1rem;
+  background: var(--midnight);
+  color: var(--ivory);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .archive-settings > section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.personal-archive :is(.journal, .cur-tools, .shelf-dialog, .exp-heading) select:not([multiple]) {
+  cursor: pointer;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 0;
+  appearance: none;
+  padding-right: 1.65rem;
+  background-image:
+    linear-gradient(45deg, transparent 48%, currentColor 50% 65%, transparent 67%),
+    linear-gradient(-45deg, transparent 48%, currentColor 50% 65%, transparent 67%);
+  background-size: 0.38rem 0.4rem;
+  background-repeat: no-repeat;
+  background-position:
+    right 0.57rem center,
+    right 0.26rem center;
+}
+.personal-archive :is(.journal, .cur-tools, .shelf-dialog, .exp-heading) option {
+  background: var(--ivory);
+  color: var(--midnight);
+}

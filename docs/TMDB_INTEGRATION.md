@@ -56,7 +56,7 @@ See backend/models.py and src/types/films.ts. A summary has id, title, original,
 
 ## Exhibition selection
 
-The [manifest](../src/features/museum/exhibitions/films.json) is the allowlist. Search and detail checks confirmed all 25 titles, including Telugu Jersey (592898) and Tamil 96 (441717). Tarsem Singh’s The Fall (14784) has a Toronto premiere on 9 September 2006 in TMDB release dates and a 2008 primary year. The exhibition shows both.
+The [manifest](../src/features/museum/exhibitions/films.json) is the allowlist. Search and detail checks confirmed all 27 titles, including Telugu Jersey (592898) and Tamil 96 (441717). Tarsem Singh’s The Fall (14784) has a Toronto premiere on 9 September 2006 in TMDB release dates and a 2008 primary year. The exhibition shows both.
 
 The centrepiece and optional closing exhibit use cached detail requests. backend/exhibitions.py resolves the chapter selections through TMDB.selection with three concurrent chapter lookups per process. Fresh summaries from listings, details and related films are reused. Misses request movie data without appended resources and cache normalized summaries for 30 minutes. Partial successes omit unavailable IDs. Retry reuses successful entries. Fixture mode adds title and year records for exhibition links outside the 12 fictional browse results, without artwork or invented credits.
 
@@ -68,9 +68,9 @@ The centrepiece and optional closing exhibit use cached detail requests. backend
 
 ## Operational limits
 
-The async HTTPX client targets api.themoviedb.org over HTTPS, with fixed paths, no redirects or environment proxies, a three-second connection timeout and eight-second I/O timeouts. Transport failures and 502/503/504 get at most one retry after 200 ms. The [rate limit](https://developer.themoviedb.org/docs/rate-limiting) is variable. A 429 starts a process-wide upstream cooldown using integer Retry-After seconds or 30 seconds by default. No polling. API responses use no-store.
+The async HTTPX client targets api.themoviedb.org over HTTPS, with fixed paths, no redirects or environment proxies, a three-second connection timeout and eight-second I/O timeouts. Transport failures and 502/503/504 get at most one retry after 200 ms. The [rate limit](https://developer.themoviedb.org/docs/rate-limiting) is variable. A 429 starts a process-wide upstream cooldown using integer Retry-After seconds or 30 seconds by default. A 429 response forwards the remaining cooldown as Retry-After seconds. API responses use no-store. Film details include releaseDate and alternateTitles from the same cached movie request.
 
-Each process caches up to 128 successful normalized objects with LRU eviction, skipping entries over 128 KiB serialized. Metadata lasts 24 hours, listings five minutes and film details 30 minutes. No images or authorization headers are cached by the service. Cache keys for listings include search text. Expired entries are never served and are replaced on access or eviction. Browser saves use versioned mode-specific localStorage with minimal summaries, pruned on archive access after 150 days. A dormant browser cannot be purged remotely.
+Each process caches up to 128 successful normalized objects with LRU eviction, skipping entries over 128 KiB serialized. Metadata lasts 24 hours, listings five minutes and film details 30 minutes. No images or authorization headers are cached by the service. Cache keys for listings include search text. Expired entries are never served and are replaced on access or eviction. Personal records and enrichment results use mode-specific IndexedDB. See [Personal Archive](PERSONAL_ARCHIVE.md) for retention and recovery. A dormant browser cannot be purged remotely.
 
 ## Before release
 

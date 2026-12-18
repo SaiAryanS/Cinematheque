@@ -19,6 +19,16 @@
     "backdrop": "/ddkcwMd6H7kGfgqntkt2Af52mgl.jpg",
     "directors": [{ "name": "Vikramaditya Motwane", "id": 223853 }]
   },
+  "253533": {
+    "id": 253533,
+    "title": "Manam",
+    "year": 2014,
+    "original": "మనం",
+    "language": "te",
+    "poster": "/pas4iupGgxk0UuhiILiWHDSkMBC.jpg",
+    "backdrop": "/g6Ef9NwRBmVUAm9zWpLutrWak6A.jpg",
+    "directors": [{ "name": "Vikram Kumar", "id": 85598 }]
+  },
   "894803": {
     "id": 894803,
     "title": "Sita Ramam",

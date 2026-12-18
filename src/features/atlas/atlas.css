@@ -86,7 +86,10 @@
 .atlas-map img {
   opacity: 0.23;
 }
-.atlas-map button {
+.atlas-map a {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
   position: absolute;
   transform: translate(-50%, -50%);
   border: 1px solid var(--burgundy);
@@ -97,7 +100,7 @@
   aspect-ratio: 1;
   font: 500 0.89rem var(--mono);
 }
-.atlas-map button:is(:hover, :focus-visible, [aria-pressed='true']) {
+.atlas-map a[data-active='true'] {
   background: var(--burgundy);
   color: var(--ivory);
 }
@@ -208,24 +211,38 @@
 .atlas-selection .save-full {
   margin-top: 1.25rem;
 }
-.atlas-selection li:is(:first-child, :nth-child(4)) {
+.atlas-selection li:is(:first-child, .atlas-feature, :where(:last-child:nth-child(odd))) {
   grid-column: 1/-1;
   grid-template-columns: 32% 54%;
   align-items: center;
   gap: 9%;
 }
-.atlas-selection li:nth-child(4) {
+.atlas-selection li.atlas-feature {
   grid-template-columns: 54% 32%;
   justify-content: end;
 }
-.atlas-selection li:nth-child(4) .atlas-poster {
+.atlas-selection li.atlas-feature .atlas-poster {
   order: 1;
 }
-.atlas-selection li:is(:first-child, :nth-child(4)) h3 {
+.atlas-selection li:is(:first-child, .atlas-feature, :where(:last-child:nth-child(odd))) h3 {
   font-size: clamp(3rem, 5vw, 6rem);
 }
-.atlas-selection li:is(:first-child, :nth-child(4)) p {
+.atlas-selection li:is(:first-child, .atlas-feature, :where(:last-child:nth-child(odd))) p {
   font-size: clamp(1rem, 1.35vw, 1.55rem);
+}
+.atlas-selection .atlas-feature h4 {
+  margin: 1.4rem 0 0.8rem;
+  font: italic 500 clamp(1.6rem, 2.3vw, 2.8rem) / 1.12 var(--display);
+}
+@media (min-width: 1051px) {
+  /* Keep the single compact entries flanking Manam aligned with the paired rows. */
+  .atlas-selection li:has(+ .atlas-feature:nth-child(odd)),
+  .atlas-selection .atlas-feature:nth-child(odd) + li:last-child {
+    grid-column: 1 / -1;
+    grid-template-columns: 16.625% 1fr;
+    gap: 2.85%;
+    align-items: center;
+  }
 }
 .atlas-poster {
   display: block;
@@ -239,7 +256,7 @@
     gap: 7%;
     align-items: center;
   }
-  .atlas-selection li:nth-child(even) {
+  .atlas-selection li:is(:nth-child(even), .atlas-feature) {
     grid-template-columns: 1fr 32%;
   }
   .atlas-selection li:nth-child(even) .atlas-poster {
@@ -250,9 +267,22 @@
   }
 }
 @media (max-width: 899px) {
-  .atlas-map,
+  .atlas-viewport {
+    overflow-x: auto;
+  }
+  .atlas-map {
+    min-width: 680px;
+    margin-top: 1.5rem;
+  }
+  .atlas-map a {
+    width: 44px;
+  }
   .chart-selection {
-    display: none;
+    grid-template-columns: 100%;
+    gap: 0.75rem;
+  }
+  .chart-selection .visit {
+    margin-top: 0;
   }
   .chart nav {
     margin-top: 2rem;

@@ -15,7 +15,7 @@ test('centrepiece, chapters, saved films and browser history', async ({ page }) 
   await page.getByRole('link', { name: /Udaan/ }).click()
   await expect(page.locator('h1')).toHaveText('Udaan')
   await page.getByText(/In exhibition 01/).click()
-  await expect(page.locator('.work')).toHaveCount(7)
+  await expect(page.locator('.work')).toHaveCount(8)
   await page.getByText(/Next · Love/).click()
   await expect(page.locator('#centrepiece h2')).toHaveText('Meri Pyaari Bindu')
 })
@@ -57,3 +57,35 @@ test('chapter notes survive missing metadata and retry', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   }
 })
+
+for (const [slug, chapter, film, title, feature] of [
+  [
+    'the-human-condition',
+    'meaning',
+    'Manchester by the Sea',
+    'The Things We Cannot Leave Behind',
+    'Good Will Hunting',
+  ],
+  [
+    'love-loss',
+    'meeting',
+    'The Lunchbox',
+    'Intimacy in the Absence of Presence',
+    'Meri Pyaari Bindu',
+  ],
+] as const) {
+  test('chapter, watchlist and return for ' + film, async ({ page }) => {
+    await page.goto('/exhibitions/' + slug + '#' + chapter)
+    await expect(page.locator('#centrepiece h2')).toHaveText(feature)
+    const row = page.locator('#' + chapter + ' .work').filter({ hasText: title })
+    await expect(page.locator('#' + chapter + ' .work')).toHaveCount(3)
+    await row.getByRole('button', { name: 'Save film: ' + film }).click()
+    await row.locator('.work-link').click()
+    await expect(page.locator('.screening h1')).toHaveText(film)
+    await expect(page.locator('.screening .save-full')).toHaveAccessibleName(
+      'Remove from saved films: ' + film,
+    )
+    await page.getByText(/In exhibition 0/).click()
+    await expect(page.locator('#centrepiece h2')).toHaveText(feature)
+  })
+}

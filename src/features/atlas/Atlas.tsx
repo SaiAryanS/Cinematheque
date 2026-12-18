@@ -1,5 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useNavigationType, useParams } from 'react-router'
 import { ArrowRight, ArrowLeft } from 'lucide-react'
 import { Label } from '../../shared/ui/Primitives'
 import { Attribution } from '../../shared/ui/Attribution'
@@ -8,6 +8,7 @@ import { useRequest } from '../../data/films'
 import type { Catalogue, Status } from '../../types/films'
 import { useWatchlist } from '../films/watchlist'
 import { numberOf, regions, regionPath, type Place } from './regions'
+import { galleries } from './content'
 import land from './land.svg'
 import '../films/archive.css'
 import './atlas.css'
@@ -19,52 +20,70 @@ const strip = [
   ['Roma', '2018', '/zl9uqCl5iUSb50sTk2BPzw6bJnU.jpg'],
 ] as const
 
-function Chart() {
-  const enter = useRef<HTMLAnchorElement>(null)
-  const [active, select] = useState<Place>(regions[0])
+interface ChartVisit {
+  key: string
+  place: Place
+  top: number
+  left: number
+}
+// Keep only the most recent in-app departure, scoped to its history entry.
+let lastVisit: ChartVisit | undefined
+
+function saveVisit(visit: ChartVisit) {
+  lastVisit = visit
+}
+
+function Chart({ visit }: { visit?: ChartVisit }) {
+  const { key } = useLocation()
+  const viewport = useRef<HTMLDivElement>(null)
+  const [active, select] = useState<Place>(visit?.place ?? regions[0])
+  function remember(place: Place) {
+    const map = viewport.current!
+    saveVisit({ key, place, top: map.getBoundingClientRect().top, left: map.scrollLeft })
+  }
   return (
     <section className="chart paper" id="regions" tabIndex={-1}>
       <div className="atlas-pair">
-        <h2>Twelve regions</h2>
+        <h2>{regions.length} regions</h2>
         <p>
-          Each gallery begins with six films. These selections follow artistic connections across
-          borders, including international co-productions. The cities are points of reference for a
-          wider region.
+          Each gallery follows a different path through film history. The {regions.reduce((sum, r) => sum + galleries[r.slug].works.length, 0)} films trace artistic
+          connections across borders, including international co-productions. The cities are points
+          of reference for a wider region.
         </p>
       </div>
-      <div className="atlas-map" role="group" aria-label="Select a region on the map">
-        <img src={land} alt="" />
-        <svg aria-hidden="true" viewBox="0 0 1080 450">
+      <div className="atlas-viewport" ref={viewport}>
+        <div className="atlas-map" role="group" aria-label="Select a region on the map">
+          <img src={land} alt="" />
+          <svg aria-hidden="true" viewBox="0 0 1080 450">
+            {regions.map((r) => (
+              <g key={r.slug} stroke="currentColor" fill="currentColor">
+                <line
+                  x1={540 + r.point[0] * 3}
+                  y1={255 - r.point[1] * 3}
+                  x2={r.key[0]}
+                  y2={r.key[1]}
+                />
+                <circle cx={540 + r.point[0] * 3} cy={255 - r.point[1] * 3} r="3" />
+              </g>
+            ))}
+          </svg>
           {regions.map((r) => (
-            <g key={r.slug} stroke="currentColor" fill="currentColor">
-              <line
-                x1={540 + r.point[0] * 3}
-                y1={255 - r.point[1] * 3}
-                x2={r.key[0]}
-                y2={r.key[1]}
-              />
-              <circle cx={540 + r.point[0] * 3} cy={255 - r.point[1] * 3} r="3" />
-            </g>
+            <Link
+              key={r.slug}
+              to={regionPath(r.slug)}
+              title={r.name}
+              aria-label={r.name}
+              data-active={r === active}
+              aria-controls="chart-selection"
+              onMouseMove={() => select(r)}
+              onFocus={() => select(r)}
+              onClick={() => remember(r)}
+              style={{ left: r.key[0] / 10.8 + '%', top: r.key[1] / 4.5 + '%' }}
+            >
+              {numberOf(r)}
+            </Link>
           ))}
-        </svg>
-        {regions.map((r) => (
-          <button
-            key={r.slug}
-            type="button"
-            aria-label={r.name}
-            aria-pressed={r === active}
-            aria-controls="chart-selection"
-            onMouseEnter={() => select(r)}
-            onFocus={() => select(r)}
-            onClick={() => {
-              select(r)
-              enter.current?.focus()
-            }}
-            style={{ left: r.key[0] / 10.8 + '%', top: r.key[1] / 4.5 + '%' }}
-          >
-            {numberOf(r)}
-          </button>
-        ))}
+        </div>
       </div>
       <div className="chart-selection" id="chart-selection">
         <div aria-live="polite">
@@ -73,7 +92,7 @@ function Chart() {
           </Label>
           <h3>{active.title}</h3>
         </div>
-        <Link ref={enter} className="visit" to={regionPath(active.slug)}>
+        <Link onClick={() => remember(active)} className="visit" to={regionPath(active.slug)}>
           Enter {active.name}
           <ArrowRight size={18} />
         </Link>
@@ -84,8 +103,9 @@ function Chart() {
             <li key={r.slug}>
               <Link
                 to={regionPath(r.slug)}
+                onClick={() => remember(r)}
                 onFocus={() => select(r)}
-                onMouseEnter={() => select(r)}
+                onMouseMove={() => select(r)}
               >
                 <Label>{numberOf(r)}</Label>
                 <div>
@@ -103,13 +123,24 @@ function Chart() {
 }
 function Overview({ live }: { live: boolean }) {
   const intro = useRef<HTMLElement>(null)
+  const { key } = useLocation()
+  const action = useNavigationType()
+  const [visit] = useState(() =>
+    action === 'POP' && lastVisit?.key === key ? lastVisit : undefined,
+  )
   useLayoutEffect(() => {
+    if (visit) {
+      const map = document.querySelector('.atlas-viewport')!
+      map.scrollLeft = visit.left
+      window.scrollBy(0, map.getBoundingClientRect().top - visit.top)
+      return
+    }
     if (location.hash === '#regions') {
       const chart = document.getElementById('regions')
       chart?.focus({ preventScroll: true })
       chart?.scrollIntoView()
     } else if (intro.current) return entranceSequence(intro.current)
-  }, [])
+  }, [visit])
   return (
     <>
       <title>The Cinematic Atlas — Cinematheque</title>
@@ -148,7 +179,7 @@ function Overview({ live }: { live: boolean }) {
           ))}
         </div>
       </header>
-      <Chart />
+      <Chart visit={visit} />
     </>
   )
 }

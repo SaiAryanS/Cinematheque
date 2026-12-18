@@ -69,7 +69,7 @@ function Opening({ live }: { live: boolean }) {
         </div>
       </div>
       <div className="time-strip" data-reveal-image="">
-        {([19, 426, 157336] as const).map((id) => {
+        {([19, 158023, 157336] as const).map((id) => {
           const f = landmarks[id]
           return (
             <figure key={id}>
@@ -84,6 +84,7 @@ function Opening({ live }: { live: boolean }) {
               )}
               <figcaption className="label">
                 {f.year} <span>· {f.title}</span>
+                {id === 158023 && live && <small className="block">Colourised</small>}
               </figcaption>
             </figure>
           )
@@ -208,7 +209,7 @@ function Period({
   collection?: Collection
   mode?: Mode
 }) {
-  const works = era.works.map(([id, note]) => ({ film: landmarks[id], note }))
+  const works = era.works.map(([id, note, companion]) => ({ film: landmarks[id], note, companion }))
   const hero = works[era.hero]!.film
   const prev = eras[index - 1]
   const next = eras[index + 1]
@@ -286,7 +287,7 @@ function Period({
       </div>
       <h3 className="landmark-heading">Landmark films</h3>
       <ol className="landmarks">
-        {works.map(({ film, note }) => {
+        {works.map(({ film, note, companion }) => {
           const record = summary(film, mode)
           const room = exhibitionForFilm(film.id)
           return (
@@ -322,6 +323,11 @@ function Period({
                     <span key={person.id}>{person.name}</span>
                   )
                 })}
+                {companion && (
+                  <Link to={'/films/' + idFor(landmarks[companion], mode)}>
+                    Savitri · {landmarks[companion].title} ↗
+                  </Link>
+                )}
                 {room && (
                   <Link
                     to={

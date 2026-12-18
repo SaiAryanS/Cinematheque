@@ -36,7 +36,8 @@ function Filmmaker({
 }
 export default function Gallery({ place, collection }: { place: Place; collection?: Collection }) {
   const gallery = galleries[place.slug]
-  const hero = films[gallery.works[gallery.hero][0]]
+  const count = gallery.works.length
+  const hero = films[(gallery.works[gallery.hero] ?? gallery.works[0])[0]]
   const next = regions.find((r) => r.slug === gallery.related)!
   const movement = Object.entries(movements).find(([key]) => key === gallery.era)
   const period = eras.find((e) => e.id === gallery.era)
@@ -58,7 +59,7 @@ export default function Gallery({ place, collection }: { place: Place; collectio
         <div>
           <p>{gallery.geography}</p>
           <a className="visit" href="#selection">
-            Six films ↓
+            {count} films ↓
           </a>
         </div>
       </header>
@@ -115,18 +116,19 @@ export default function Gallery({ place, collection }: { place: Place; collectio
         </div>
       </section>
       <section id="selection" tabIndex={-1} className="atlas-selection">
-        <Label>03 · Six films from the collection</Label>
+        <Label>03 · {count} films from the collection</Label>
         <h2>
           Essential <em>viewing</em>
         </h2>
         <ol>
-          {gallery.works.map(([id, note], index) => {
+          {gallery.works.map(([id, note, essay], index) => {
             const film = films[id]
+            const featured = place.slug === 'india' ? id === 253533 : index === 3
             const summary = record(film, collection)
             const room = exhibitionForFilm(id)
             const era = eras.find((e) => e.works.some(([key]) => key === id))
             return (
-              <li key={id}>
+              <li key={id} className={featured ? 'atlas-feature' : undefined}>
                 <Link
                   className="atlas-poster"
                   to={'/films/' + id}
@@ -142,7 +144,7 @@ export default function Gallery({ place, collection }: { place: Place; collectio
                 </Link>
                 <div>
                   <Label>
-                    0{index + 1} / 06 ·{' '}
+                    {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')} ·{' '}
                     {film.premiere
                       ? film.premiere + ' festival · ' + film.year + ' UK release'
                       : film.year}
@@ -160,7 +162,11 @@ export default function Gallery({ place, collection }: { place: Place; collectio
                       <Filmmaker key={person.id} person={person} collection={collection} />
                     ))}
                   </div>
-                  <p>{note}</p>
+                  {essay && <h4>{essay.title}</h4>}
+                  {note.split('\n\n').map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {essay && <p><em>{essay.themes.join(' · ')}</em></p>}
                   {collection && <Save film={summary} collection={collection} full />}
                   {(room || era) && (
                     <div className="atlas-links">

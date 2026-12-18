@@ -4,14 +4,14 @@ import { landmarks, type Landmark, type LandmarkId } from '../timeline/content'
 
 type AtlasId = LandmarkId | (keyof typeof extra extends `${infer N extends number}` ? N : never)
 export const films: Record<AtlasId, Landmark> = { ...landmarks, ...extra }
-type Work = [AtlasId, string]
+type Work = [AtlasId, string, { title: string; themes: string[] }?]
 interface Gallery {
   geography: string
   essay: string
   movement: string
   reading: string
-  hero: 0 | 1 | 2 | 3 | 4 | 5
-  works: [Work, Work, Work, Work, Work, Work]
+  hero: number
+  works: [Work, ...Work[]]
   related: Slug
   era: string
   guests?: number[]
@@ -20,7 +20,7 @@ export const galleries: Record<Slug, Gallery> = {
   india: {
     geography: 'Bengal, the Hindi screen, Tamil Nadu and Telugu cinema',
     essay:
-      'A train first announces itself to two children through a vibration in the countryside. Half a century later, two strangers struggling to cross India in Anbe Sivam could use a reliable timetable. Each journey begins with the pleasure of a new companion. Each asks who can afford to move freely.\n\nThese six encounters cross several film industries. From the Bengali village of Pather Panchali to the Tamil voices of Bombay in Nayakan, language carries traces of home into unfamiliar surroundings. Listen for the change when a conversation becomes a song. A declaration that would embarrass two friends in plain speech can suddenly be sung at the top of their lungs.',
+      'A train first announces itself to two children through a vibration in the countryside. Half a century later, two strangers struggling to cross India in Anbe Sivam could use a reliable timetable. Each journey begins with the pleasure of a new companion. Each asks who can afford to move freely.\n\nIn the 1950s, while Ray followed children through the fields of Bengal, K. V. Reddy’s team in Madras was making a palace obey the rules of a folk tale. The camera could discover a world on a village path or invent one on a studio floor.\n\nThese encounters cross several film industries. From the Bengali village of Pather Panchali to the Tamil voices of Bombay in Nayakan, language carries traces of home into unfamiliar surroundings. Listen for the change when a conversation becomes a song. A declaration that would embarrass two friends in plain speech can suddenly be sung at the top of their lungs.',
     movement: 'Parallel Cinema and the popular song',
     reading:
       'Ray’s close attention to domestic labour helped open a path for Indian Parallel Cinema. Hindi popular films made their own social arguments through spectacle. Compare the outlaw friendship in Sholay with the itinerant politics of Tamil comedy in Anbe Sivam. Listen for the way a journey opens up a voice in Imtiaz Ali’s Hindi romances and in the Telugu love songs of Sita Ramam. The Oscar for “Naatu Naatu” from S. S. Rajamouli’s RRR brought another Telugu musical encounter to international attention in 2023.',
@@ -32,6 +32,10 @@ export const galleries: Record<Slug, Gallery> = {
       [
         5801,
         'Durga knows where to find fruit and how to keep a secret. By following her through the village, Ray lets a child draw a map quite different from the one her neighbours would draw.',
+      ],
+      [
+        158023,
+        'Listen to the rhythm of a wedding feast. In “Vivaha Bhojanambu”, stop-motion gives the food a part in the song. Marcus Bartley’s black-and-white photography picks out the gleam of vessels against a vast palace set. For all the scale of this Telugu mythological classic, its comedy still feels close to home. Even a giant from the world of the Mahabharata knows the pleasure of inspecting the wedding menu.',
       ],
       [
         12259,
@@ -48,6 +52,25 @@ export const galleries: Record<Slug, Gallery> = {
       [
         45316,
         'In Jamshedpur, the discipline of the factory follows a boy home. His verses offer another way of dividing up the day, with pauses of his own choosing.',
+      ],
+      [
+        253533,
+        `Few films carry the weight of a family's history as gracefully as Manam. Through reincarnation, destiny and relationships that transcend lifetimes, Vikram Kumar transforms an imaginative premise into an intimate celebration of human connection.
+
+Uniting three generations of the Akkineni family, the film became a deeply personal tribute to one of Telugu cinema's most enduring artistic legacies. As Akkineni Nageswara Rao's final film, its reflections on love, mortality and continuity acquired a poignancy beyond the screen.
+
+With its nonlinear storytelling, emotional sincerity and evocative score by Anup Rubens, Manam embodies Telugu cinema's remarkable ability to unite narrative experimentation with mainstream appeal. It is both a celebration of family and a testament to cinema's power to preserve what time takes away.`,
+        {
+          title: 'When Cinema Becomes a Family Legacy',
+          themes: [
+            'Reincarnation and destiny',
+            'Intergenerational relationships',
+            'Family and cinematic legacy',
+            'Love beyond mortality',
+            'Nonlinear storytelling',
+            'Telugu popular cinema',
+          ],
+        },
       ],
       [
         894803,

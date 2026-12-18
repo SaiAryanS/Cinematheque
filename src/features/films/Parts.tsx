@@ -1,3 +1,4 @@
+import { imageBase, imageSet, originalBackdropMedia } from './imageSources'
 import { Link } from 'react-router'
 import { Bookmark, ArrowLeft } from 'lucide-react'
 import { useState } from 'react'
@@ -46,10 +47,7 @@ export function Artwork({
     : eager
       ? '(max-width:600px) 33vw, (max-width:900px) 26vw, min(20vw, 24rem)'
       : '(max-width:600px) 42vw, (max-width:900px) 29vw, min(21vw, 27rem)'
-  const base =
-    images.base === 'https://image.tmdb.org/t/p/' && /^\/[\w-]+\.(jpg|png|webp)$/.test(path)
-      ? images.base
-      : null
+  const base = imageBase(path, images.base)
   const src = fixture
     ? Object.hasOwn(studies, path) && studies[path]
     : base && sizes.length
@@ -70,23 +68,14 @@ export function Artwork({
       {available ? (
         <picture>
           {/* Original has no guaranteed width. Select it separately above the w1280 budget. */}
-          {original && (
-            <source
-              media="(min-width: 1423px), (min-width: 1138px) and (min-resolution: 1.25dppx), (min-width: 949px) and (min-resolution: 1.5dppx), (min-width: 712px) and (min-resolution: 2dppx)"
-              srcSet={original}
-            />
-          )}
+          {original && <source media={originalBackdropMedia} srcSet={original} />}
           <img
             alt=""
             src={src}
             loading={eager ? 'eager' : 'lazy'}
             width={wide ? 1280 : 500}
             height={wide ? 720 : 750}
-            srcSet={
-              !fixture && base
-                ? sizes.map((s) => base + s + path + ' ' + s.slice(1) + 'w').join(',')
-                : undefined
-            }
+            srcSet={!fixture && base ? imageSet(base, path, sizes) : undefined}
             sizes={slot}
             onError={(event) => {
               if (original && event.currentTarget.currentSrc === original) setOriginalFailed(true)

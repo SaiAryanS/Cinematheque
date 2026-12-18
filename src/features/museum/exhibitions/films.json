@@ -7,12 +7,14 @@
     "jersey": { "id": 592898, "title": "Jersey", "year": 2019 },
     "happyness": { "id": 1402, "title": "The Pursuit of Happyness", "year": 2006 },
     "shawshank": { "id": 278, "title": "The Shawshank Redemption", "year": 1994 },
+    "manchester": { "id": 334541, "title": "Manchester by the Sea", "year": 2016 },
     "mitty": { "id": 116745, "title": "The Secret Life of Walter Mitty", "year": 2013 }
   },
   "love-loss": {
     "featured": { "id": 455470, "title": "Meri Pyaari Bindu", "year": 2017 },
     "hasee": { "id": 251626, "title": "Hasee Toh Phasee", "year": 2014 },
     "sunrise": { "id": 76, "title": "Before Sunrise", "year": 1995 },
+    "lunchbox": { "id": 191714, "title": "The Lunchbox", "year": 2013 },
     "past": { "id": 666277, "title": "Past Lives", "year": 2023 },
     "reunion": { "id": 441717, "title": "96", "year": 2018 },
     "aashiqui": { "id": 192558, "title": "Aashiqui 2", "year": 2013 },

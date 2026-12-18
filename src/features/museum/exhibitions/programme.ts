@@ -36,7 +36,7 @@ export const programmes: Record<Slug, Programme> = {
     subtitle: 'What does it mean to be human?',
     essay: [
       'Give the man in the plaza a destination and see how quickly you give him a character. On his way to an interview he looks determined. On his way back from one he seems to have slowed down. We do this to people all the time, especially to the people we know well.',
-      'These eight films follow the effort it takes to surprise somebody who has already decided who you are. Sometimes the first small freedom is a few minutes alone with a notebook. Sometimes it takes the presence of a friend who can picture a future in which you see much less of each other.',
+      'These nine films follow the effort it takes to surprise somebody who has already decided who you are. Sometimes the first small freedom is a few minutes alone with a notebook. Sometimes it takes the presence of a friend who can picture a future in which you see much less of each other.',
     ],
     centrepiece: {
       film: human.featured,
@@ -83,11 +83,16 @@ export const programmes: Record<Slug, Programme> = {
         id: 'meaning',
         title: 'Finding Meaning',
         introduction:
-          'Consider the difference between having time and feeling that it belongs to you.',
+          'Consider the difference between having time and feeling that it belongs to you. What happens when the past still has a claim on an ordinary afternoon?',
         works: [
           {
             film: human.shawshank,
             note: 'Red’s voice gives us a remarkably intimate way of knowing Andy, yet whole stretches of his friend’s inner life remain inaccessible. That gap makes their ordinary hours together in the yard feel especially precious.',
+          },
+          {
+            film: human.manchester,
+            theme: 'The Things We Cannot Leave Behind',
+            note: 'Lee can talk about a repair more easily than he can ask someone to stay. Casey Affleck lets the words catch, then gets on with the job. A cut takes us years back with so little warning that we feel how seldom Lee is alone with the present. In Good Will Hunting, Sean’s patient insistence helps Will set down a burden of blame. What if forgiveness is offered and you still cannot accept it? Lonergan finds a small, stubborn tenderness in making plans for another day with grief still in it.',
           },
           {
             film: human.mitty,
@@ -114,7 +119,7 @@ export const programmes: Record<Slug, Programme> = {
         id: 'meeting',
         title: 'The People We Meet',
         introduction:
-          'A wedding and a train journey put strangers on a schedule. Intimacy begins in the time they manage to borrow.',
+          'A wedding, a train journey and a lunch delivery put strangers on a schedule. Intimacy begins in the time they manage to borrow.',
         works: [
           {
             film: love.hasee,
@@ -123,6 +128,11 @@ export const programmes: Record<Slug, Programme> = {
           {
             film: love.sunrise,
             note: 'In a listening booth, two people take turns looking at each other when they think the other has looked away. After so much fluent conversation, the exquisite difficulty of meeting someone’s eyes comes as a relief.',
+          },
+          {
+            film: love.lunchbox,
+            theme: 'Intimacy in the Absence of Presence',
+            note: 'In Mumbai a lunch tin can pass through a dozen hands before it reaches someone who will notice what is missing from the meal. A mistaken delivery gives two lonely strangers a reason to write. Watch Nimrat Kaur inspect the returning tins and Irrfan Khan unfold a note at his desk. The trains are as crowded as ever, but tomorrow’s lunch now holds the possibility of a reply. How many such small appointments does it take to imagine starting over together?',
           },
         ],
       },
