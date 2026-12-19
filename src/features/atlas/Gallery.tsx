@@ -1,3 +1,4 @@
+import { observeFrame } from '../../shared/motion/atmosphere'
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import { Label } from '../../shared/ui/Primitives'
@@ -49,7 +50,7 @@ export default function Gallery({ place, collection }: { place: Place; collectio
   return (
     <>
       <title>{place.name + ' — The Cinematic Atlas'}</title>
-      <header className="atlas-pair">
+      <header className="atlas-pair" ref={observeFrame} data-editorial="">
         <div>
           <Label>
             Region {numberOf(place)} · {place.name}
@@ -166,7 +167,11 @@ export default function Gallery({ place, collection }: { place: Place; collectio
                   {note.split('\n\n').map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
-                  {essay && <p><em>{essay.themes.join(' · ')}</em></p>}
+                  {essay && (
+                    <p>
+                      <em>{essay.themes.join(' · ')}</em>
+                    </p>
+                  )}
                   {collection && <Save film={summary} collection={collection} full />}
                   {(room || era) && (
                     <div className="atlas-links">

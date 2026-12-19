@@ -33,7 +33,7 @@ export type Print = {
 type Context = CanvasRenderingContext2D
 const serif = '"Cormorant Garamond"',
   mono = '"IBM Plex Mono"'
-async function photograph(path: string, size: string, parent: AbortSignal) {
+export async function photograph(path: string, size: string, parent: AbortSignal) {
   const base = imageBase(path)
   if (!base) throw Error('Invalid TMDB artwork path')
   parent.throwIfAborted()

@@ -1,3 +1,4 @@
+import { observeFrame } from '../../shared/motion/atmosphere'
 import { useLayoutEffect, useEffect, useState, useRef } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react'
@@ -32,6 +33,8 @@ function Portrait({ path, large = false }: { path?: string; large?: boolean }) {
     >
       {path && /^\/[\w-]+\.(jpg|webp|png)$/.test(path) && !failed ? (
         <img
+          ref={large ? observeFrame : undefined}
+          data-aperture={large ? 'portrait' : undefined}
           src={base + 'h632' + path}
           srcSet={
             large ? base + 'h632' + path + ' 1x, ' + base + 'original' + path + ' 2x' : undefined
@@ -357,7 +360,7 @@ function Retrospective({
   return (
     <article>
       <title>{name + ' — The Director’s Room'}</title>
-      <section className="artist">
+      <section className="artist" ref={observeFrame} data-editorial="">
         <Portrait
           large
           path={profile.portrait?.path ?? (collection.mode === 'live' ? d?.profile : undefined)}
@@ -369,6 +372,11 @@ function Retrospective({
               : (profile.department ?? 'Film credits')}
           </Label>
           <h1>{name}</h1>
+          {!!profile.films.length && (
+            <Link className="visit" to={'/studio?director=' + profile.id}>
+              Create a director tribute ↗
+            </Link>
+          )}
           {d && <div className="identity">{d.subtitle}</div>}
           {d && <p>{d.intro}</p>}
           <div className="birth">

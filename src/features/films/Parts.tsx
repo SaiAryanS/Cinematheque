@@ -1,3 +1,4 @@
+import { observeFrame } from '../../shared/motion/atmosphere'
 import { imageBase, imageSet, originalBackdropMedia } from './imageSources'
 import { Link } from 'react-router'
 import { Bookmark, ArrowLeft } from 'lucide-react'
@@ -13,7 +14,7 @@ export interface Collection {
   list: ReturnType<typeof useWatchlist>
   back: string
 }
-const studies: Record<string, string | undefined> = {
+export const studies: Record<string, string | undefined> = {
   spectator: frames[0].src,
   projectionist: frames[1].src,
   auditorium: frames[2].src,
@@ -28,7 +29,7 @@ export function Artwork({
   eager = false,
 }: {
   film: Summary
-  collection: Collection
+  collection: Pick<Collection, 'meta' | 'mode'>
   wide?: boolean
   eager?: boolean
 }) {
@@ -61,6 +62,8 @@ export function Artwork({
   if (wide && !available) return <div className="film-scene missing-scene" aria-hidden="true" />
   return (
     <div
+      ref={wide ? observeFrame : undefined}
+      data-aperture={wide ? '' : undefined}
       className={wide ? 'film-scene' : 'film-art'}
       data-study={fixture ? path : undefined}
       data-edition={fixture && !wide ? film.id : undefined}

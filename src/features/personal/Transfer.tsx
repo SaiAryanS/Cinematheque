@@ -225,6 +225,43 @@ export function Transfer({
           >
             Download backup
           </button>
+          <p>
+            Palettes, moodboards, projects and their local images have a separate creative backup.
+          </p>
+          <button
+            disabled={busy}
+            onClick={() =>
+              run(async () => {
+                const { backupCreative } = await import('../moodboards/backup')
+                await backupCreative()
+              })
+            }
+          >
+            Download creative backup
+          </button>
+          <label>
+            Merge creative backup
+            <input
+              type="file"
+              accept=".json"
+              disabled={busy}
+              onChange={(e) => {
+                const file = e.target.files?.[0]
+                e.target.value = ''
+                if (file)
+                  void run(async () => {
+                    try {
+                      const { restoreCreative } = await import('../moodboards/backup')
+                      if (await restoreCreative(file)) say('Missing creative records restored.')
+                    } catch {
+                      say(
+                        'Could not finish merging. Check the creative backup and local storage. Existing records were kept.',
+                      )
+                    }
+                  })
+              }}
+            />
+          </label>
           <button
             onClick={() =>
               run(async () => {

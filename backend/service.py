@@ -12,7 +12,9 @@ from models import (
     Country,
     Credit,
     DirectedFilm,
+    Discovery,
     Film,
+    FilmImages,
     Filters,
     Genre,
     Images,
@@ -115,6 +117,10 @@ def details(row: dict) -> Film:
     base = summary(row)
     return Film(
         **base.model_dump(),
+        keywords=[
+            k["name"] for k in (row.get("keywords") or {}).get("keywords") or []
+            if k.get("name")
+        ],
         releaseDate=date.fromisoformat(row["release_date"]).isoformat() if base.year else None,
         alternateTitles=list(dict.fromkeys(
             item["title"] for item in (row.get("alternative_titles") or {}).get("titles") or []
@@ -258,13 +264,66 @@ class TMDB:
 
         return await self.cache.get(filters.model_dump_json(), 300, load)
 
+    async def discovery(self, f: Discovery) -> Results:
+        async def load():
+            common = {"language": "en-US", "page": f.page}
+            if f.movie:
+                data = await self._request(f"movie/{f.movie}/{f.feed}", **common)
+            else:
+                args = {
+                    "with_genres": f.genre,
+                    "with_original_language": f.language,
+                    "with_origin_country": f.country,
+                    "with_cast": f.cast,
+                    "with_crew": f.crew,
+                    "primary_release_date.gte": f"{f.start}-01-01" if f.start else None,
+                    "primary_release_date.lte": f"{f.end}-12-31" if f.end else None,
+                    "with_runtime.gte": f.minimum,
+                    "with_runtime.lte": f.maximum,
+                    "sort_by": "vote_average.desc" if f.rated else "popularity.desc",
+                    "vote_count.gte": 60 if f.rated else None,
+                    "include_adult": "false",
+                    "include_video": "false",
+                }
+                if f.keyword:
+                    matches = await self._request("search/keyword", query=f.keyword, page=1)
+                    exact = next((k for k in matches["results"]
+                                  if k["name"].casefold() == f.keyword.casefold()), None)
+                    if not exact:
+                        return Results(page=f.page, pages=0, total=0, films=[])
+                    args["with_keywords"] = exact["id"]
+                data = await self._request(
+                    "discover/movie", **common,
+                    **{k: v for k, v in args.items() if v is not None},
+                )
+            return Results(
+                page=f.page, pages=min(4, data["total_pages"]), total=data["total_results"],
+                films=[summary(r) for r in data["results"][:20] if not r.get("adult")],
+            )
+
+        return await self.cache.get("discovery:" + f.model_dump_json(), 600, load)
+
+    async def images(self, film_id: int) -> FilmImages:
+        async def load():
+            data = await self._request(f"movie/{film_id}/images")
+            if data.get("id") != film_id:
+                raise ValueError("Mismatched artwork")
+
+            def choices(kind):
+                paths = dict.fromkeys(row.get("file_path") for row in data.get(kind) or [])
+                return [item for path in paths if (item := image(path))][:16]
+
+            return FilmImages(backdrops=choices("backdrops"), posters=choices("posters"))
+
+        return await self.cache.get(f"images/{film_id}", 1800, load)
+
     async def film(self, film_id: int) -> Film:
         async def load():
             return details(
                 await self._request(
                     f"movie/{film_id}",
                     language="en-US",
-                    append_to_response="credits,videos,recommendations,alternative_titles",
+                    append_to_response="credits,videos,recommendations,alternative_titles,keywords",
                 )
             )
 

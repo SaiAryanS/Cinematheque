@@ -199,6 +199,16 @@ export default function Geography({
     }
   }, [data, book, meta])
   const { countries, languages, known, international, uncommon, limited, places } = summary
+  const [connect, trace] = useState(false)
+  const shared = useMemo(() => {
+    if (!connect) return []
+    return (places.get(selected)?.records ?? []).flatMap((f) => {
+      if (!f.liked && (f.rating ?? 0) < 4) return []
+      const others = (meta.get(f.tmdb ?? 0)?.countries ?? []).filter((c) => c !== selected)
+      return others.length ? [{ film: f, others }] : []
+    })
+  }, [connect, places, selected, meta])
+  const linked = useMemo(() => new Set(shared.flatMap((s) => s.others)), [shared])
   const leading = countries.filter(([, g]) => g.count === countries[0]?.[1].count)
   const show = useCallback(
     (name: string) => {
@@ -258,7 +268,7 @@ export default function Geography({
           </p>
         )}
       </header>
-      <CountryMap places={places} selected={selected} pick={show} />
+      <CountryMap places={places} selected={selected} pick={show} linked={linked} />
       <div className="exp-body">
         <div
           ref={panel}
@@ -269,6 +279,24 @@ export default function Geography({
         >
           {selected ? <Country name={selected} group={places.get(selected)} meta={meta} /> : null}
         </div>
+        <details className="exp-directory" onToggle={(e) => trace(e.currentTarget.open)}>
+          <summary>Shared production credits in films you liked or rated 4/5 and above</summary>
+          <p className="exp-caption">
+            Choose a country on the map. Outlines show other production countries credited on the
+            same films, independent of where you watched them.
+          </p>
+          {selected && !shared.length && <p>No shared credits found for {selected}.</p>}
+          {shared.map(({ film, others }) => (
+            <p key={film.key}>
+              {film.title} ·{' '}
+              {others.map((c) => (
+                <button className="text-link" key={c} onClick={() => show(c)}>
+                  {c} ↗{' '}
+                </button>
+              ))}
+            </p>
+          ))}
+        </details>
         <p className="exp-caption">
           Each watched film counts once in every credited production country. Country totals can
           exceed the number of films. Production credits describe neither filming locations nor the

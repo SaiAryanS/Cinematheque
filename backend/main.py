@@ -11,7 +11,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fixtures import Fixtures
-from models import ApiError, Catalogue, Film, Filters, People, Profile, Results, Summary
+from models import ApiError, Catalogue, Discovery, Film, FilmImages, Filters, People, Profile, Results, Summary
 from service import TMDB, Failure
 
 
@@ -99,6 +99,12 @@ def create_app(transport=None):
     async def exhibition(slug: str) -> list[Summary]:
         return await chapter_films(app.state.service, slug)
 
+    @app.get("/api/discovery")
+    async def discovery(filters: Annotated[Discovery, Query()]) -> Results:
+        if fixture:
+            return Results(page=1, pages=0, total=0, films=[])
+        return await app.state.service.discovery(filters)
+
     @app.get("/api/films")
     async def films(filters: Annotated[Filters, Query()]) -> Results:
         if filters.genre or filters.language:
@@ -109,6 +115,12 @@ def create_app(transport=None):
             ):
                 raise Failure(422, "invalid", "Unknown genre or language.")
         return await app.state.service.films(filters)
+
+    @app.get("/api/films/{film_id}/images")
+    async def images(film_id: Annotated[int, Path(gt=0, le=2147483647)]) -> FilmImages:
+        if fixture:
+            return FilmImages()
+        return await app.state.service.images(film_id)
 
     @app.get("/api/films/{film_id}")
     async def film(film_id: Annotated[int, Path(gt=0, le=2147483647)]) -> Film:

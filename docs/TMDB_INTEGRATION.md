@@ -77,3 +77,23 @@ Each process caches up to 128 successful normalized objects with LRU eviction, s
 Read [TMDB FAQ](https://developer.themoviedb.org/docs/faq), [API terms](https://www.themoviedb.org/api-terms-of-use) and [site terms](https://www.themoviedb.org/terms-of-use) again. The developer path requires attribution and is for non-commercial use. Obtain written commercial permission where applicable. Review third-party rights, restrictions on derivatives, retention (the API terms specify a six-month ceiling), saved metadata on dormant devices and the distinction between catalogue display and redistribution. Do not assume export, training or reuse rights. The Credits notice follows the terms and live catalogue attribution follows the FAQ. See [imagery](IMAGERY.md).
 
 Before any deployment, configure HTTPS, same-origin /api routing before SPA rewrites, secret injection and rotation, origin restrictions, request throttling, redacted operational monitoring and a privacy policy for searches, browser storage, CDN traffic and external trailer links. In-memory limits apply independently per worker. No deployment was performed.
+
+## The Colour of Cinema
+
+The gallery at `/colour?film=120467` combines the film's primary artwork with up to 16 validated paths per kind from [TMDB movie images](https://developer.themoviedb.org/reference/movie-images). `GET /api/films/{id}/images` caches those paths for 30 minutes. Fixture mode supplies no alternatives. The browser fetches only the selected analysis image at presentation size, with a smaller retry of the same path. Thumbnails use w300 backdrops and w92 posters. No film images are bundled. PNG imagery is opt-in and requires permission to use the image.
+
+Measurements use a sample up to 180 pixels along the long edge. A worker clusters alpha-weighted RGB bins and reports approximate coverage. The palette shelf uses a separate version 1 IndexedDB database, `cinematheque.colour`. Only an explicit save stores a local upload. Personal Archive backups exclude this shelf. JSON includes the source reference and palette data without image bytes.
+
+## Cinematic Moodboards
+
+The six starters at `/colour/moodboards` use existing TMDB backdrop references from the Atlas and timeline records. The starter selections live in `src/features/moodboards/board.ts`. The library uses Film Archive search and the same primary and alternative artwork paths as The Colour of Cinema. Thumbnails use w300 backdrops and w185 posters. The studio loads selected images through the existing CORS-safe loader and includes a TMDB credit in the composition when applicable. No additional artwork is bundled.
+
+The local `cinematheque.moodboards` database stores film IDs and paths, palette snapshots and board content separately from Personal Archive backups. Uploaded files stay on the device. The stored copy measures up to 2048 pixels on the longest edge and is shared across duplicated elements and boards. Reopening a board with TMDB artwork requires access to the referenced images. Replace or remove any unavailable image before export.
+
+## Creative Studio
+
+The eight editable starters at `/studio` reference existing Atlas and timeline TMDB records in `src/features/moodboards/creative.ts`. The gallery uses w342 posters and w780 backdrops. Selected images follow the Colour of Cinema loader with w780 or w500 posters and w1280 or w780 backdrops. Enlarging an export cannot recover source detail. No new artwork is bundled.
+
+Save once to enable autosave. Format conversion creates a new project. The editor shares the moodboard database, asset keys and preview canvas. PNG and JPEG use the same rendered pixels. Mobile guides remain outside the canvas. Live images require permission before export. The editor shows attribution, with a credit strip on ordinary compositions except wallpapers and text-free work. Check rights separately before sharing or commercial use.
+
+Personal Archive offers a separate creative JSON backup including uploads, thumbnails, saved credits and any personal text. Treat it as private. Merging adds missing keys and preserves existing records. Remote originals remain references and require network access when reopened.

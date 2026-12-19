@@ -1,3 +1,73 @@
+# Phase 8A.4 · The Living Museum
+
+Added shared heading reveals, desktop artwork depth and exhibition-specific lighting. The Atlas pairs existing related galleries with dashed lines and previews. Personal Atlas optionally outlines shared production credits on liked films or films rated at least four stars, using local records. Cinema Through Time and Atlas strips open numbered, captioned still studies. Colour studies, exhibition openings and the first saved Creative Studio preview use extracted palettes.
+
+Existing motion preferences, visibility observers and bounded local sampling govern the effects. No new assets or routes. Static review only by request. Check keyboard focus return, map navigation, image failures, mobile scrolling, motion preferences and hidden-tab recovery manually.
+
+# Phase 8A.3 · Aspect Ratio Theatre
+
+Opened `/theatre` from the Grand Lobby, museum guide and Colour of Cinema. Thirteen proportions and custom framing share Creative Studio placement, with paired studies, nine guides, source-area measurements, local palette analysis, a still screening room and permission-gated comparison PNGs. Sending either frame creates a separate editable wallpaper project with its sampled palette hidden.
+
+Four exercises use Atlas and timeline TMDB backdrop references (120467, 157336, 947, 843). The local Spectator study is fictional. Masks simulate framing only. Static review only per brief. Manually check uploads, linked positions, fullscreen exit, reduced motion, palette changes, project reopening and PNG output. Later phases remain pending.
+
+# Phase 8A.2 · Cinematic Constellations
+
+Opened `/discover/constellations` from Cinematic Connections. The Discovery Room features an editorial entry card. Cinematic DNA opens the personal view directly with `?mode=personal`. Film, director, thematic, personal and museum views share Phase 6C evidence, the open catalogue and local Cinematic DNA. SVG lines and native controls show eight neighbours, expandable to twelve, with a matching list and one-hop navigation. Complete branches cache for five minutes. Trails retain up to 24 identities and their evidence in separate local IndexedDB storage per catalogue mode.
+
+Static review only per brief. Manually verify film and person search, branch expansion, list parity, keyboard and mobile controls, Minimal mode, filters, watchlist actions, trail recovery and catalogue failures. Recurring cast evidence samples up to six directing credits. No performance measurements or runtime validation. Later Phase 8 work remains pending.
+
+# Phase 8A.1 · The Cinematic Atmosphere
+
+Menu → Cinematic effects stores Full Cinematic, Subtle (default) or Minimal locally. System reduced motion overrides the selection. The shared GSAP entrances, Motion gestures and CSS effects use this preference. Selected forward journeys use a short projector transition. Wide artwork, portraits, opening strips and studio templates use selective reveals. Local entrance, lobby and exhibition stills reuse the Phase 7A worker for ambient colour and a small luminance mask for warm highlight diffusion.
+
+Static review only per brief. Verify switching modes mid-session, keyboard strip navigation, Back, image failures and hidden-tab behavior manually. Full grain movement and native scroll-linked depth depend on device and browser support. No performance measurements or browser validation. Later Phase 8 stages remain pending.
+
+# Phase 7C · Creative Studio
+
+Opened `/studio` with eight editable formats and eight treatments on the shared moodboard editor. Film pages, director profiles, palettes, moodboards and double features can start projects. After the first save, projects autosave locally. The Personal Archive transfer tools offer a separate creative backup for projects, boards, palettes and uploads.
+
+PNG and JPEG use the preview canvas with deterministic grading, eleven presets and bounded custom sizes. Static review only per brief. Check permissions, mobile guides, reopening and backup restoration manually.
+
+# Phase 7B · Cinematic Moodboards
+
+Opened /colour/moodboards from The Colour of Cinema and the guide. Six editable starters and a blank canvas share seven responsive layouts, up to twelve ordered elements and thirty undo steps. The editor reuses film search, safe artwork loading, palette storage and the Phase 7A extraction worker. The preview canvas supplies four PNG formats. Export requires loaded assets, visible content and explicit permission for TMDB imagery.
+
+Boards autosave after the first save in a separate version 1 IndexedDB database. Duplicate boards share local image references. Static review only per brief. Manually check keyboard and drag ordering, crop controls, mixed extraction, persistence across refresh, duplicate deletion and PNG dimensions.
+
+# Phase 7A · The Colour of Cinema
+
+Opened /colour through the lobby, guide and film pages. Eight editorial studies, catalogue search, selectable TMDB images and local uploads feed a deterministic worker-based palette editor. Includes sampling, locks, coverage and image measurements, an isolated IndexedDB shelf and PNG, JSON, CSS, Tailwind and HEX exports. See docs/TMDB_INTEGRATION.md for image handling and persistence.
+
+Static review only per brief. Manually check image selection and CORS failures, keyboard sampling, size changes, saved edits after reload, export permissions and phone layouts. Sparse images can yield fewer distinct colours. Moodboards and Creative Studio remain pending.
+
+# Phase 6E · Open Catalogue Discovery
+
+Themed queries and Surprise Me previously bypassed public listings. Personal Curator started from local records and Connections relied on five appended recommendations. Added cached /api/discovery feeds and shared catalogue retrieval across all four experiences. Keyword, synopsis and credit evidence now compete with editorial matches. General search has catalogue, outside-museum, museum and watchlist sources. A soft 78% outside target applies among comparable matches. Ratings and archive history stay local.
+
+Each live pool interleaves up to six feeds with two workers and shortlists up to twelve candidate details. Recent selections, credit and genre overlap, decade, language, country and vote volume inform variety. Fixture mode stays local. Static review only. Verify live thematic searches and source boundaries, curator exclusions, external connection chains, repeated evening programmes and strict double-feature limits. Actual mix depends on available evidence and has not been measured. Phase 7 remains pending.
+
+# Phase 6D · Tonight at the Cinema
+
+Added an evening programme to /discover with mood, time, language, exploration, source and viewing-history preferences. Discovery matching and Personal Curator ranking supply up to three choices, with local feedback and individual replacement. Double features use Cinematic Connections evidence and known combined runtimes, falling back to a single film. Surprise me favours existing journeys. No viewing events are written.
+
+Reuses enriched records and a 48-film session cache. Each request allows one public listing and eight detail calls with two workers. Pairing considers the top 32 eligible films. Limited metadata or narrow filters can leave a shorter bill. Static review only per brief. Manually check strict limits, exclusions, double features, feedback, keyboard/mobile layouts and unavailable data. Phase 7 remains pending.
+
+# Phase 6C · Cinematic Connections
+
+Added film and filmmaker search, six journeys and a film-page entry into /discover?film=ID#connections. A typed one-hop ranker combines museum annotations and memberships with public catalogue credits and genres. The SVG map and accessible list share six results per page, distinguishing records from curatorial readings. Archive signals stay local and the trail retains 16 previous stops.
+
+Each uncached centre requests up to eight candidate details with two workers. Complete results are cached for five minutes across up to twelve centres. Coverage depends on available credits and editorial evidence. Static review only per brief. Manually check deep links, search, map/list parity, filters, save, history, offline retry and keyboard/mobile use with and without a personal archive.
+
+# Phase 6B · Your Personal Curator
+
+Added a local programme to /discover using the 6A museum index, archive metadata, Cinematic DNA and Passport. Six evidence-dependent paths share a featured pick and up to two films each. Likes and ratings of four stars or more drive preference matches. Other viewings inform coverage. Controls and feedback use a catalogue-specific IndexedDB record. Already watched changes the film flag without a rating or diary entry.
+
+Candidate coverage is limited to museum and matched archive films. Only missing public details are requested for the programme, up to eight per selection with two workers. Static review only. Manually verify sparse histories, programme diversity, controls after reload, feedback reset, watchlist and watched actions, mobile and keyboard use. Later discovery phases remain pending.
+
+# Phase 6A · The Discovery Room
+
+Opened /discover from the lobby and guide. Eight prompts, six thematic paths and five refinements use a typed vocabulary and museum IDs. The existing cached film request now includes keywords. Each search uses at most one listing and eight detail calls, two at a time, to return up to six explained selections. No personal ranking. Vocabulary coverage and the bounded shortlist can omit relevant films. Static review only. Manually verify mixed queries, refinements, keyboard use, save and detail links, unavailable records and narrow screens before proceeding.
+
 # Cinematic Atlas · Manam
 
 Added Manam between Udaan and Sita Ramam in India. The live catalogue confirmed TMDB 253533, Telugu, 2014 and Vikram Kumar (85598). The poster and backdrop both returned JPEGs. India and Passport now draw from eight selections and the Atlas overview totals 74 across twelve galleries. Exhibitions unchanged. No tests, builds or browser automation.

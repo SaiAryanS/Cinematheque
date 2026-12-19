@@ -1,3 +1,5 @@
+import { FilmStrip } from '../../shared/ui/FilmStrip'
+import { observeFrame } from '../../shared/motion/atmosphere'
 import { Fragment, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react'
@@ -68,28 +70,14 @@ function Opening({ live }: { live: boolean }) {
           </Link>
         </div>
       </div>
-      <div className="time-strip" data-reveal-image="">
-        {([19, 158023, 157336] as const).map((id) => {
-          const f = landmarks[id]
-          return (
-            <figure key={id}>
-              {live && f.backdrop && (
-                <img
-                  src={'https://image.tmdb.org/t/p/w780' + f.backdrop}
-                  alt=""
-                  onError={(e) => {
-                    e.currentTarget.hidden = true
-                  }}
-                />
-              )}
-              <figcaption className="label">
-                {f.year} <span>· {f.title}</span>
-                {id === 158023 && live && <small className="block">Colourised</small>}
-              </figcaption>
-            </figure>
-          )
-        })}
-      </div>
+      <FilmStrip
+        live={!!live}
+        items={([19, 158023, 157336] as const).map((id) => ({
+          ...landmarks[id],
+          path: landmarks[id].backdrop,
+          note: id === 158023 ? 'Colourised' : undefined,
+        }))}
+      />
     </section>
   )
 }
@@ -129,7 +117,12 @@ function Rail() {
     }
   }, [])
   return (
-    <nav className="time-rail" ref={rail} aria-label="Historical eras">
+    <nav
+      className="time-rail"
+      data-surface={eras[active]?.surface}
+      ref={rail}
+      aria-label="Historical eras"
+    >
       {eras.map((era, i) => (
         <Link
           key={era.id}
@@ -220,7 +213,7 @@ function Period({
       id={era.id}
       aria-labelledby={era.id + '-name'}
     >
-      <header>
+      <header ref={observeFrame} data-editorial="">
         <div>
           <Label>
             Era {roman[index]} · {era.end ? 'Cinema Through Time' : 'Ongoing'}

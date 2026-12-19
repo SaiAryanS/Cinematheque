@@ -65,7 +65,29 @@ const meta = z.object({
   directors: z.array(credit).optional(),
   actors: z.array(credit).optional(),
 })
+export const curatorDefaults = {
+  balance: 'Balanced' as 'Familiar' | 'Balanced' | 'Adventurous',
+  language: '',
+  decade: '',
+  rewatches: false,
+  prioritize: false,
+  explore: true,
+}
 const schema = z.discriminatedUnion('kind', [
+  z.object({
+    ...base,
+    kind: z.literal('curator'),
+    settings: z.object({
+      balance: z.enum(['Familiar', 'Balanced', 'Adventurous']),
+      language: z.string(),
+      decade: z.string(),
+      rewatches: z.boolean(),
+      prioritize: z.boolean(),
+      explore: z.boolean(),
+    }),
+    dismissed: z.array(id),
+    similar: z.array(id),
+  }),
   identity,
   meta,
   z.object({
@@ -212,33 +234,42 @@ export function fullMetadata(detail: Film): Metadata {
     enriched: true,
   }
 }
+export function openRecords(
+  name: string,
+  version: number,
+  initialize?: (store: IDBObjectStore) => void,
+) {
+  return new Promise<IDBDatabase>((resolve, reject) => {
+    const req = indexedDB.open(name, version)
+    req.onupgradeneeded = () => {
+      const store = req.result.createObjectStore('records', { keyPath: 'key' })
+      initialize?.(store)
+    }
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
+  })
+}
 function database(mode: Mode) {
   let opening = databases.get(mode)
   if (!opening) {
-    opening = new Promise<IDBDatabase>((resolve, reject) => {
-      const req = indexedDB.open('cinematheque.personal.' + mode, 1)
-      req.onupgradeneeded = () => {
-        const store = req.result.createObjectStore('records', { keyPath: 'key' })
-        store.createIndex('kind', 'kind')
-        store.createIndex('tmdb', 'tmdb')
-        store.createIndex('date', 'date')
-        const legacy = localStorage.getItem('cinematheque.watchlist.v1.' + mode)
-        if (legacy) {
-          let values: unknown
-          try {
-            values = JSON.parse(legacy)
-          } catch {
-            values = []
-          }
-          for (const v of Array.isArray(values) ? values : []) {
-            if (!v || !Number.isSafeInteger(v.id) || v.id <= 0 || !v.title) continue
-            store.put({ ...fromSummary(v), saved: true, updated: v.savedAt || Date.now() })
-            store.put(metadata(v))
-          }
+    opening = openRecords('cinematheque.personal.' + mode, 1, (store) => {
+      store.createIndex('kind', 'kind')
+      store.createIndex('tmdb', 'tmdb')
+      store.createIndex('date', 'date')
+      const legacy = localStorage.getItem('cinematheque.watchlist.v1.' + mode)
+      if (legacy) {
+        let values: unknown
+        try {
+          values = JSON.parse(legacy)
+        } catch {
+          values = []
+        }
+        for (const v of Array.isArray(values) ? values : []) {
+          if (!v || !Number.isSafeInteger(v.id) || v.id <= 0 || !v.title) continue
+          store.put({ ...fromSummary(v), saved: true, updated: v.savedAt || Date.now() })
+          store.put(metadata(v))
         }
       }
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => reject(req.error)
     })
     databases.set(mode, opening)
     opening.catch(() => databases.delete(mode))

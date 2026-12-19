@@ -1,0 +1,248 @@
+.theatre {
+  --background: var(--midnight);
+  --focus: var(--ivory);
+  --text: var(--ivory);
+  background: var(--background);
+  color: var(--text);
+  box-shadow: 0 0 0 100vmax var(--background);
+  clip-path: inset(0 -100vmax);
+  padding-bottom: 4rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.theatre header {
+  padding-block: clamp(2rem, 5vw, 6rem);
+}
+.theatre :is(h1, h2, dt, strong),
+.theatre header p {
+  font: 500 clamp(2rem, 4vw, 5rem)/1 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.theatre h1 {
+  font-size: clamp(3.4rem, 8vw, 10rem);
+}
+.theatre header p {
+  font-size: clamp(1.8rem, 3vw, 3.3rem);
+  font-style: italic;
+}
+.theatre h2 {
+  margin-block: 1.4rem;
+}
+.theatre > section {
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+  padding-block: 1rem;
+}
+.theatre :is(p, dd) {
+  max-width: 70ch;
+  line-height: 1.65;
+  margin-block: 1rem;
+}
+.theatre :is(.label, small) {
+  color: #e5c998;
+  font: 400 0.78rem/1.5 var(--mono);
+}
+.ar-row,
+.ar-colours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  align-items: center;
+  margin-block: 1rem;
+}
+.theatre :is(button, select, summary, input[type='search'], .ar-row a) {
+  color: inherit;
+  cursor: pointer;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--gold);
+  min-height: 44px;
+  max-width: 100%;
+  background: transparent;
+}
+.theatre :is(button, summary, a):is(:hover, :focus-visible),
+.theatre [aria-pressed='true'] {
+  color: #f7d79d;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.theatre button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.theatre label {
+  font-size: 0.92rem;
+  max-width: 100%;
+}
+.theatre input {
+  accent-color: var(--gold);
+  max-width: 100%;
+}
+.theatre input[type='range'] {
+  display: block;
+  margin-top: 0.45rem;
+  height: 1.6rem;
+}
+.theatre option {
+  background: var(--midnight);
+}
+.ar-picker[open] {
+  width: 100%;
+}
+.ar-picker .mb {
+  padding: 1rem 0;
+}
+.ar-picker .mb-pictures {
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+}
+.ar-pair,
+.ar-studies {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+.ar-stage {
+  position: relative;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+  margin: 1rem auto;
+  max-width: 108svh;
+}
+.ar-stage canvas,
+.ar-window {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+}
+.ar-stage[data-mask='true'] canvas {
+  outline: 1px solid var(--ivory);
+  outline-offset: -1px;
+}
+.ar-window {
+  box-shadow: 0 0 0 200vmax #100709;
+  outline: 1px solid var(--gold);
+  outline-offset: -1px;
+}
+.ar-stage[data-mask='true'] .ar-window {
+  box-shadow: 0 0 0 200vmax rgb(23 10 12 / 68%);
+}
+.ar-window svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--ivory);
+  fill: none;
+  filter: drop-shadow(0 1px 1px #000);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ar-stage :is(canvas, .ar-window) {
+    transition-property: width, height, left, top;
+    transition-duration: var(--page-time);
+    transition-timing-function: var(--ease-out);
+  }
+}
+.ar-colours > div {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.ar-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
+  font: 400 0.73rem var(--mono);
+}
+.ar-swatches i {
+  display: block;
+  height: 3.5rem;
+  margin-block: 0.5rem;
+}
+.ar-studies {
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: row;
+}
+.ar-studies button {
+  text-align: left;
+  line-height: 1.55;
+}
+.theatre :is(dt, strong) {
+  display: block;
+  font-size: clamp(1.75rem, 2.7vw, 3rem);
+  margin-block: 0.8rem;
+}
+.theatre dl > div {
+  display: grid;
+  grid-template-columns: 36% 60%;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-block: 0.75rem;
+}
+dialog.ar-room {
+  --focus: var(--ivory);
+  --text: var(--ivory);
+  --border: var(--gold);
+  color: var(--ivory);
+  background: #0c0607;
+  max-height: 100dvh;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  padding: 1.5rem 4%;
+  overflow: auto;
+}
+.ar-screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+.ar-room::backdrop {
+  background: #0c0607;
+}
+.ar-projection {
+  position: relative;
+  flex: none;
+  width: min(100%, 96svh);
+  margin-inline: auto;
+  cursor: pointer;
+  overflow: hidden;
+}
+.ar-room .ar-stage {
+  margin: 0;
+  max-width: none;
+}
+.ar-screen:fullscreen {
+  overflow: auto;
+  background: #0c0607;
+  padding: 1rem 4%;
+}
+.ar-screen:has(> div[hidden]) .ar-projection {
+  width: min(100%, 148svh);
+}
+.ar-projection[data-grain='true']::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  background: url('../../assets/grain.svg');
+  mix-blend-mode: soft-light;
+  opacity: var(--texture);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-effects='full']:not([data-constrained])
+    .ar-projection[data-playing][data-grain='true']::after {
+    animation: emulsion 1.6s steps(1, end) infinite;
+  }
+}
+@media (max-width: 850px) {
+  .ar-pair,
+  .ar-studies,
+  .theatre dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+  }
+  .ar-row {
+    column-gap: 0.9rem;
+  }
+}

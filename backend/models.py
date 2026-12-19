@@ -21,6 +21,24 @@ class Filters(BaseModel):
         return self
 
 
+class Discovery(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    page: int = Field(1, ge=1, le=4)
+    movie: int | None = Field(None, gt=0, le=2147483647)
+    feed: Literal["recommendations", "similar"] = "recommendations"
+    keyword: str | None = Field(None, min_length=1, max_length=80, pattern=r"^[^\x00-\x1f]+$")
+    genre: int | None = Field(None, gt=0, le=999999)
+    cast: int | None = Field(None, gt=0, le=2147483647)
+    crew: int | None = Field(None, gt=0, le=2147483647)
+    language: str | None = Field(None, pattern="^[a-z]{2}$")
+    country: str | None = Field(None, pattern="^[A-Z]{2}$")
+    start: int | None = Field(None, ge=1800, le=2100)
+    end: int | None = Field(None, ge=1800, le=2109)
+    minimum: int = Field(1, ge=1, le=9999)
+    maximum: int | None = Field(None, ge=1, le=9999)
+    rated: bool = False
+
+
 class ApiError(BaseModel):
     code: str
     message: str
@@ -57,6 +75,11 @@ class MovieImage(BaseModel):
     path: str
 
 
+class FilmImages(BaseModel):
+    backdrops: list[MovieImage] = []
+    posters: list[MovieImage] = []
+
+
 class Summary(BaseModel):
     id: int = Field(gt=0)
     title: str
@@ -79,6 +102,7 @@ class Video(BaseModel):
 
 
 class Film(Summary):
+    keywords: list[str] = []
     releaseDate: str | None = None
     alternateTitles: list[str] = []
     backdrop: MovieImage | None = None

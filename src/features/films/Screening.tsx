@@ -79,6 +79,15 @@ export function Screening({ id, collection }: { id: string; collection: Collecti
           {film.synopsis && <p className="synopsis">{film.synopsis}</p>}
           <div className="film-actions">
             <Save film={film} collection={collection} full />
+            <Link className="visit" to={'/discover?film=' + film.id + '#connections'}>
+              Explore connections <ArrowUpRight size={16} />
+            </Link>
+            <Link className="visit" to={'/colour?film=' + film.id}>
+              Explore colours <ArrowUpRight size={16} />
+            </Link>
+            <Link className="visit" to={'/studio?film=' + film.id}>
+              Create artwork <ArrowUpRight size={16} />
+            </Link>
             {trailer && (
               <a
                 className="visit"

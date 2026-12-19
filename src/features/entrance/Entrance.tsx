@@ -1,3 +1,4 @@
+import { litFrame } from '../colour/lighting'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Action, Label } from '../../shared/ui/Primitives'
@@ -20,7 +21,7 @@ function FrameViewer() {
   }
   return (
     <figure className="viewer" aria-label="Entrance studies">
-      <div className="gate" data-reveal-image="">
+      <div ref={litFrame} className="gate" data-reveal-image="">
         <FilmFrame frame={frame} number={number} />
       </div>
       <figcaption>

@@ -619,6 +619,9 @@ export function DNA({
               {running && ' · Matching in progress'}
             </div>
           )}
+          <div>
+            <Link to="/discover/constellations?mode=personal">Explore My Cinematic Universe ↗</Link>
+          </div>
           <Link to="/archive/library">Manage matching and enrichment →</Link>
         </div>
         <Engraving data={data} gallery={(items) => <Prints films={items} meta={meta} />} />

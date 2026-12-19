@@ -1,3 +1,6 @@
+import { bindEffects, useEffects } from '../shared/motion/useReducedMotion'
+import { project } from '../shared/motion/atmosphere'
+import '../shared/motion/atmosphere.css'
 import { Lobby, Gallery } from '../features/museum/Museum'
 import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
 import { Link, Route, Routes, useLocation, useNavigationType } from 'react-router'
@@ -6,10 +9,15 @@ import { Entrance } from '../features/entrance/Entrance'
 import { Label, Wordmark } from '../shared/ui/Primitives'
 import { useMuseum } from '../state/museum'
 import { Panel } from './Panel'
-import { atlasPath, archivePath, directorPath, plannedRoutes } from './routes'
+import { atlasPath, archivePath, directorPath, studioPath, theatrePath } from './routes'
 
 const ExhibitionPage = lazy(() => import('../features/museum/exhibitions/ExhibitionPage'))
 const Personal = lazy(() => import('../features/personal/Archive'))
+const Moodboards = lazy(() => import('../features/moodboards/Studio'))
+const Theatre = lazy(() => import('../features/theatre/Theatre'))
+const Colour = lazy(() => import('../features/colour/Colour'))
+const Constellations = lazy(() => import('../features/discovery/Constellations'))
+const Discovery = lazy(() => import('../features/discovery/Discovery'))
 const Atlas = lazy(() => import('../features/atlas/Atlas'))
 const Timeline = lazy(() => import('../features/timeline/Timeline'))
 const Directors = lazy(() => import('../features/directors/Directors'))
@@ -35,9 +43,22 @@ export function App() {
   const open = useMuseum((s) => s.open)
   const { pathname, hash, key } = useLocation()
   const mode = useNavigationType()
+  useLayoutEffect(bindEffects, [])
+  const shutter = useRef<HTMLDivElement>(null)
   const previous = useRef('')
   const main = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
+    const overlay = shutter.current
+    const gallery = previous.current === '/lobby' && pathname === '/lobby' && hash === '#gallery'
+    if (
+      overlay &&
+      mode === 'PUSH' &&
+      !document.hidden &&
+      useEffects.getState().effective !== 'minimal' &&
+      (gallery || (!hash && project(previous.current, pathname)))
+    ) {
+      overlay.classList.add('shutter')
+    }
     if (hash) {
       const target = document.getElementById(hash.slice(1))
       if (target) {
@@ -110,6 +131,46 @@ export function App() {
                 </Suspense>
               }
             />
+            <Route
+              path="/colour/moodboards"
+              element={
+                <Suspense fallback={<p role="status">Opening Cinematic Moodboards…</p>}>
+                  <Moodboards />
+                </Suspense>
+              }
+            />
+            <Route
+              path={theatrePath}
+              element={
+                <Suspense fallback={<p role="status">Opening the theatre…</p>}>
+                  <Theatre />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/colour"
+              element={
+                <Suspense fallback={<p role="status">Opening The Colour of Cinema…</p>}>
+                  <Colour />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/discover/constellations"
+              element={
+                <Suspense fallback={<p role="status">Opening the constellation…</p>}>
+                  <Constellations />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/discover"
+              element={
+                <Suspense fallback={<p role="status">Opening the Discovery Room…</p>}>
+                  <Discovery />
+                </Suspense>
+              }
+            />
             <Route path="/lobby" element={<Lobby />} />
             <Route path="/exhibitions" element={<Gallery />} />
             <Route
@@ -136,9 +197,14 @@ export function App() {
                 </Suspense>
               }
             />
-            {plannedRoutes.map((route) => (
-              <Route key={route.path} path={route.path} element={<Notice title={route.title} />} />
-            ))}
+            <Route
+              path={studioPath}
+              element={
+                <Suspense fallback={<p role="status">Opening the Creative Studio…</p>}>
+                  <Moodboards key="studio" creative />
+                </Suspense>
+              }
+            />
             {Showcase && (
               <Route
                 path="/design-system"
@@ -162,6 +228,14 @@ export function App() {
           Credits <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.5} />
         </button>
       </footer>
+      <div
+        key={key}
+        ref={shutter}
+        aria-hidden="true"
+        onAnimationEnd={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.classList.remove('shutter')
+        }}
+      />
       <Panel />
     </div>
   )

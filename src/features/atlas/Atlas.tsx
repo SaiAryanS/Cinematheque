@@ -1,3 +1,6 @@
+import { ConnectionLine } from '../../shared/ui/ConnectionLine'
+import { FilmStrip } from '../../shared/ui/FilmStrip'
+import { observeFrame } from '../../shared/motion/atmosphere'
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType, useParams } from 'react-router'
 import { ArrowRight, ArrowLeft } from 'lucide-react'
@@ -8,7 +11,7 @@ import { useRequest } from '../../data/films'
 import type { Catalogue, Status } from '../../types/films'
 import { useWatchlist } from '../films/watchlist'
 import { numberOf, regions, regionPath, type Place } from './regions'
-import { galleries } from './content'
+import { galleries, films } from './content'
 import land from './land.svg'
 import '../films/archive.css'
 import './atlas.css'
@@ -33,10 +36,14 @@ function saveVisit(visit: ChartVisit) {
   lastVisit = visit
 }
 
-function Chart({ visit }: { visit?: ChartVisit }) {
+function Chart({ visit, live }: { visit?: ChartVisit; live: boolean }) {
   const { key } = useLocation()
   const viewport = useRef<HTMLDivElement>(null)
   const [active, select] = useState<Place>(visit?.place ?? regions[0])
+  const gallery = galleries[active.slug]
+  const hero = films[(gallery.works[gallery.hero] ?? gallery.works[0])[0]]
+  const related = regions.find((r) => r.slug === gallery.related)!
+  const coords = (p: Place) => [540 + p.point[0] * 3, 255 - p.point[1] * 3] as const
   function remember(place: Place) {
     const map = viewport.current!
     saveVisit({ key, place, top: map.getBoundingClientRect().top, left: map.scrollLeft })
@@ -46,15 +53,29 @@ function Chart({ visit }: { visit?: ChartVisit }) {
       <div className="atlas-pair">
         <h2>{regions.length} regions</h2>
         <p>
-          Each gallery follows a different path through film history. The {regions.reduce((sum, r) => sum + galleries[r.slug].works.length, 0)} films trace artistic
+          Each gallery follows a different path through film history. The{' '}
+          {regions.reduce((sum, r) => sum + galleries[r.slug].works.length, 0)} films trace artistic
           connections across borders, including international co-productions. The cities are points
           of reference for a wider region.
         </p>
       </div>
       <div className="atlas-viewport" ref={viewport}>
-        <div className="atlas-map" role="group" aria-label="Select a region on the map">
+        <div
+          ref={observeFrame}
+          data-returning={!!visit}
+          className="atlas-map"
+          role="group"
+          aria-label="Select a region on the map"
+        >
           <img src={land} alt="" />
           <svg aria-hidden="true" viewBox="0 0 1080 450">
+            <ConnectionLine
+              key={active.slug}
+              from={coords(active)}
+              to={coords(related)}
+              active={false}
+              reading
+            />
             {regions.map((r) => (
               <g key={r.slug} stroke="currentColor" fill="currentColor">
                 <line
@@ -75,10 +96,14 @@ function Chart({ visit }: { visit?: ChartVisit }) {
               aria-label={r.name}
               data-active={r === active}
               aria-controls="chart-selection"
-              onMouseMove={() => select(r)}
+              onMouseEnter={() => select(r)}
               onFocus={() => select(r)}
               onClick={() => remember(r)}
-              style={{ left: r.key[0] / 10.8 + '%', top: r.key[1] / 4.5 + '%' }}
+              style={{
+                animationDelay: regions.indexOf(r) * 28 + 'ms',
+                left: r.key[0] / 10.8 + '%',
+                top: r.key[1] / 4.5 + '%',
+              }}
             >
               {numberOf(r)}
             </Link>
@@ -91,7 +116,21 @@ function Chart({ visit }: { visit?: ChartVisit }) {
             {numberOf(active)} · {active.name} · {active.city}
           </Label>
           <h3>{active.title}</h3>
+          <small>Dashed line · Curatorial pairing with {related.name}</small>
         </div>
+        {live && (
+          <div className="pair-still">
+            {hero.backdrop && (
+              <img
+                key={hero.id}
+                data-dissolve=""
+                src={'https://image.tmdb.org/t/p/w300' + hero.backdrop}
+                alt={'Artwork from ' + hero.title}
+                onError={(e) => (e.currentTarget.hidden = true)}
+              />
+            )}
+          </div>
+        )}
         <Link onClick={() => remember(active)} className="visit" to={regionPath(active.slug)}>
           Enter {active.name}
           <ArrowRight size={18} />
@@ -105,7 +144,7 @@ function Chart({ visit }: { visit?: ChartVisit }) {
                 to={regionPath(r.slug)}
                 onClick={() => remember(r)}
                 onFocus={() => select(r)}
-                onMouseMove={() => select(r)}
+                onMouseEnter={() => select(r)}
               >
                 <Label>{numberOf(r)}</Label>
                 <div>
@@ -160,26 +199,13 @@ function Overview({ live }: { live: boolean }) {
             </a>
           </div>
         </div>
-        <div className="atlas-strip" data-reveal-image="">
-          {strip.map(([title, year, path]) => (
-            <figure key={title}>
-              {live && (
-                <img
-                  alt=""
-                  src={'https://image.tmdb.org/t/p/w780' + path}
-                  srcSet={`https://image.tmdb.org/t/p/w300${path} 300w, https://image.tmdb.org/t/p/w780${path} 780w, https://image.tmdb.org/t/p/w1280${path} 1280w`}
-                  sizes="(max-width:680px) 33vw, 35vw"
-                  onError={(e) => (e.currentTarget.hidden = true)}
-                />
-              )}
-              <figcaption>
-                {title} · {year}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <FilmStrip
+          atlas
+          live={live}
+          items={strip.map(([title, year, path]) => ({ title, year, path }))}
+        />
       </header>
-      <Chart visit={visit} />
+      <Chart live={live} visit={visit} />
     </>
   )
 }

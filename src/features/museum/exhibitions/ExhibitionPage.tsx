@@ -1,3 +1,5 @@
+import { observeFrame } from '../../../shared/motion/atmosphere'
+import { litFrame } from '../../colour/lighting'
 import { useLayoutEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowUp, ArrowRight } from 'lucide-react'
@@ -28,8 +30,8 @@ export default function ExhibitionPage() {
       </section>
     )
   return (
-    <article className="exhibition">
-      <div className="preview">
+    <article className="exhibition" data-show={item.id}>
+      <div className="preview" data-editorial="" data-field="" ref={observeFrame}>
         <title>{item.title + ' — Cinematheque'}</title>
         <div className="folio">
           <Label>Exhibition {item.number} / 03</Label>
@@ -39,8 +41,8 @@ export default function ExhibitionPage() {
         </div>
         <h1 className="heading">{item.title}</h1>
         <div className="reading">
-          <div className="print in-view">
-            <img src={item.src} alt={item.alt} width="1536" height="1024" />
+          <div className="print" ref={litFrame} data-aperture="">
+            <img tabIndex={0} src={item.src} alt={item.alt} width="1536" height="1024" />
           </div>
           <div>
             <p>{item.essay}</p>

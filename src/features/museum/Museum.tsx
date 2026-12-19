@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { litFrame } from '../colour/lighting'
+import { useLayoutEffect, useRef } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { Label } from '../../shared/ui/Primitives'
@@ -11,29 +12,14 @@ export function Lobby() {
   const hero = useRef<HTMLElement>(null)
   const { state, hash } = useLocation()
   const mode = useNavigationType()
-  const [project] = useState(
-    mode === 'PUSH' &&
-      state?.project === true &&
-      !hash &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
-  const [finished, setFinished] = useState(false)
   useLayoutEffect(() => {
-    if (hero.current && project) return entranceSequence(hero.current)
-  }, [project])
+    if (hero.current && mode === 'PUSH' && state?.project && !hash)
+      return entranceSequence(hero.current)
+  }, [mode, state, hash])
   return (
     <>
       <title>Grand Lobby — Cinematheque</title>
       <section className="lobby" ref={hero}>
-        {project && !finished && (
-          <div
-            onAnimationEnd={(event) => {
-              if (event.animationName === 'project') setFinished(true)
-            }}
-            className="shutter"
-            aria-hidden="true"
-          />
-        )}
         <div className="folio">
           <Label>Grand Lobby</Label>
           <Link to="/lobby#directory">
@@ -54,35 +40,43 @@ export function Lobby() {
             </Link>
           </div>
         </div>
-        <div className="panorama" data-reveal-image="">
+        <div ref={litFrame} className="panorama" data-reveal-image="">
           <img src={frames[2].src} alt={frames[2].alt} fetchPriority="high" />
         </div>
       </section>
+      <Link className="theatre-invitation" to="/theatre">
+        <div>
+          <Label>Interactive study</Label>
+          <h2 className="heading">
+            Aspect Ratio <em>Theatre</em>
+          </h2>
+          <span className="visit">
+            Enter the theatre <ArrowRight size={18} />
+          </span>
+        </div>
+        <img loading="lazy" src={frames[0].src} alt="" />
+      </Link>
       <Gallery embedded />
       <section id="directory" tabIndex={-1} className="directory">
-        <Label>Permanent collections · Five open</Label>
+        <Label>Permanent collections</Label>
         <h2 className="heading">Museum directory</h2>
         <ol>
-          {collections.map(([name, description], i) => (
-            <li key={name}>
+          {collections.map(([name, description, path, companion], i) => (
+            <li key={path}>
               <Label>0{i + 1}</Label>
               <h3>
-                {i < 4 || i === 5 ? (
-                  <Link
-                    className="text-link"
-                    to={i === 5 ? '/archive' : ['/films', '/directors', '/timeline', '/atlas'][i]!}
-                  >
-                    {name}
-                  </Link>
-                ) : (
-                  name
-                )}
+                <Link className="text-link" to={path}>
+                  {name}
+                </Link>
               </h3>
-              <p>
-                <span className="label">{i < 4 || i === 5 ? 'Open' : 'Planned'}</span>
-                <br />
-                {description}
-              </p>
+              <div>
+                <p>{description}</p>
+                {companion && (
+                  <Link className="visit" to={companion[1]}>
+                    {companion[0]} <ArrowRight size={18} />
+                  </Link>
+                )}
+              </div>
             </li>
           ))}
         </ol>
@@ -97,28 +91,16 @@ export function Lobby() {
 export function Gallery({ embedded = false }: { embedded?: boolean }) {
   const Heading = embedded ? 'h2' : 'h1'
   const Title = embedded ? 'h3' : 'h2'
-  const root = useRef<HTMLElement>(null)
-  useLayoutEffect(() => {
-    if (!root.current || !window.IntersectionObserver) return
-    const observer = new IntersectionObserver((entries) =>
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view')
-          observer.unobserve(entry.target)
-        }
-      }),
-    )
-    root.current.querySelectorAll('.print').forEach((node) => observer.observe(node))
-    return () => observer.disconnect()
-  }, [])
   return (
-    <section ref={root} className="gallery paper" id="gallery" tabIndex={-1}>
+    <section className="gallery paper" id="gallery" tabIndex={-1}>
       {!embedded && <title>Featured exhibitions — Cinematheque</title>}
       <div className="folio">
-        <Label>Permanent exhibitions · All open</Label>
-        <Link to="/lobby">
-          Grand Lobby <ArrowRight size={16} />
-        </Link>
+        <Label>Permanent exhibitions</Label>
+        {!embedded && (
+          <Link to="/lobby">
+            Grand Lobby <ArrowRight size={16} />
+          </Link>
+        )}
       </div>
       <Heading className="heading">
         Featured <em>exhibitions</em>
@@ -126,7 +108,7 @@ export function Gallery({ embedded = false }: { embedded?: boolean }) {
       {exhibitions.map((item) => (
         <article key={item.slug} id={item.slug} tabIndex={-1}>
           <Link className="study" to={'/exhibitions/' + item.slug}>
-            <div className="print">
+            <div ref={litFrame} data-aperture="" className="print">
               <img loading="lazy" src={item.src} alt={item.alt} width="1536" height="1024" />
             </div>
             <div>

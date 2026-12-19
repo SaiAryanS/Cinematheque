@@ -1,0 +1,469 @@
+.effects-choice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font: 400 0.94rem var(--body);
+}
+.effects-choice select {
+  background: var(--surface);
+  color: var(--on-action);
+  border-bottom: 1px solid currentColor;
+  padding: 0.55rem 0.25rem;
+  font: inherit;
+  cursor: pointer;
+}
+:root {
+  --unveil: 420ms;
+  --projection: 310ms;
+  --frame-delay: 55ms;
+  --texture: 0.065;
+  --diffusion: 0.08;
+  --depth: 1.6%;
+}
+:root[data-effects='full'] {
+  --unveil: 740ms;
+  --projection: 560ms;
+  --frame-delay: 90ms;
+  --texture: 0.11;
+  --diffusion: 0.14;
+}
+:root[data-effects='minimal'] *,
+:root[data-effects='minimal'] *::after,
+:root[data-effects='minimal'] *::before {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+:root[data-paused] *,
+:root[data-paused] *::before,
+:root[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+[data-strip] {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+[data-strip] figure {
+  scroll-snap-align: center;
+  overflow: hidden;
+}
+[data-strip] figure:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 425px) {
+  .page [data-strip] {
+    grid-template-columns: repeat(3, minmax(8.75rem, 1fr));
+  }
+}
+:is(.gate .negative, .panorama, .print[data-aperture]) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.page .exhibition .centrepiece {
+  background-image:
+    linear-gradient(rgb(38 6 9 / 94%), rgb(38 6 9 / 94%)), url('../../assets/grain.svg');
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-effects='minimal'] :is(.study, .portrait-link):is(:hover, :focus-visible) img {
+    transform: none;
+  }
+  :root:not([data-effects='minimal']) {
+    & [data-dissolve] {
+      animation: appear var(--page-time) var(--ease-out);
+    }
+    & .shutter {
+      position: fixed;
+      pointer-events: none;
+      inset: 0;
+      z-index: 3;
+      animation: project var(--projection) var(--ease-out) both;
+      background: var(--midnight);
+    }
+    & .shutter::before {
+      content: '';
+      position: absolute;
+      inset: calc(50% - 1px) 0 auto;
+      height: 2px;
+      background: var(--ivory);
+      box-shadow: 0 0 10px var(--gold);
+      animation: beam var(--projection) var(--ease-out) both;
+    }
+    & [data-revealed='once']:is([data-aperture], [data-gallery]) {
+      animation: aperture var(--unveil) var(--ease-out) backwards;
+      animation-play-state: paused;
+    }
+    & [data-revealed='once'][data-gallery] {
+      animation-name: gallery-arrival;
+    }
+    & .mb-creations button:nth-child(odd) [data-gallery] {
+      animation-delay: var(--frame-delay);
+    }
+    & [data-revealed='once'][data-playing] {
+      animation-play-state: running;
+    }
+    & [data-strip] {
+      scroll-behavior: smooth;
+    }
+    & [data-strip] img {
+      transition: scale var(--page-time) var(--ease-out);
+    }
+    & [data-strip] figure:is(:focus-visible, :hover) img {
+      scale: 1.025;
+    }
+    & .atlas-strip figure:has(figcaption) img {
+      transform-origin: center top;
+    }
+    & :is(.gate, .panorama, .print)[data-playing] {
+      box-shadow: 0 0 2.5rem rgb(var(--ambient, 0 0 0) / var(--diffusion));
+    }
+    & :is(.gate[data-playing] .negative, .panorama[data-playing], .print[data-playing])::before {
+      content: '';
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--highlights, none) center / cover no-repeat;
+      filter: blur(6px);
+      opacity: var(--diffusion);
+      mix-blend-mode: screen;
+    }
+    & .panorama[data-playing]::before {
+      background-position: 50% 57%;
+    }
+    & .gate[data-playing] .negative::before {
+      background-position: 70% 50%;
+    }
+    & :is(.gate .negative, .print[data-aperture], .panorama, .film-scene[data-aperture])::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      background: url('../../assets/grain.svg');
+      opacity: var(--texture);
+      mix-blend-mode: soft-light;
+      z-index: 2;
+      pointer-events: none;
+    }
+  }
+  :root[data-effects='full']:not([data-constrained])
+    :is(
+      .gate[data-playing] .negative,
+      .print[data-playing],
+      .panorama[data-playing],
+      .film-scene[data-playing]
+    )::after {
+    animation: emulsion 1.6s steps(1, end) infinite;
+  }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1000px) and (pointer: fine) and (update: fast) {
+      :root[data-effects='full']:not([data-constrained])
+        :is(.panorama, .film-scene[data-aperture])[data-playing]
+        img,
+      :root[data-effects='full']:not([data-constrained]) .panorama[data-playing]::before {
+        animation: depth linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+}
+@keyframes depth {
+  from {
+    translate: 0 calc(-1 * var(--depth));
+    scale: 1.04;
+  }
+  to {
+    translate: 0 var(--depth);
+    scale: 1.04;
+  }
+}
+@keyframes emulsion {
+  25% {
+    transform: translate(-6px, 4px);
+  }
+  50% {
+    transform: translate(8px, -7px);
+  }
+  75% {
+    transform: translate(-3px, -5px);
+  }
+}
+@keyframes gallery-arrival {
+  from {
+    opacity: 0.55;
+    transform: translateY(8px);
+  }
+}
+@keyframes aperture {
+  from {
+    clip-path: inset(9% 4%);
+    opacity: 0.62;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+@keyframes beam {
+  from {
+    transform: scaleX(0.05);
+  }
+  25% {
+    transform: scaleX(1);
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes project {
+  0%,
+  18% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%, 100% 50%, 100% 50%, 0 50%);
+    opacity: 0.94;
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 100%, 100% 100%, 100% 0, 0 0);
+    opacity: 0;
+  }
+}
+
+/* Typography stays in the document flow. Only the opening line and its companion move. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-effects='minimal']) {
+    & [data-editorial][data-revealed='once'] :is(h1, h2, .identity, .period-date, h1 em),
+    & .mb [data-editorial][data-revealed='once'] p {
+      animation: editorial-line var(--unveil) var(--ease-out) backwards;
+      animation-play-state: paused;
+    }
+    & [data-editorial][data-revealed='once'] :is(.identity, h1 em),
+    & .mb [data-editorial][data-revealed='once'] p {
+      animation-name: editorial-echo;
+      animation-delay: var(--frame-delay);
+    }
+    & [data-editorial][data-revealed='once'] .period-date {
+      animation-name: editorial-date;
+    }
+    &
+      [data-editorial][data-revealed='once'][data-playing]
+      :is(h1, h2, .identity, .period-date, h1 em),
+    & .mb [data-editorial][data-revealed='once'][data-playing] p {
+      animation-play-state: running;
+    }
+    & [data-show='human'] .preview {
+      --unveil: 850ms;
+      --diffusion: 0.12;
+    }
+    & [data-show='love'] .preview {
+      --unveil: 700ms;
+      --wash-strength: 0.19;
+    }
+    & [data-show='love'] .preview .print[data-revealed='once'] {
+      animation-name: soft-print;
+    }
+    & [data-show='frame'] .preview .print[data-revealed='once'] {
+      animation-name: cut-print;
+    }
+    & [data-show='frame'] .preview .print {
+      --reach: 6px;
+    }
+  }
+}
+@keyframes editorial-line {
+  from {
+    clip-path: inset(-0.16em -0.15em 8%);
+    translate: 0 0.09em;
+    opacity: 0.65;
+  }
+  to {
+    clip-path: inset(-0.16em -0.15em -0.25em);
+  }
+}
+@keyframes editorial-echo {
+  from {
+    opacity: 0.65;
+    letter-spacing: -0.018em;
+  }
+}
+@keyframes editorial-date {
+  from {
+    opacity: 0.78;
+    translate: 0.06em 0;
+  }
+}
+@keyframes soft-print {
+  from {
+    opacity: 0.5;
+  }
+}
+@keyframes cut-print {
+  from {
+    clip-path: inset(0 12%);
+    scale: 0.985;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+[data-field] {
+  position: relative;
+  isolation: isolate;
+}
+[data-field]::before,
+[data-field]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-field]::before {
+  background:
+    radial-gradient(
+      ellipse at var(--origin, 22%) 40%,
+      rgb(var(--wash-a, 0 0 0) / 0.84),
+      transparent 55%
+    ),
+    radial-gradient(ellipse at 80% 66%, rgb(var(--wash-b, 0 0 0) / 0.88), transparent 54%),
+    radial-gradient(ellipse at 54% 12%, rgb(var(--wash-c, 0 0 0) / 0.72), transparent 46%);
+  opacity: var(--wash-strength, 0.13);
+  clip-path: inset(0);
+  mask-image: radial-gradient(ellipse closest-side, #000 45%, transparent);
+}
+[data-field]::after {
+  background: url('../../assets/grain.svg');
+  opacity: 0.06;
+  mix-blend-mode: soft-light;
+}
+[data-field]:not([style*='--wash-a'])::before {
+  content: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-effects='full']:not([data-constrained]) [data-field][data-revealed='once']::before {
+    animation: field-shift 25s ease-in-out infinite alternate paused;
+  }
+  :root[data-effects='subtle'] [data-field][data-revealed='once']::before {
+    animation: field-settle 3s ease-out paused;
+  }
+  :root[data-effects] [data-field][data-revealed='once'][data-playing]::before {
+    animation-play-state: running;
+  }
+}
+@keyframes field-shift {
+  from {
+    transform: scale(0.95) translateX(-2%);
+  }
+  to {
+    transform: scale(0.88) translateX(5%);
+    opacity: 0.095;
+  }
+}
+@keyframes field-settle {
+  from {
+    opacity: 0.05;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-effects='minimal'])
+    :is(.study, .viewer, .lobby, .reading)
+    :is(.print, .negative)
+    img {
+    transition:
+      transform var(--unveil) var(--ease-out),
+      opacity var(--page-time);
+  }
+
+  :root:not([data-effects='minimal']) :is(.print, .negative):hover img {
+    transform: scale(1.025);
+  }
+  :root[data-effects='full']:not([data-constrained]) :is(.gate, .print)[data-playing]:hover img {
+    transform: scale(1.04)
+      translate(calc(var(--px, 0) * var(--reach, 3px)), calc(var(--py, 0) * var(--reach, 3px)));
+  }
+  :root:not([data-effects='minimal']) :is(.gate:hover .negative, .print:hover)::before {
+    --diffusion: 0.16;
+  }
+}
+[data-strip] figure {
+  cursor: zoom-in;
+}
+[data-strip] figure[data-selected='true'] {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.still-room {
+  background: var(--midnight);
+  color: var(--ivory);
+  --focus: var(--ivory);
+  width: min(96vw, 95rem);
+  max-height: 96dvh;
+  padding: 1rem 3%;
+}
+.still-room::backdrop {
+  background: rgb(12 4 6 / 95%);
+}
+.still-room > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font: 400 0.88rem/1.5 var(--body);
+}
+.still-room button {
+  padding: 0.75rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.still-room figure {
+  display: grid;
+  place-items: center;
+  height: 64svh;
+  background: var(--ink);
+  margin-block: 1rem;
+}
+.still-room img {
+  width: 100%;
+  height: 64svh;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-effects='minimal'])
+    :is(.study, .viewer, .reading):focus-within
+    :is(.print, .negative)
+    img {
+    transform: scale(1.025);
+  }
+  :root:not([data-effects='minimal'])
+    :is(.study, .viewer, .reading):focus-within
+    :is(.print, .negative)::before {
+    --diffusion: 0.16;
+  }
+}
+.reading .print:focus-within,
+[data-strip] figure:focus-visible {
+  outline: 3px solid var(--ivory);
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 6px var(--midnight);
+}
+
+.still-number {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.3rem 0.5rem;
+  background: var(--ink);
+  color: var(--ivory);
+  font: 400 0.75rem var(--mono);
+  visibility: hidden;
+}
+[data-strip]
+  figure:is(:hover, :focus-visible, [data-selected='true']):has(img:not([hidden]))
+  .still-number {
+  visibility: visible;
+}

@@ -27,6 +27,10 @@ export interface Catalogue {
   languages: Language[]
   images: { base: string; posters: string[]; backdrops: string[] }
 }
+export interface FilmImages {
+  backdrops: MovieImage[]
+  posters: MovieImage[]
+}
 export interface Summary {
   id: number
   title: string
@@ -52,6 +56,7 @@ export interface Video {
   official: boolean
 }
 export interface Film extends Summary {
+  keywords?: string[]
   releaseDate?: string | null
   alternateTitles?: string[]
   backdrop: MovieImage | null

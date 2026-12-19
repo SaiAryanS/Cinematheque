@@ -1,0 +1,342 @@
+.cc {
+  --space: clamp(2rem, 6vw, 6rem);
+  --gutter: clamp(1rem, 4vw, 4rem);
+  overflow-wrap: anywhere;
+  padding-bottom: var(--space);
+}
+.cc header,
+.cc-caption,
+.cc-entry,
+.cc-tools,
+.cc-actions,
+.cc-tools form {
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+}
+.cc header,
+.cc-caption,
+.cc-entry {
+  justify-content: space-between;
+}
+.cc header {
+  margin-block: var(--space);
+  align-items: flex-end;
+}
+.cc :is(h1, h2, h3),
+.cc header p,
+.cc-measures summary {
+  font: 500 clamp(2.6rem, 5.4vw, 6rem)/0.98 var(--display);
+  letter-spacing: -0.035em;
+}
+.cc h1 {
+  font-size: clamp(3.6rem, 8.5vw, 10rem);
+  max-width: 11ch;
+}
+.cc header p {
+  font-size: clamp(2rem, 3.3vw, 4rem);
+  max-width: 16ch;
+  font-style: italic;
+}
+.cc h3,
+.cc-measures summary {
+  font-size: clamp(1.8rem, 2.65vw, 3rem);
+}
+.cc p {
+  max-width: 54ch;
+  line-height: 1.6;
+  margin-block: 0.6rem;
+}
+.cc button,
+.cc summary,
+.cc select,
+.cc input[type='checkbox'] {
+  cursor: pointer;
+}
+.cc button {
+  text-align: left;
+}
+.cc button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.cc button:not(:disabled):hover,
+.cc a:hover,
+.cc summary:hover,
+.cc-upload:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.cc-tools {
+  margin-block: 1.5rem;
+  font-size: 0.95rem;
+}
+.cc-tools form {
+  flex: 1 1 19rem;
+  gap: 0.75rem;
+  border-bottom: 1px solid currentColor;
+  flex-wrap: nowrap;
+}
+.cc-tools form input {
+  min-width: 0;
+  width: 100%;
+  font: 500 1.65rem var(--display);
+}
+.cc-tools form button {
+  white-space: nowrap;
+}
+.cc-tools :is(input, select) {
+  max-width: 100%;
+  color: inherit;
+  background: transparent;
+  padding: 0.65rem 0.2rem;
+  border-radius: 0;
+  accent-color: var(--burgundy);
+}
+.cc-tools input::placeholder {
+  color: inherit;
+  opacity: 0.85;
+}
+.cc-tools label {
+  max-width: 100%;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+.cc-tools label input:not([type='checkbox']),
+.cc-tools select {
+  border-bottom: 1px solid currentColor;
+}
+.cc-tools input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.cc-tools button,
+.cc-actions button,
+.cc-upload,
+.cc-tools a {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+.cc-upload {
+  position: relative;
+  overflow: hidden;
+}
+.cc-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.cc-upload:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.cc-gallery {
+  padding: var(--gutter);
+  margin-top: 2rem;
+}
+.cc-caption {
+  color: var(--burgundy);
+  margin-bottom: 1.5rem;
+}
+.cc-caption h2 {
+  flex: 1 1 22rem;
+  font-size: clamp(2.5rem, 4.2vw, 5rem);
+}
+.cc-caption small {
+  font: 400 0.9rem var(--mono);
+}
+.cc-caption > div {
+  flex: 1 1 20rem;
+}
+.cc-options {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.8rem;
+  padding: 0.6rem 0.4rem 1rem;
+}
+.cc-options button {
+  flex: none;
+  color: var(--burgundy);
+  text-transform: capitalize;
+  font: 400 0.8rem var(--mono);
+  border-bottom: 3px solid transparent;
+  padding-bottom: 0.45rem;
+}
+.cc-options button[aria-pressed='true'] {
+  border-color: currentColor;
+}
+.cc-options img {
+  height: 4rem;
+  width: auto;
+  margin-bottom: 0.5rem;
+}
+.cc-options button:focus-visible {
+  outline-offset: 1px;
+}
+.cc-stage {
+  background: var(--midnight);
+  color: var(--ivory);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: clamp(12rem, 31vw, 32rem);
+}
+.cc-stage p {
+  padding: 1rem;
+}
+.cc-frame {
+  position: relative;
+  max-width: 100%;
+}
+.cc-frame canvas {
+  width: auto;
+  height: auto;
+  max-height: 76vh;
+  max-width: 100%;
+  display: block;
+}
+.cc-frame canvas[data-pick='true'] {
+  cursor: crosshair;
+}
+.cc-frame i {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px black;
+}
+.cc-band {
+  display: flex;
+  height: 3rem;
+  margin-block: 1rem;
+}
+.cc-ribbon {
+  height: clamp(4rem, 8vw, 9rem);
+}
+.cc-swatches,
+.cc-bars,
+.cc-studies,
+.cc-results {
+  display: grid;
+  gap: 2rem 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+.cc-swatches li {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  font: 400 0.8rem/1.6 var(--mono);
+}
+.cc-swatches li > div:first-child {
+  height: 3rem;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.cc-swatches strong {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.cc-actions {
+  gap: 0.2rem 0.9rem;
+  font: 0.88rem var(--body);
+}
+.cc-actions button[aria-pressed='true'] {
+  font-weight: 700;
+  color: var(--burgundy);
+}
+.cc-measures,
+.cc-entry,
+.cc-studies article {
+  border-top: 1px solid var(--border);
+  padding-block: 1.5rem;
+}
+.cc-measures {
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.cc-measures p {
+  max-width: 76ch;
+  font-size: 0.93rem;
+}
+.cc-bars {
+  margin-block: 2rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+.cc-bars meter {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.6rem;
+}
+.cc-bars meter::-webkit-meter-optimum-value {
+  background: var(--burgundy);
+}
+.cc-bars meter::-moz-meter-bar {
+  background: var(--burgundy);
+}
+.cc > section:not(.paper) {
+  margin-block: var(--space);
+}
+.cc > section:not(.paper) h2 {
+  margin-block: 0.7rem 2rem;
+}
+.cc-studies {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 6%;
+}
+.cc-studies h3 {
+  margin-top: 0.6rem;
+  font-style: italic;
+}
+.cc-entry .cc-band {
+  flex: 1 1 14rem;
+  height: 4rem;
+}
+.cc-entry > div:nth-child(2) {
+  flex: 2 1 15rem;
+}
+.cc-results {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  font-size: 0.9rem;
+}
+.cc-results button {
+  align-self: start;
+}
+.cc-results .film-art {
+  margin-bottom: 0.6rem;
+}
+@media (max-width: 660px) {
+  .cc-studies {
+    grid-template-columns: 1fr;
+  }
+  .cc-tools form {
+    flex-basis: 100%;
+  }
+  .cc-tools {
+    gap: 0.7rem 1.1rem;
+  }
+  .cc-options img {
+    height: 3rem;
+  }
+  .cc-gallery {
+    margin-inline: -2vw;
+  }
+  .cc-swatches li {
+    grid-template-columns: 3.2rem 1fr;
+    gap: 0.1rem 1rem;
+  }
+  .cc-swatches li > div:first-child {
+    grid-row: 1 / 5;
+    height: 100%;
+  }
+  .cc-swatches li .cc-actions {
+    grid-column: 1 / -1;
+  }
+}

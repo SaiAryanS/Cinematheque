@@ -1,0 +1,175 @@
+.discovery .cx {
+  background: var(--midnight);
+  color: var(--ivory);
+  padding: var(--gap) 5%;
+  color-scheme: dark;
+  --text: var(--ivory);
+  --background: var(--midnight);
+  --secondary: color-mix(in srgb, var(--ivory) 84%, var(--midnight));
+  --border: color-mix(in srgb, var(--ivory) 35%, transparent);
+  --action: var(--ivory);
+  --on-action: var(--midnight);
+  --focus: var(--ivory);
+}
+.discovery .cx form {
+  color: inherit;
+  border-color: var(--gold);
+  margin-top: 2rem;
+}
+.discovery .cx form:focus-within {
+  box-shadow: 0 2px var(--gold);
+}
+.discovery .cx form select {
+  width: auto;
+  border: none;
+}
+.discovery .cx input::placeholder {
+  color: var(--secondary);
+}
+.discovery .cx .cx-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 1rem 0;
+}
+.discovery .cx-links input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--gold);
+  vertical-align: middle;
+}
+.discovery .cx-links input:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 4px;
+}
+.discovery .cx-links :is(a, button:not(.save-full)),
+.discovery .cx-journeys button,
+.discovery .cx-panel p button {
+  border-bottom: 1px solid var(--gold);
+  padding: 0.55rem 0;
+  text-align: left;
+}
+.discovery .cx-panel {
+  margin: var(--gap) 0;
+  scroll-margin-top: 1rem;
+}
+.discovery .cx-selected {
+  display: grid;
+  grid-template-columns: min(24%, 9rem) minmax(0, 1fr);
+  gap: 5%;
+  align-items: center;
+  margin: 2rem 0;
+}
+.discovery .cx :is(button, a):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.discovery .cx .cx-map {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: 29% 20% 29%;
+  justify-content: space-between;
+  grid-template-rows: repeat(3, minmax(9rem, 1fr));
+  margin-block: 2rem;
+}
+.discovery .cx-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  z-index: -1;
+}
+.discovery .cx-center {
+  grid-column: 2;
+  grid-row: 1/4;
+  align-self: center;
+  text-align: center;
+  background: var(--midnight);
+  padding-block: 1rem;
+}
+.discovery .cx-map button {
+  text-align: left;
+  align-self: center;
+  background: var(--midnight);
+  padding: 0.85rem;
+  border-inline-start: 1px solid var(--gold);
+}
+.discovery .cx-map button:nth-of-type(odd) {
+  text-align: right;
+  border-inline-start: 0;
+  border-inline-end: 1px solid var(--gold);
+}
+.discovery .cx-map strong,
+.discovery .cx h4 {
+  display: block;
+  font: 500 clamp(1.6rem, 2.2vw, 2.7rem)/1.05 var(--display);
+}
+.discovery .cx-map small,
+.discovery .cx-legend,
+.discovery .cx-list p strong {
+  font: 400 0.8rem/1.55 var(--mono);
+  color: var(--gold);
+  display: block;
+}
+.discovery .cx-list,
+.discovery .cx-journeys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 5%;
+  margin-top: 2rem;
+}
+.discovery .cx-list li,
+.discovery .cx-journeys article {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+.discovery .cx-list li {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  gap: 5%;
+  align-items: start;
+}
+.discovery .cx-list h4 button {
+  text-align: left;
+  margin-top: 0.5rem;
+}
+.discovery .cx-journeys ol {
+  padding-left: 1.6rem;
+  list-style: decimal-leading-zero;
+}
+.discovery .cx-journeys li::marker {
+  font: 0.8rem var(--mono);
+  color: var(--gold);
+}
+.discovery .cx > h3 {
+  margin-top: var(--gap);
+}
+@media (max-width: 960px) {
+  .discovery .cx-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .discovery .cx .cx-map,
+  .discovery .cx .cx-switch,
+  .discovery .cx .cx-legend {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  .discovery .cx form {
+    flex-wrap: wrap;
+  }
+  .discovery .cx form select {
+    width: 100%;
+  }
+  .discovery .cx-journeys {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .discovery .cx .save-full {
+    font-size: 0.82rem;
+    padding: 0.65rem;
+  }
+}

@@ -1,0 +1,400 @@
+.discovery {
+  --gap: clamp(2.5rem, 6vw, 7rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-bottom: var(--gap);
+}
+.discovery :is(h1, h2, h3, .dr-paths button span) {
+  font: 500 clamp(2.4rem, 5vw, 6rem)/0.98 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.discovery header {
+  display: grid;
+  grid-template-columns: 60% 32%;
+  align-items: end;
+  justify-content: space-between;
+  padding-block: clamp(1.6rem, 3vw, 4rem);
+}
+.discovery h1 {
+  font-size: clamp(3rem, 6.6vw, 8rem);
+}
+.discovery h1 em {
+  display: block;
+}
+.discovery p {
+  line-height: 1.65;
+  max-width: 58ch;
+  margin-block: 0.8rem;
+}
+.discovery .film-scene {
+  margin: 0;
+  aspect-ratio: 2.25;
+  background: var(--midnight);
+}
+.discovery .dr-hero .film-scene {
+  aspect-ratio: 4.8;
+}
+.discovery .dr-search {
+  padding: clamp(1.25rem, 3vw, 3rem) 5%;
+}
+.discovery form,
+.discovery form button,
+.discovery .dr-prompts,
+.discovery .dr-filters {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.discovery form {
+  border-bottom: 1px solid var(--burgundy);
+  color: var(--burgundy);
+}
+.discovery form:focus-within {
+  box-shadow: 0 2px var(--burgundy);
+}
+.discovery input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  padding: 0.75rem 0;
+  font: 500 clamp(1.4rem, 2.7vw, 3.3rem)/1.2 var(--display);
+}
+.discovery input::placeholder {
+  color: #795254;
+  opacity: 1;
+}
+.discovery input:focus {
+  outline: none;
+}
+.discovery button,
+.discovery select {
+  cursor: pointer;
+}
+.discovery button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.discovery form button {
+  gap: 0.45rem;
+  padding-block: 0.8rem;
+}
+.discovery .dr-prompts {
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1rem;
+}
+.discovery .dr-prompts button,
+.discovery .dr-filters button {
+  padding: 0.55rem 0;
+  text-align: left;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.3rem;
+}
+.discovery .dr-prompts button:hover,
+.discovery .dr-filters button:hover {
+  text-decoration-color: currentColor;
+}
+.discovery :is(.dr-results, .dr-paths) {
+  padding-block: var(--gap);
+  border-top: 1px solid var(--border);
+}
+.discovery h2 {
+  margin-block: 1rem 2rem;
+}
+.discovery .dr-filters {
+  flex-wrap: wrap;
+  align-items: end;
+}
+.discovery .dr-filters label,
+.discovery .dr-why strong {
+  font: 400 0.78rem/1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.discovery .dr-filters label {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+.discovery select {
+  width: 100%;
+  display: block;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  border-bottom: 1px solid currentColor;
+  font: 400 0.95rem var(--body);
+  padding: 0.75rem 0;
+}
+.discovery option {
+  color: var(--midnight);
+  background: var(--ivory);
+}
+.discovery .dr-note {
+  font-size: 0.9rem;
+  color: var(--secondary);
+  max-width: none;
+}
+.discovery .dr-paths > div,
+.discovery .dr-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap) 5%;
+  margin-top: 2.5rem;
+}
+.discovery .dr-paths button {
+  width: 100%;
+  text-align: left;
+}
+.discovery .dr-paths button span,
+.discovery h3 {
+  display: block;
+  font-size: clamp(2rem, 3vw, 3.8rem);
+  margin-top: 0.85rem;
+}
+.discovery .dr-paths button:hover span,
+.discovery h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+.discovery .dr-note a {
+  display: inline-block;
+  margin: 0 1rem 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.discovery .dr-lead,
+.discovery .dr-work {
+  display: grid;
+  grid-template-columns: 37% minmax(0, 1fr);
+  gap: 6%;
+  align-items: start;
+}
+.discovery .dr-lead {
+  grid-column: 1/-1;
+  grid-template-columns: 55% minmax(0, 1fr);
+  align-items: center;
+}
+.discovery .dr-lead .film-art {
+  max-width: 22rem;
+  margin: auto;
+}
+.discovery .dr-lead .film-scene {
+  aspect-ratio: 1.65;
+}
+.discovery .dr-lead h3 {
+  font-size: clamp(2.7rem, 4.3vw, 5.4rem);
+}
+.discovery .dr-why {
+  font-size: 0.95rem;
+}
+.discovery .dr-why strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+@media (max-width: 950px) {
+  .discovery .dr-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .discovery .dr-lead {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .discovery .dr-work {
+    grid-template-columns: 30% minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .discovery header,
+  .discovery .dr-paths > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .discovery .dr-hero .film-scene {
+    aspect-ratio: 2.1;
+  }
+  .discovery form {
+    gap: 0.5rem;
+  }
+  .discovery form button {
+    font-size: 0.85rem;
+  }
+  .discovery .dr-prompts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3rem 1rem;
+  }
+  .discovery .dr-prompts button {
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+  .discovery .dr-filters label {
+    flex-basis: 42%;
+  }
+  .discovery .save-full {
+    padding: 0.8rem;
+  }
+}
+
+.discovery .dr-curator {
+  padding-block: var(--gap);
+  border-top: 1px solid var(--border);
+}
+.discovery .dr-curator fieldset {
+  min-width: 0;
+  margin-block: 2rem 1rem;
+}
+.discovery .dr-curator legend {
+  margin-bottom: 1rem;
+  font: italic 500 1.7rem var(--display);
+}
+.discovery .dr-preferences,
+.discovery .dr-feedback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  font-size: 0.9rem;
+}
+.discovery .dr-feedback {
+  margin-top: 0.75rem;
+}
+.discovery .dr-preferences label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+.discovery .dr-preferences input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  accent-color: var(--midnight);
+}
+.discovery .dr-preferences input:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.discovery :is(.dr-preferences, .dr-feedback) button {
+  padding-block: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+.discovery .dr-curator > section {
+  border-top: 1px solid var(--border);
+  margin-top: var(--gap);
+  padding-top: 1rem;
+}
+.discovery .dr-curator .dr-list {
+  row-gap: 2.5rem;
+}
+.discovery .dr-curator .dr-work:only-child,
+.discovery .dr-curator .dr-lead + .dr-work {
+  grid-column: 1/-1;
+  max-width: 49rem;
+}
+
+.discovery .dr-tonight {
+  margin-top: var(--gap);
+  padding: var(--gap) 5%;
+  color: var(--burgundy);
+}
+.discovery .dr-tonight h2 {
+  margin-bottom: 0;
+}
+.discovery .dr-tonight > p,
+.discovery .dr-pair {
+  font: 500 clamp(1.65rem, 3vw, 3rem)/1.1 var(--display);
+}
+.discovery .dr-tonight form {
+  display: block;
+  padding-block: 1rem;
+  border-block: 1px solid var(--border);
+  margin-top: 2rem;
+}
+.discovery .dr-tonight summary {
+  cursor: pointer;
+  padding-block: 1rem;
+}
+.discovery .dr-tonight input[type='number'] {
+  width: 100%;
+  border-bottom: 1px solid currentColor;
+  font: 400 0.95rem var(--body);
+}
+.discovery .dr-tonight input:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.discovery .dr-tonight .dr-list > section:first-child,
+.discovery .dr-tonight .dr-list > section:nth-child(2):last-child {
+  grid-column: 1 / -1;
+}
+.discovery .dr-tonight article {
+  margin-top: 1rem;
+}
+.discovery .dr-tonight [role='status']:not(:empty) {
+  padding-block: 1.25rem;
+}
+
+.discovery .dr-tonight fieldset,
+.discovery .dr-tonight .dr-filters label {
+  min-width: 0;
+}
+.discovery .dr-tonight fieldset {
+  margin-block: 1rem;
+}
+@media (max-width: 520px) {
+  .discovery .dr-tonight .dr-filters label {
+    flex-basis: 100%;
+  }
+  .discovery .dr-tonight .dr-work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .discovery .dr-tonight .dr-work .film-art {
+    max-width: 13rem;
+  }
+}
+
+.discovery .dr-constellations {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: stretch;
+  margin-top: var(--gap);
+  background: var(--midnight);
+  color: var(--ivory);
+}
+.dr-constellations > div:first-child {
+  padding: clamp(1.5rem, 4vw, 5rem);
+}
+.discovery .dr-constellations h2 {
+  font-size: clamp(1.75rem, 4.3vw, 5rem);
+  margin-block: 1rem;
+}
+.dr-constellations h2 em {
+  display: block;
+}
+.discovery .dr-constellations .film-scene {
+  aspect-ratio: auto;
+  min-width: 0;
+}
+.dr-constellations:is(:hover, :focus-visible) .visit {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+@media (max-width: 760px) {
+  .discovery .dr-constellations {
+    grid-template-columns: 100%;
+  }
+  .discovery .dr-constellations .film-scene {
+    grid-row: 1;
+    aspect-ratio: 2.4;
+  }
+}
+.dr-constellations:has(.film-scene:empty) {
+  grid-template-columns: 100%;
+}
+.discovery .dr-constellations .film-scene:empty {
+  display: none;
+}

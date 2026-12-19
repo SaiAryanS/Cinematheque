@@ -65,10 +65,12 @@ const legend = ['No recorded link', '1', '2–4', '5–14', '15–49', '50+']
 const shade = (n: number) => (n === 0 ? 0 : n === 1 ? 1 : n < 5 ? 2 : n < 15 ? 3 : n < 50 ? 4 : 5)
 type Places = Map<string, Group>
 export const CountryMap = memo(function CountryMap({
+  linked,
   places,
   selected,
   pick,
 }: {
+  linked?: Set<string>
   places: Places
   selected: string
   pick: (name: string) => void
@@ -153,6 +155,7 @@ export const CountryMap = memo(function CountryMap({
               fillRule="evenodd"
               d={p.d}
               data-tone={shade(p.count)}
+              data-linked={linked?.has(p.name)}
               role="button"
               aria-label={describe(p.name)}
               aria-pressed={selected === p.name}

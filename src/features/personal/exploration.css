@@ -719,3 +719,15 @@
     margin-inline: calc(var(--pad) - 0.6rem);
   }
 }
+.exp-country[data-linked='true'] {
+  stroke: var(--ink);
+  stroke-width: 18;
+  stroke-dasharray: 32 12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exp-country {
+    transition:
+      fill var(--hover-time),
+      stroke-width var(--hover-time);
+  }
+}

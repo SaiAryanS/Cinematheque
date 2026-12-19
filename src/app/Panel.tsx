@@ -1,14 +1,16 @@
+import { chooseEffects, modes, useEffects, type Mode } from '../shared/motion/useReducedMotion'
+import { rooms } from './routes'
 import { Attribution } from '../shared/ui/Attribution'
 import { useLayoutEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router'
 import { X, ArrowUpRight } from 'lucide-react'
 import { useMuseum } from '../state/museum'
-import { rooms } from './routes'
 import { Label } from '../shared/ui/Primitives'
 
 const titles = { guide: 'Museum guide', about: 'About Cinematheque', credits: 'Credits' }
 
 export function Panel() {
+  const { selected, system } = useEffects()
   const { pathname, hash } = useLocation()
   const dialog = useRef<HTMLDialogElement>(null)
   const { panel, close } = useMuseum()
@@ -43,52 +45,58 @@ export function Panel() {
           {titles[panel]}
         </h2>
         {panel === 'guide' && (
-          <nav aria-label="Museum rooms">
-            {[
-              ['/', 'Museum entrance'],
-              ['/lobby', 'Grand Lobby'],
-              ['/exhibitions', 'Featured exhibitions'],
-              ['/films', 'The Film Archive'],
-              ['/directors', 'The Director’s Room'],
-              ['/timeline', 'Cinema Through Time'],
-              ['/atlas', 'The Cinematic Atlas'],
-              ['/archive', 'Personal Archive'],
-              ['/lobby#directory', 'Museum directory'],
-            ].map(([path, name]) => (
-              <Link
-                key={path}
-                className="room"
-                to={path!}
-                onClick={close}
-                aria-current={
-                  pathname + hash === path ||
-                  (path === '/atlas' &&
-                    (pathname === '/atlas' || pathname.startsWith('/atlas/'))) ||
-                  (path === '/timeline' && pathname === path) ||
-                  (path === '/directors' && pathname.startsWith('/directors/')) ||
-                  (path === '/films' && pathname.startsWith('/films/')) ||
-                  (path === '/exhibitions' &&
-                    (pathname.startsWith('/exhibitions') || hash === '#gallery'))
-                    ? 'page'
-                    : undefined
-                }
-              >
-                {name}
-                <ArrowUpRight aria-hidden="true" size={18} />
-              </Link>
-            ))}
-            <p className="my-5">
-              <Label>Planned rooms · In development</Label>
-            </p>
-            <div className="grid gap-x-6 sm:grid-cols-2">
-              {rooms.map((room) => (
-                <Link className="room" key={room.path} to={room.path} onClick={close}>
-                  {room.title}
-                  <ArrowUpRight aria-hidden="true" size={16} />
+          <>
+            <label className="effects-choice">
+              Cinematic effects
+              <select value={selected} onChange={(e) => chooseEffects(e.target.value as Mode)}>
+                {Object.entries(modes).map(([value, name]) => (
+                  <option key={value} value={value}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {system && <small role="status">System reduced motion is active. Using Minimal.</small>}
+            <nav aria-label="Museum rooms">
+              {[
+                ['/', 'Museum entrance'],
+                ['/lobby', 'Grand Lobby'],
+                ['/exhibitions', 'Featured exhibitions'],
+                ['/films', 'The Film Archive'],
+                ['/directors', 'The Director’s Room'],
+                ['/timeline', 'Cinema Through Time'],
+                ['/atlas', 'The Cinematic Atlas'],
+                ['/discover', 'The Discovery Room'],
+                ['/discover/constellations', 'Cinematic Constellations'],
+                ['/colour', 'The Colour of Cinema'],
+                ['/colour/moodboards', 'Cinematic Moodboards'],
+                ...rooms.map(({ path, title }) => [path, title]),
+                ['/archive', 'Personal Archive'],
+              ].map(([path, name]) => (
+                <Link
+                  key={path}
+                  className="room"
+                  to={path!}
+                  onClick={close}
+                  aria-current={
+                    (pathname === path && !(pathname === '/lobby' && hash === '#gallery')) ||
+                    (path === '/atlas' &&
+                      pathname.startsWith('/atlas/')) ||
+                    (path === '/directors' && pathname.startsWith('/directors/')) ||
+                    (path === '/films' && pathname.startsWith('/films/')) ||
+                    (path === '/exhibitions' &&
+                      (pathname.startsWith('/exhibitions/') ||
+                        (pathname === '/lobby' && hash === '#gallery')))
+                      ? 'page'
+                      : undefined
+                  }
+                >
+                  {name}
+                  <ArrowUpRight aria-hidden="true" size={18} />
                 </Link>
               ))}
-            </div>
-          </nav>
+            </nav>
+          </>
         )}
         {panel === 'about' && (
           <div className="prose">

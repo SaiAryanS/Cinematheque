@@ -94,7 +94,9 @@
   bottom: 0;
   height: 2px;
   background: var(--gold);
-  transition: width 0.28s var(--ease-out);
+  transition:
+    width 0.28s var(--ease-out),
+    background-color var(--unveil);
 }
 .time-rail a:not([aria-current]):hover {
   background: var(--burgundy);
@@ -438,4 +440,39 @@
   .time-rail a {
     font-size: 0.88rem;
   }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .time-rail a {
+    transition:
+      background-color var(--page-time),
+      color var(--page-time);
+  }
+  .time-rail [aria-current] span {
+    animation: era-mark var(--page-time) var(--ease-out);
+  }
+  .period .film-scene[data-aperture] {
+    transition: box-shadow var(--unveil) var(--ease-out);
+  }
+  .period.midnight .film-scene[data-playing] {
+    box-shadow: 0 0 2.2rem rgb(182 154 104 / 16%);
+  }
+  .period.paper .film-scene[data-playing] {
+    box-shadow: 0 1rem 2rem rgb(38 6 9 / 12%);
+  }
+}
+@keyframes era-mark {
+  from {
+    translate: 0 0.12em;
+    opacity: 0.75;
+  }
+}
+
+.time-rail[data-surface='paper'] i {
+  background-color: var(--ivory);
+}
+.time-rail[data-surface='burgundy'] i {
+  background-color: var(--rose);
+}
+.period.burgundy .film-scene[data-playing] {
+  box-shadow: 0 0.75rem 1.7rem rgb(38 6 9 / 20%);
 }

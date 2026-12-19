@@ -63,15 +63,25 @@ export const exhibitions: Exhibition[] = [
   },
 ]
 
-export const collections = [
-  ['The Film Archive', 'Explore films by title, language and place.'],
-  ['The Director’s Room', 'Trace recurring ideas across a filmmaker’s work.'],
-  ['Cinema Through Time', 'Follow the changing ways we make and watch films.'],
-  ['The Cinematic Atlas', 'Travel between landscapes, cities and film cultures.'],
-  ['Colour of Cinema', 'Study the palettes that give scenes their atmosphere.'],
-  ['Your Personal Archive', 'Keep a record of screenings and reflections.'],
-  ['Intelligent Discovery', 'Find a film for a particular mood.'],
-  ['The Creative Studio', 'Compose a poster from your collection.'],
+export const collections: [string, string, string, [string, string]?][] = [
+  ['The Film Archive', 'Find a film by title, language or year.', '/films'],
+  ['The Director’s Room', 'Trace recurring ideas across a filmmaker’s work.', '/directors'],
+  ['Cinema Through Time', 'Follow the changing ways we make and watch films.', '/timeline'],
+  ['The Cinematic Atlas', 'Travel between landscapes, cities and film cultures.', '/atlas'],
+  [
+    'The Colour of Cinema',
+    'Study the palettes that give scenes their atmosphere.',
+    '/colour',
+    ['Cinematic Moodboards', '/colour/moodboards'],
+  ],
+  ['Personal Archive', 'Keep a record of screenings and reflections.', '/archive'],
+  [
+    'The Discovery Room',
+    'Find tonight’s film with Your Personal Curator or explore Cinematic Connections.',
+    '/discover',
+    ['Cinematic Constellations', '/discover/constellations'],
+  ],
+  ['Creative Studio', 'Make wallpapers, posters and cinematic tributes.', '/studio'],
 ]
 
 export function exhibitionForFilm(id: number) {

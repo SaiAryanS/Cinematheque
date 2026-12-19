@@ -131,13 +131,19 @@
 }
 .directory li {
   display: grid;
-  grid-template-columns: 8% 47% 45%;
+  grid-template-columns: 6% 45% 45%;
+  column-gap: 2%;
   align-items: center;
   padding-block: 1.35rem;
   border-top: 1px solid var(--border);
 }
 .directory h3 {
   font-size: clamp(1.8rem, 3vw, 4rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.directory .visit {
+  margin-top: 0.35rem;
 }
 .directory p {
   font-size: 0.95rem;
@@ -196,14 +202,15 @@
     padding-block: 2.3rem;
   }
   .study :is(h2, h3) {
-    font-size: clamp(2.6rem, 8vw, 4rem);
+    font-size: clamp(2rem, 9vw, 4rem);
     margin: 1rem 0;
   }
   .directory li {
-    grid-template-columns: 12% 88%;
+    grid-template-columns: 12% 86%;
+    align-items: baseline;
     row-gap: 0.6rem;
   }
-  .directory p {
+  .directory li > div {
     grid-column: 2;
   }
   .folio {
@@ -224,27 +231,6 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .shutter {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 3;
-    background: var(--midnight);
-    animation: project 1s var(--ease-out) both;
-  }
-  .shutter::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: var(--ivory);
-    animation: beam 0.62s both;
-  }
-  .print.in-view {
-    animation: unmask 0.75s var(--ease-out);
-  }
   .study img {
     transition: transform 0.65s var(--ease-out);
   }
@@ -252,36 +238,39 @@
     transform: scale(1.035);
   }
 }
-@keyframes unmask {
-  from {
-    clip-path: inset(0 0 14% 0);
-    opacity: 0.35;
-  }
-  to {
-    clip-path: inset(0);
-  }
+.theatre-invitation {
+  display: grid;
+  grid-template-columns: 1fr 48%;
+  align-items: center;
+  background: var(--midnight);
+  margin-bottom: 5vw;
 }
-@keyframes beam {
-  0% {
-    transform: scaleX(0);
-  }
-  65% {
-    transform: scaleX(1);
-  }
-  100% {
-    opacity: 0;
-  }
+.theatre-invitation div {
+  padding: clamp(1.5rem, 4vw, 5rem);
 }
-@keyframes project {
-  0%,
-  35% {
-    clip-path: inset(0);
+.theatre-invitation .heading {
+  font-size: clamp(2.25rem, 5vw, 6rem);
+  margin-block: 1rem;
+}
+.theatre-invitation .visit {
+  margin-top: 0;
+}
+.theatre-invitation img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  aspect-ratio: 1.65;
+}
+.theatre-invitation:is(:hover, :focus-visible) .visit {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .theatre-invitation {
+    grid-template-columns: 100%;
   }
-  36% {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%, 100% 50%, 100% 50%, 0 50%);
-  }
-  100% {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 100%, 100% 100%, 100% 0, 0 0);
-    opacity: 0;
+  .theatre-invitation img {
+    grid-row: 1;
+    aspect-ratio: 2.39;
   }
 }
